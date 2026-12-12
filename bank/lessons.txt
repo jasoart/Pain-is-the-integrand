@@ -1,0 +1,86 @@
+past|過去式|last month、yesterday 指已結束的時間。找出每個敘述當時事件的動詞，並改成過去式。|We [met/meet] at the library yesterday.
+present|現在簡單式|敘述習慣或現況用現在簡單式。主詞是第三人稱單數時，留意動詞字尾。|The store [opens/open] at six every day.
+perfect|現在完成式|從過去延續到現在用 have 或 has＋過去分詞。since 後若接表示起點的事件，通常用過去式。|She [has lived/lives] here since 2022.
+pastPerfect|過去完成式|回顧兩個過去事件時，可用 had＋過去分詞標出更早發生的事。|When we arrived, the train had already [left/leave].
+passive|被動語態|主詞承受動作時用 be＋過去分詞。先依時間與主詞改變 be，再選分詞。|These photos were [taken/took] last year.
+part|分詞構句|省略時間子句的主詞前，確認動作跟主句是同一人做的。主動用 V-ing，被動用過去分詞。|While [waiting/waited] for the bus, I read a book.
+reduced|分詞修飾名詞|名詞主動做某事可接 V-ing，承受動作用過去分詞。拿不準時可寫完整關係子句。|Letters [written/writing] by the children filled the box.
+relative|關係子句|先找被修飾的人或物，再補充說明。關係代名詞當受詞時常可省略，當主詞時須保留。|The girl [who/whose] won the race is my sister.
+where|地方關係副詞|先行詞是地點且子句缺「在那裡」時用 where。若缺的是受詞，用 that 或 which。|We need a place [where/which] we can talk.
+what|what 名詞子句|what 自帶「所……的事物」的意思，整個子句可以當主詞、受詞或補語。|[What/That] he said made me laugh.
+whether|是否的表達|在動詞後用 whether 或 if 表「是否」，後面改成直述語序。介系詞後用 whether。|It depends on [whether/that] it rains or not.
+question|間接問句|疑問詞後面接主詞再接動詞，拿掉疑問句倒裝。碰到 how to V 時可省去能從上下文推知的主詞。|Do you know where [she lives/does she live]?
+time|時間副詞子句|when、once、as soon as 引導未來時間時，子句通常用現在式，主句可用 will。|I will call you as soon as I [arrive/will arrive].
+if|條件句|未來可能實現的條件用 if＋現在式，結果可用 will、can、may 或祈使句。|If it [rains/will rain] tomorrow, we will stay home.
+would|過去相反假設|假想過去未發生的事，用 If＋主詞＋had＋過去分詞，結果用 would 或 could have＋過去分詞。|If I had known, I would have [called/call] you.
+until|直到……才|可寫 did not V until…，也能用 It was not until…that…。若把 Not until 放句首，主句要倒裝。|It was not until Friday [that/when] I heard the news.
+only|Only 句首倒裝|Only＋條件或時間放在句首時，倒裝的是主要子句。把助動詞移到主詞前面。|Only then [did I understand/I understood] the problem.
+cleft|強調句|It is 或 was＋強調的部分＋that＋其餘句子。拿掉強調框架後應能還原完整句子。|It was in May [that/which] we first met.
+as|隨著變化|「隨著」接完整子句可用 as。若改用 with，後面放名詞及其補語。|[As/With] prices rise, people spend less.
+while|兩者對照|while 和 whereas 可以連接兩個完整子句，呈現兩個人或兩件事的差異。|I washed the dishes, [while/during] he swept the floor.
+although|讓步子句|although 或 though 後接完整子句，主要子句不再加 but。despite 後則接名詞或 V-ing。|[Even though/Despite] it was late, we stayed.
+even|即使與儘管|even if 偏向假設，even though 指已知事實。兩者後面都要有完整子句。|Even [if/so] it rains tomorrow, I will go.
+however|無論多麼|no matter how 或 however 後面先放形容詞或副詞，再接主詞和動詞。|No matter [how/what] tired she is, she reads.
+because|原因與理由|because 接主詞和動詞，because of 接名詞片語。同一對因果子句避免同時用 because 和 so。|The game ended early [because of/because] the rain.
+thanks|多虧了|thanks to＋名詞或 V-ing 可引出原因。若接完整句子，可改用 because。|Thanks [to/for] your help, we finished early.
+why|原因和結果|先說原因，再用 That is why 接結果。若先講結果，再用 That is because 解釋原因。|I was ill. That is [why/because] I stayed home.
+soResult|連接結果|用 so 連接原因和結果時可在前面加逗號。用 therefore 時，可另起一句。|The road was closed, [so/because] we took a detour.
+so|如此……以致於|so＋形容詞或副詞＋that 子句。若中間是名詞片語，可考慮 such a＋形容詞＋單數名詞。|I was [so/such] tired that I fell asleep.
+purpose|目的用法|同一主詞的目的可用 to＋原形動詞。要明說誰做，或表示「以免」，可用 so that＋完整子句。|We left early [to catch/for catch] the first train.
+both|不但……也|not only 和 but also 後面的成分要平行。若用 both，配對連接詞是 and。|He not only sings but also [dances/dancing].
+contrast|否定與對比|not A but B 的 A 和 B 要有相同的文法功能。留意兩邊的冠詞和介系詞。|It was not a mistake [but/and] a choice.
+partial|部分否定|not every 或 not all 表示有例外。none 或 no one 才是全部否定。|Two were late and three were early, so [not all/none of the] students were late.
+necessarily|未必如此|not necessarily 表示不一定。放在 be 動詞之後，或一般動詞前面並搭配 do not。|Being rich does not [necessarily/necessary] make you happy.
+mean|意味著|主詞＋does not mean＋名詞子句可表達「不代表」。mean doing 表示意味著，mean to do 表示打算。|This job means [working/work] on Sundays.
+more|越……就越|兩個子句各用 the＋比較級開頭。若形容詞或副詞已有比較級字尾，就不要再加 more。|The [harder/more harder] you try, the more you learn.
+compare|比較級|比較同類的人、事或動作。加強程度用 much、far 或 a lot，不用 very 修飾比較級。|The walk was [much/very] longer than I expected.
+equal|同等比較|as＋形容詞或副詞原級＋as。比較兩個動作時，兩邊可以都用 V-ing。|Resting is as [important/more important] as training.
+super|最高級|在一群人或事物中比較，常用 the＋最高級。若再接「曾經……」，可以用現在完成式。|It is the [best/better] meal I have ever had.
+one|其中之一|one of 後接有範圍的複數名詞。若整組當主詞，主要動詞跟 one 配合。|One of my [friends/friend] lives here.
+number|數量作主詞|the number of＋複數名詞表示「數量」，動詞用單數。a number of 表示許多，動詞用複數。|The number of applicants [has/have] doubled.
+few|可數與不可數的量|few 或 fewer 修飾可數複數。little 或 less 表示不可數的量。few 還帶有「很少」的語氣。|We used [fewer/less] paper bags this week.
+uncount|不可數名詞|advice、information、equipment、bread 一般不可數。要數時可說 a piece of advice 或 a loaf of bread。|Please give me some [advice/advices].
+agreement|主詞動詞一致|先找出真正的主詞，略過中間修飾語。everyone、each 或單一動名詞片語通常配單數動詞。|Everyone in the two teams [has/have] a ticket.
+parallel|平行結構|先找出 and 或 or 兩邊共用的部分，再把並列的動詞、名詞或片語調成同一形式。|She enjoys reading and [drawing/draw].
+gerund|動名詞作主詞|把一件活動當主詞時，用 V-ing 開頭。單一活動通常配單數動詞。|Riding a bike [is/are] good exercise.
+let|使役動詞 let|let＋人＋原形動詞，改用 allow 時記得補 to。let 的過去式也是 let。|Let me [try/to try] again.
+make|使役與受詞補語|make＋人＋原形動詞或形容詞。若後面是不定詞且受詞很長，可以先用 it 佔位。|The story made me [laugh/to laugh].
+allow|允許某人做某事|allow 或 enable＋人＋to V。改成被動時保留 to。|They allow us [to enter/enter] early.
+help|幫助某人|help＋人＋原形動詞或 to V 都可以。help with 後可接需要協助的事。|She helped me [carry/carrying] the bags.
+keep|保持某種狀態|keep＋受詞＋形容詞或 V-ing。前者表示狀態，後者強調持續進行的動作。|Please keep the door [open/openly].
+find|發現與感受|find it＋形容詞＋to V 表示覺得做某事如何。也可用 find oneself＋V-ing 表達發現自己正在做某事。|We find [it/there] hard to wait.
+prevent|阻止某事|prevent 或 keep＋人＋from＋V-ing 表示阻止或避免某人做某事。|The rain kept us from [leaving/leave].
+ask|要求或鼓勵|ask、invite、encourage、remind＋人＋to V。否定時把 not 放在 to 前面。|I asked him [not to shout/to not shouting].
+suggest|提出建議|suggest 後接 V-ing，或用 suggest that＋主詞＋原形動詞。不能直接寫 suggest someone to do。|They suggested [taking/to take] the train.
+avoid|避免做某事|avoid、enjoy、finish、mind 後面若接另一個動作，要用 V-ing。|Try to avoid [wasting/to waste] food.
+remember|記得要做或做過|remember to V 指記得去做，remember V-ing 指記得做過。先判斷動作是否已發生。|Please remember [to call/call] me tomorrow.
+stop|停下或停止|stop doing 指停止正在做的事，stop to do 指為了做另一件事而停下。|We stopped [to rest/rest] after a long walk.
+promise|信守承諾|promise to V 可指自己承諾去做，也能用 promise someone that… 指明向誰承諾。信守承諾用 keep a promise。|I promised her [that/what] I would be there.
+borrow|借入與借出|借入用 borrow A from B。借出用 lend A to B 或 lend B A。先確認誰是物品的主人。|I borrowed a book [from/to] my neighbor.
+spend|花費時間|人＋spend＋時間＋V-ing 或 on＋名詞。時間的長度放在活動前。|I spend an hour [reading/read] every day.
+take|花多少時間|用 It takes＋人＋時間＋to V，也可以用人＋spend＋時間＋V-ing。|It took us two hours [to finish/finishing].
+used|習慣與過去習慣|used to＋原形動詞指過去常做。be 或 get used to＋名詞或 V-ing 則指習慣於。|I am used to [walking/walk] to school.
+with|with 的用法|with 後可接名詞表示伴隨、憑藉或擁有。with＋名詞＋補語則補充當時的狀態。|She read with the window [open/opened it].
+without|沒有……就|without 是介系詞，後接名詞或 V-ing。若指沒有某人的幫助，可以接 without one's help。|He left without [saying/say] goodbye.
+instead|與其……|instead of 後接名詞或 V-ing。若選擇 rather than，檢查兩端的文法結構是否平行。|Try walking instead of [driving/drive].
+besides|除了……之外還|in addition to 或 besides 後接名詞或 V-ing。句首的 in addition 可獨立當連接副詞。|In addition to [singing/sing], she plays the piano.
+worth|值得做的事|be worth＋名詞或 V-ing。即使主詞承受動作，也常用主動形式，例如 worth reading。|This movie is worth [watching/to watch].
+difficulty|做某事有困難|have difficulty 或 trouble＋V-ing。也可以寫 it is difficult for＋人＋to V。|I had trouble [finding/to find] the key.
+enough|足以做某事|enough 放在形容詞或副詞之後、名詞之前。要說明是誰做，可接 for＋人＋to V。|The box is light [enough to carry/to enough carry].
+willing|願意做某事|be willing to＋原形動詞。要說主動提出協助，可依語意用 offer to V。|Are you willing [to wait/waiting]?
+able|有能力做某事|be able to＋原形動詞。過去成功完成某次任務時，可用 was 或 were able to。|She was able [to swim/swim] across the pool.
+remind|提醒與想起|remind＋人＋of＋事物表示讓人想起。提醒某人去做用 remind＋人＋to V，也能接完整子句。|The song reminds me [of/to] home.
+surprise|令某人驚訝|to one's surprise 後接完整句子。說人感到驚訝用 surprised，令人驚訝的事用 surprising。|To my [surprise/surprised], he agreed.
+expect|預期會發生|expect＋人或事物＋to V。若預期的是整件事，可改成 expect that＋完整子句。|I did not expect her [to win/win].
+notice|注意到某事|notice 後可接 that 子句。直接描述看到的動作時，用 notice＋人＋原形動詞或 V-ing。|I noticed a boy [running/to run] past.
+modal|情態助動詞|can、should、may、might、must、will 後接原形動詞。否定時在助動詞後加 not。|We should not [ignore/to ignore] the problem.
+noLonger|不再|no longer 放在 be 動詞後或一般動詞前。也可以用 not…anymore。|The shop is [no longer/any longer] open.
+best|最好做某事|It is best to V 表達建議。如果用 had better，後面接原形動詞。|It is best [to ask/ask] first.
+by|藉由做某事|表達方式用 by＋V-ing，後面主句通常交代誰藉此達到目的。|We learn by [doing/do].
+there|存在句|there is 或 are 後面接存在的人或物。正式寫作中依後面的名詞決定單複數。|There [are/is] several seats left.
+lie|價值在於|lie in 表示原因或價值在於，第三人稱單數用 lies in。及物動詞 lay 意為放置。|Its value [lies/lays] in its history.
+imperative|祈使句接結果|祈使句以原形動詞開頭，後接 and 表達照做的結果，or 可表達不做的後果。|Take a seat, [and/because] I will be right back.
+form|大小寫與標點|句首第一個字母要大寫，I 作為人稱代名詞時也要大寫。完整直述句記得加句點。|My friend and [I/i] study together.
+article|冠詞與發音|a 和 an 取決於後面第一個音。a university 的開頭像 you，an hour 的 h 則不發音。|I waited for [an/a] hour.
+spell|拼字與重複|先檢查漏寫或重複的字母，再檢查每個單字是否誤打了兩次。遇到長字可以分音節記。|We should protect the [environment/enviroment].
+strategy|先找主幹再修飾|每一個完整子句都要有主幹。先定誰做什麼，再補時間、原因或目的，最後檢查否定和單複數。|The students [need/needing] more time.

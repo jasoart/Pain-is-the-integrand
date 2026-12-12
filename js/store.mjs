@@ -1,0 +1,59 @@
+export const prefix='yixi.translation.v1.';
+let onError=()=>{};
+export function warnStorage(fn){ onError=fn }
+const tmp=new Map();
+export function read(key,fallback) {
+  if(tmp.has(key))return tmp.get(key);
+  try {return JSON.parse(localStorage.getItem(prefix+key))??fallback}
+  catch {onError();return fallback}
+}
+export function save(key,value){
+  tmp.set(key,value);
+  try {localStorage.setItem(prefix+key,JSON.stringify(value))}
+  catch {onError()}
+}
+const clip=(str,n)=>typeof str==='string'?str.slice(0,n):'';
+export const answers=x=>[clip(x?.[0],700),clip(x?.[1],700)];
+export const dateKey=(d=new Date())=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
+export function cleanNotes(items) {
+  if(!Array.isArray(items))return [];
+  return items.slice(0,200).map(o=>({title:clip(o?.title,60).trim(),text:clip(o?.text,1600).trim()})).filter(o=>o.title&&o.text);
+}
+export function cleanRecords(obj,db) {
+  const records={};
+  if(!obj || typeof obj!=='object')return records;
+  for(const {id} of db.sets) {
+    if(!Object.prototype.hasOwnProperty.call(obj,id))continue;
+    const r=obj[id];
+    if(!r||typeof r!=='object')continue;
+    const record={saved:!!r.saved,review:!!r.review,done:!!r.done};
+    for(const name of ['last','wrong']){
+      const entry=r[name];
+      if(!entry||!Array.isArray(entry.a))continue;
+      const choices={};
+      for(const [key,v] of Object.entries(entry.choices||{})){
+        if(/^[01](z|e\d{1,3}|u(\d|sense|han|polarity))$/.test(key)&&['ok','miss'].includes(v))choices[key]=v;
+      }
+      const a=answers(entry.a);
+      if(!a.some(t=>t.trim()))continue;
+      record[name]={a,choices,when:Number.isSafeInteger(entry.when)&&entry.when>0&&entry.when<=Date.now()+86400000?entry.when:0,
+        tags:Array.isArray(entry.tags)?entry.tags.filter(t=>db.lessons.has(t)).slice(0,8):[],
+        score:Number.isFinite(entry.score)&&entry.score>=0&&entry.score<=8?entry.score:null,help:!!entry.help};
+    }
+    if(!record.last)record.done=false;
+    records[id]=record;
+  }
+  return records;
+}
+export function stats(records) {
+  let done=0,today=0,review=0,saved=0,total=0,scored=0;
+  const key=dateKey();
+  for(const r of Object.values(records)){
+    if(r.done)done++;
+    if(r.review)review++;
+    if(r.saved)saved++;
+    if(r.last?.a.every(a=>a.trim()) && r.last.when && dateKey(new Date(r.last.when))===key)today++;
+    if(r.last?.a.every(a=>a.trim()) && r.last.score!=null && !r.last.help){scored++;total+=r.last.score}
+  }
+  return {done,today,review,saved,average:scored?(total/scored).toFixed(1):'—'};
+}

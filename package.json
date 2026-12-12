@@ -1,9 +1,0 @@
-{
-  "name": "pain-is-the-integrand",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "python3 -m http.server 4173 --bind 0.0.0.0",
-    "test": "node --test"
-  }
-}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>譯習室 · 版面檢查</title>
+<style>
+  body{margin:12px;font:15px/1.5 system-ui,sans-serif;background:#e4ebe7;color:#143c33}
+  main{display:flex;gap:12px;width:max-content}
+  iframe{border:0;background:white}
+  output{display:block;padding:6px}
+  strong{color:#ac322d}
+</style>
+<main></main>
+<script>
+  // Manual QA fixture. Only inspect dimensions of the rendered page.
+  for(const [w,h] of [[390,844],[320,640],[430,932]]){
+    const col=document.createElement('section'), frame=document.createElement('iframe'), out=document.createElement('output');
+    frame.width=w;frame.height=h;frame.title=w+' × '+h;
+    out.textContent=frame.title+' · 載入中';
+    frame.onload=()=>{
+      const doc=frame.contentDocument;
+      const check=()=>{
+        if(!doc.querySelector('main h1'))return;
+        const delta=doc.documentElement.scrollWidth-w;
+        const buttons=Array.from(doc.querySelectorAll('button,nav a')).filter(e=>e.offsetWidth && e.scrollWidth>e.clientWidth+2);
+        out.textContent=frame.title+' · '+(delta>0||buttons.length?'超出 '+delta+' px · '+buttons.length+' 個控制項':'無水平溢出');
+      };
+      const observer=new ResizeObserver(check);
+      observer.observe(doc.body);check();
+    };
+    frame.src='../';
+    col.append(out,frame);document.querySelector('main').append(col);
+  }
+</script>
+</html>

@@ -1,0 +1,72 @@
+羅東的早晨
+每到週末，/許多居民/都會到羅東運動公園慢跑。|Every weekend, /many residents /go jogging in Luodong Sports Park.|On weekends, a large number of local people go for a jog in Luodong Sports Park.|present
+對我來說，/沿著湖邊跑步/是開始一天的好方法。|For me, /running along the lake /is a great way to start the day.|I find that a run by the lake is a wonderful way to begin my day.|gerund
+巷口的早餐店
+這家早餐店/每天早上五點就開始營業。|This breakfast shop /opens at five every morning.|The breakfast shop opens for business at five each morning.|present
+老闆甚至記得/每一位常客喜歡吃什麼。|The owner even remembers /what each regular customer likes to eat.|The owner can even recall the favorite food of every regular customer.|question
+海邊的明信片
+去年夏天，/我在東海岸的一個小漁村/住了兩個星期。|Last summer, /I stayed in a small fishing village on the east coast /for two weeks.|I spent two weeks in a little fishing village on the east coast last summer.|past
+離開之前，/我畫了一張港口的圖/送給收留我的家庭。|Before I left, /I drew a picture of the harbor /for the family that had taken me in.|Before leaving, I made a drawing of the harbor as a gift for my host family.|relative
+市場裡的語言
+小時候，/我常跟著奶奶/到傳統市場買菜。|As a child, /I often went with my grandmother /to buy vegetables at the traditional market.|When I was little, I used to join my grandmother on trips to the traditional market for vegetables.|used
+我就是在那裡/學會了/用台語問價錢。|It was there /that I learned /to ask about prices in Taiwanese.|That was where I learned how to ask how much things cost in Taiwanese.|cleft
+雨中的夜市
+昨晚雖然下著大雨，/夜市裡/還是擠滿了遊客。|Although it was raining heavily last night, /the night market /was still crowded with visitors.|Despite last night's heavy rain, the night market was packed with tourists.|although
+為了吃到著名的蔥油餅，/我們排了/將近半小時的隊。|To try the famous green onion pancakes, /we waited in line /for almost half an hour.|We queued for nearly thirty minutes to taste the well-known scallion pancakes.|purpose
+假日的自行車道
+這條河邊的自行車道/連接了/附近的三個村莊。|The bike path along this river /connects /three nearby villages.|Three neighboring villages are linked by this riverside cycling path.|present
+沿著這條路騎車時，/你可以看到/成群的水鳥。|While riding along this path, /you can see /flocks of water birds.|As you cycle along the path, you can spot groups of waterbirds.|part
+元宵節的燈籠
+每年元宵節前，/社區裡的孩子們/都會一起做燈籠。|Before the Lantern Festival each year, /the children in our community /make lanterns together.|Every year, local children get together to make lanterns ahead of the Lantern Festival.|time
+今年，他們決定/用回收的紙張/製作各種動物造型的燈籠。|This year, they decided /to use recycled paper /to make lanterns in the shapes of different animals.|This year, they chose to make a variety of animal-shaped lanterns out of recycled paper.|purpose
+巷弄裡的書店
+每個月，/車站附近的那家小書店/都會舉辦一場讀書會。|Every month, /the little bookstore near the station /holds a book club meeting.|A book club meets once a month at the small bookshop by the station.|present
+任何喜歡閱讀的人/都可以/免費參加。|Anyone who likes reading /can /join for free.|The meetings are open to all book lovers at no charge.|relative
+老車站的新生命
+這座建於一百多年前的車站/最近被改建成了/一間小型博物館。|This station built over a hundred years ago /has recently been turned into /a small museum.|The station, which dates back more than a century, has recently been converted into a small museum.|passive
+透過老照片，/遊客可以了解/這座小鎮過去的樣子。|Through old photographs, /visitors can learn /what the town used to look like.|Old photos give visitors an idea of what this small town was once like.|used
+田裡的音樂會
+稻米收成後，/農民邀請了幾位音樂家/到田裡演奏。|After the rice harvest, /the farmers invited several musicians /to perform in the fields.|Once the rice had been harvested, a few musicians were invited by the farmers to play in the fields.|ask
+令他們驚訝的是，/這場音樂會吸引了/來自全臺各地的聽眾。|To their surprise, /the concert attracted /listeners from all over Taiwan.|What surprised them was that people came from across Taiwan to attend the concert.|surprise
+帶自己的杯子
+為了鼓勵顧客自備杯子，/這家飲料店/提供五元的折扣。|To encourage customers to bring their own cups, /this drink shop /offers a five-dollar discount.|This beverage shop takes five dollars off the price to encourage customers to use their own cups.|purpose
+自從這項措施實施以來，/店裡使用的紙杯數量/已經減少了三分之一。|Since the policy took effect, /the number of paper cups used in the shop /has fallen by a third.|The shop has used a third fewer paper cups since the new policy was introduced.|number
+賞鯨之旅
+即使天氣很好，/也沒有人能保證/我們一定看得到鯨魚。|Even if the weather is good, /no one can guarantee /that we will see whales.|Even in fine weather, there is no guarantee that we will spot any whales.|even
+導遊提醒我們/保持適當的距離，/以免打擾牠們。|The guide reminded us /to keep a proper distance /so that we would not disturb them.|Our guide told us to stay far enough away to avoid disturbing the whales.|ask
+走讀老街
+與其讓遊客自己看地圖，/當地居民決定/帶他們徒步探索老街。|Instead of leaving visitors to read a map on their own, /local residents decided /to take them on a walking tour of the old street.|The locals chose to guide tourists along the historic street on foot rather than leave them to follow a map by themselves.|instead
+沿途聽到的故事/讓我對這個地方的歷史/更感興趣。|The stories I heard along the way /made me more interested /in the history of the area.|Hearing stories on the tour deepened my interest in the history of this place.|make
+外婆的食譜
+我外婆做菜時/很少使用量杯，/所以很難照著她的方法做菜。|When my grandmother cooks, /she rarely uses a measuring cup, /so it is hard to follow her method.|My grandmother seldom measures ingredients with a cup when cooking, which makes her recipes hard to follow.|soResult
+為了保存這些家傳食譜，/我每次去看她/都會把她做菜的過程錄下來。|To preserve these family recipes, /every time I visit her, /I record how she cooks.|Whenever I visit, I film my grandmother cooking so that our family recipes can be passed down.|time
+候車亭的書箱
+自從公車站旁多了一個書箱，/等車/就不再那麼無聊了。|Since a box of books was placed by the bus stop, /waiting for the bus /has become less boring.|Waiting for a bus has not been as dull since someone put a box of books next to the stop.|perfect
+最受歡迎的是/那些介紹附近景點的旅遊書。|The most popular books are /the travel guides that introduce nearby attractions.|Travel guides featuring the sights in the area are the most popular of all.|super
+廟口的舞台
+這齣戲是用台語演出的，/但舞台兩旁都有中文字幕。|The play was performed in Taiwanese, /but there were Chinese subtitles on both sides of the stage.|Although the performance was in Taiwanese, Chinese subtitles appeared on either side of the stage.|passive
+這讓不懂台語的觀眾/也能跟上劇情。|This allowed viewers who did not understand Taiwanese /to follow the plot as well.|As a result, even audience members unfamiliar with Taiwanese could follow the story.|allow
+老屋的去留
+對居民而言，/這棟老屋的價值/在於它承載的共同回憶。|For local residents, /the value of this old house /lies in the memories they share of it.|What makes this old house valuable to the residents is the collection of memories they share of it.|lie
+一旦這棟房子被拆掉，/那些回憶就會失去/一個可以依附的地方。|Once the house is torn down, /those memories will lose /a place to call home.|If the house is demolished, there will no longer be a physical home for those memories.|time
+觀光熱潮
+這座小島越來越受歡迎，/當地人卻越來越難/找到租得起的房子。|As the island grows more popular, /local people find it harder and harder /to find a home they can afford to rent.|The more popular the island becomes, the harder it is for residents to find affordable housing to rent.|more
+如何在吸引遊客的同時/照顧居民的需求，/是政府面臨的一大挑戰。|How to attract tourists /while meeting residents' needs /is a major challenge for the government.|One of the biggest challenges facing the government is meeting local needs while drawing visitors to the island.|gerund
+記錄消失的聲音
+直到搬到城市之後，/我才開始想念/故鄉稻田裡的蛙鳴。|It was not until I moved to the city /that I began to miss /the sound of frogs in the rice fields back home.|Only after moving to the city did I start to miss the frogs calling in the rice paddies of my hometown.|until
+每次回家，/我都會錄下這些聲音，/好讓我想家時可以聽。|Whenever I go home, /I record these sounds /so that I can listen to them when I feel homesick.|On each trip home, I make recordings of these sounds to play whenever I miss home.|purpose
+傳統工藝的學徒
+學做竹籃之初，/我以為最難的部分/是把竹子切成細條。|When I first learned to make bamboo baskets, /I thought the hardest part /was cutting the bamboo into thin strips.|As a beginner at basket making, I assumed that slicing bamboo into narrow strips would be the greatest challenge.|gerund
+後來我才發現，/要編出一個結實的籃子，/耐心和技巧同樣重要。|I later learned that /when it comes to weaving a strong basket, /patience is just as important as skill.|Only later did I realize that weaving a sturdy basket requires as much patience as skill.|equal
+火車窗外的海
+要不是那天錯過了快車，/我就不會有機會/搭上這班慢車。|If I had not missed the express train that day, /I would not have had the chance /to take this slow train.|Had I caught the express that day, I would have missed the opportunity to ride this local train.|would
+令我難忘的/並非旅程有多長，/而是窗外那一片藍色的大海。|What I will never forget /is not how long the trip was /but the blue sea outside the window.|It is the blue ocean beyond the window, rather than the length of the journey, that I will always remember.|contrast
+小鎮的名字
+很少有遊客知道/這座小鎮的名字/是怎麼來的。|Few visitors know /how this town /got its name.|Very few tourists are familiar with the origin of the town's name.|few
+為了讓更多人了解這段歷史，/學生們採訪了長者，/並將故事翻譯成三種語言。|To help more people learn about this history, /students interviewed older residents /and translated their stories into three languages.|Students interviewed local elders and put their stories into three languages to make this history more widely known.|parallel
+留住一片星空
+隨著民宿數量增加，/夜裡能看見的星星/反而變少了。|As the number of guesthouses has grown, /the stars visible at night /have become fewer.|With more guesthouses opening, fewer stars can now be seen at night.|as
+直到業者同意提早關燈，/遊客才又能/欣賞滿天星斗。|It was not until the owners agreed to turn off the lights earlier /that visitors could once again /enjoy a sky full of stars.|Only when the owners agreed to switch off their lights earlier were visitors able to admire the starry sky again.|until
+家鄉的味道
+在國外住得越久，/我就越想念/家鄉那碗簡單的麵。|The longer I lived abroad, /the more I missed /that simple bowl of noodles from my hometown.|As my time overseas grew longer, so did my longing for a simple bowl of noodles from home.|more
+直到自己動手做，/我才明白/為什麼同樣的食材做不出同樣的味道。|It was not until I made the dish myself /that I understood /why the same ingredients did not produce the same taste.|Only after making the noodles myself did I realize why using identical ingredients failed to recreate the flavor.|until

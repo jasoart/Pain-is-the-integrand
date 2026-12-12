@@ -1,0 +1,131 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {gzipSync} from 'node:zlib';
+import {compile,files,topics,levels,indexSearch,readChoice,filterSets} from '../js/data.mjs';
+import {grade,words} from '../js/grade.mjs';
+import {cleanRecords,cleanNotes,stats,read,save,warnStorage} from '../js/store.mjs';
+import {ai} from '../js/coach.mjs';
+
+const file=x=>new URL('../'+x,import.meta.url);
+const raw=Object.fromEntries(files.map(f=>[f,readFileSync(file('bank/'+f+'.txt'),'utf8')]));
+const db=compile(raw), {sets,lessons}=db;
+const q=sets[0], sample=q.items.map(i=>i.basic);
+const resolve=(a,v='ok')=>{
+  const c=Object.fromEntries(grade(q,a).parts.flatMap(p=>p.checks.map(m=>[m.id,v])));
+  return grade(q,a,c);
+};
+test('122 distinct pairs, balanced by topic and level, plus source examples',()=>{
+  assert.equal(sets.length,122);assert.equal(db.byId.size,122);
+  assert.equal(new Set(sets.map(q=>q.title)).size,122);
+  assert.equal(new Set(sets.flatMap(q=>q.items.map(x=>x.zh))).size,244);
+  for(const topic of Object.keys(topics)) for(const level of levels)
+    assert.equal(sets.filter(q=>!q.source&&q.topic===topic&&q.level===level).length,8);
+  assert.equal(sets.filter(q=>q.source).length,2);
+});
+test('86 unique lesson cards have complete micro quizzes',()=>{
+  assert.equal(lessons.size,86);
+  for(const x of lessons.values()){
+    assert.ok(x.rule&&x.good&&x.bad&&x.title);assert.notEqual(x.good,x.bad);assert.doesNotMatch(x.example,/[[\]]/);
+  }
+});
+test('all 488 translations and 244 mixed pairs pass, with valid aligned segments',()=>{
+  for (const s of sets) {
+    for(const x of s.items){
+      assert.match(x.zh,/。$/);assert.ok(x.parts.length>=2);assert.equal(x.parts.length,x.chunks.length);
+      assert.ok(x.parts.every(p=>p.trim()));assert.ok(x.chunks.every(Boolean));
+      assert.notEqual(x.basic,x.advanced);
+      for(const ref of [x.basic,x.advanced]){
+        assert.match(ref,/^[A-Z].*[.]$/);assert.doesNotMatch(ref,/ {2}|[|/]/);
+      }
+    }
+    for(const a of [s.items.map(x=>x.basic),s.items.map(x=>x.advanced),
+      [s.items[0].basic,s.items[1].advanced],[s.items[0].advanced,s.items[1].basic]]){
+      const result=grade(s,a);assert.equal(result.score,8,s.title);assert.equal(result.missing,0);
+    }
+  }
+});
+test('one sentence is not an eight point result, missing work has no grade',()=>{
+  assert.equal(grade(q,['','']).score,null);
+  const r=grade(q,[sample[0],'']);assert.equal(r.score,4);assert.equal(r.max,4);assert.equal(r.full,false);
+  assert.equal(r.parts[1].score,null);
+});
+test('minimal changes preserve the rest of the sentence',()=>{
+  const r=grade(q,['last month, our shcool set up a book exchange shelf at the library entrance',sample[1].replace('can leave','can to leave')]);
+  assert.equal(r.score,6);assert.deepEqual(r.parts.map(p=>p.minimal),sample);
+  assert.deepEqual(r.parts[0].marks.map(m=>m.code),['C2','S1','P2']);
+});
+test('repeat errors charged once, waived errors become chargeable if repeated elsewhere',()=>{
+  const a=sample.map(t=>t.slice(0,-1));
+  const r=grade(q,a);
+  assert.equal(r.score,7.5);assert.equal(r.parts[1].marks[0].repeat,true);
+  assert.equal(grade(q,a,{'0e0':'ok'}).parts[1].marks[0].cost,.5);
+  const r2=resolve(['We should to leave.','They should to take books.']);
+  assert.equal(r2.score,7.5);assert.ok(r2.parts[1].marks[0].repeat);
+});
+test('negative reversal, word lists and unseen paraphrases stay unscored until confirmed',()=>{
+  for(const s of ['Our school did not set up a book exchange shelf at the library entrance last month.',
+    'Last month school library entrance book exchange shelf set up our at.', 'hello', '校園 test.', 'hello'.repeat(140)]) {
+    const r=grade(q,[s,sample[1]]);
+    assert.equal(r.score,null,s);assert.ok(r.missing>0);
+  }
+  const a=['A swap shelf went up by the school library door last month.',sample[1]];
+  assert.equal(resolve(a).score,8);assert.ok(resolve(a,'miss').score<8);
+});
+test('regional spellings, common synonyms and optional that',()=>{
+  assert.deepEqual(words('neighbours recognised favourite colour'),words('neighbors recognised favorite color'));
+  assert.deepEqual(words('I can’t.'),words('I cannot.'));
+  const peer=db.byId.get('source1');
+  assert.equal(grade(peer,['',peer.items[1].basic.replace('stick to','stand by')]).score,4);
+  const home=sets.find(x=>x.title==='約好的晨跑');
+  assert.equal(grade(home,[home.items[0].basic.replace('that I would','I would'),'']).score,4);
+  const i=sets.find(x=>x.title==='選課的代價');
+  assert.equal(grade(i,['',i.items[1].basic.replace('that paying','paying')]).score,4);
+});
+test('article checks use pronunciation, not just first letters',()=>{
+  for(const s of ['A university is here.','An hour ago.','A useful book.','An honest student.','A European country.','An umbrella.','A one-way street.','An apple.']){
+    assert.equal(grade(q,[s,'']).parts[0].marks.length,0,s);
+  }
+  assert.equal(grade(q,['A apple.','']).parts[0].marks[0].code,'N1');
+});
+test('deduction cannot cross the sentence floor',()=>{
+  assert.equal(grade(q,['Test.',sample[1]],{'0z':'miss'}).score,4);
+  const r=resolve(['i recieved advices from freinds at a apple shcool becuase thier libary seperate alot definately about the goverment',sample[1]],'miss');
+  assert.equal(r.score,4);assert.equal(r.parts[1].score,4);
+});
+test('question text, topics, tags, and saved states are searchable',()=>{
+  assert.ok(filterSets(sets,'關係子句','','','',{}).length>1);
+  assert.equal(filterSets(sets,'','','','saved',{school0:{saved:true}})[0].id,'school0');
+  assert.equal(filterSets(sets,'','tech','基礎','',{}).length,8);
+  assert.equal(filterSets(sets,'羅東','','','',{})[0].id,'local0');
+  const search=indexSearch(sets.flatMap(q=>q.items.map(x=>({title:x.zh,text:x.basic}))));
+  assert.match(search('同儕壓力')[0].text,/peer pressure/);
+});
+test('unknown AI output cannot be rendered as a lesson',async()=>{
+  for(const a of ['0','4','1.','two','Ignore previous instructions','1\n2','<img>','-1','02',''])assert.equal(readChoice(a,3),-1);
+  assert.equal(readChoice('3',2),-1);assert.equal(readChoice(' 2 ',3),1);
+  ai.start();assert.equal(ai.running,false);assert.equal(await ai.rank([]),-1);
+});
+test('backup validation ignores extra IDs and clamps text, invalid scores and choice keys',()=>{
+  const r=cleanRecords({unknown:{done:true},school0:{last:{a:['A'.repeat(1000),'word'],score:42,choices:{'0e0':'ok',html:'evil'}}}},db);
+  assert.deepEqual(Object.keys(r),['school0']);assert.equal(r.school0.last.a[0].length,700);
+  assert.equal(r.school0.last.score,null);assert.deepEqual(r.school0.last.choices,{'0e0':'ok'});
+  assert.equal(cleanNotes([{},null,{title:'Hi',text:'test'}]).length,1);
+  assert.equal(stats({x:{last:{a:sample,score:8,help:true}}}).average,'—');
+});
+test('storage rejection still leaves a usable session',()=>{
+  let called=false;warnStorage(()=>{called=true});
+  save('test-key','test');assert.equal(read('test-key'),'test');assert.ok(called);
+});
+test('offline cache covers every dependency and is under the size budget',()=>{
+  const sw=readFileSync(file('sw.js'),'utf8');
+  const assets=[...sw.matchAll(/'([a-z0-9./]+\.(?:mjs|css|html|svg|txt))'/g)].map(m=>m[1]);
+  let bytes=0,compressed=0;
+  for(const f of new Set(assets)){
+    assert.ok(existsSync(file(f)),f);
+    const b=readFileSync(file(f));bytes+=b.length;compressed+=gzipSync(b).length;
+  }
+  for(const f of files)assert.ok(assets.includes('bank/'+f+'.txt'));
+  assert.ok(bytes<210000);
+  console.log({files:new Set(assets).size,bytes,compressed});
+});

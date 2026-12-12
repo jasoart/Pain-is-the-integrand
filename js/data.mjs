@@ -3,6 +3,13 @@ export const levels = ['基礎','進階','挑戰'];
 export const files = [...Object.keys(topics), 'source', 'lessons'];
 const lines = t => t.trim().split(/\r?\n/);
 const norm = t => t.toLowerCase().replace(/[\s，。！？、'’\-]/g, '');
+const searchTerms={
+  would:'假設語氣 與過去事實相反 第三類條件句',if:'假設語氣 條件句',modal:'助動詞',
+  question:'名詞子句 間接問句',where:'關係子句 關係副詞',what:'間接問句 名詞子句',
+  both:'not only but also 不僅而且 平行',part:'分詞構句',reduced:'分詞構句 簡化關係子句',
+  until:'否定倒裝 not until',agreement:'主動詞一致',more:'雙重比較級',perfect:'現在完成式',
+  with:'with o oc 附帶狀況',purpose:'so that in order to',time:'時間副詞子句'
+};
 export function compile(raw) {
   const lessons = new Map(lines(raw.lessons).map(line => {
     const [id, title, rule, quiz] = line.split('|');
@@ -24,7 +31,7 @@ export function compile(raw) {
       const q={id:topic+n,title:data[i],source,topic:source?'life':topic,
         level:levels[source?1:Math.floor(n/8)],items:[parse(data[i+1]),parse(data[i+2])]};
       q.search = norm([q.title,topics[q.topic],q.level,source?'原檔示例':'仿擬題',
-        ...q.items.flatMap(x=>[x.zh,x.basic,x.advanced,x.lesson.title,x.lesson.rule])].join(' '));
+        ...q.items.flatMap(x=>[x.zh,x.basic,x.advanced,x.lesson.title,x.lesson.rule,searchTerms[x.lesson.id]||''])].join(' '));
       sets.push(q);
     }
   }
@@ -35,8 +42,9 @@ export function compile(raw) {
 }
 export function filterSets(sets, query, topic, level, state, records) {
   const terms = query.toLowerCase().trim().split(/\s+/).map(norm);
+  const no=/^#?\d{1,3}$/.test(query.trim())?Number(query.trim().replace('#','')):0;
   return sets.filter(q=> (!topic||topic===q.topic) && (!level||level===q.level) &&
-    (!state || (state==='new'?!records[q.id]?.done:!!records[q.id]?.[state])) && terms.every(w=>q.search.includes(w)));
+    (!state || (state==='new'?!records[q.id]?.done:!!records[q.id]?.[state])) && (no?q.no===no:terms.every(w=>q.search.includes(w))));
 }
 
 // Sparse, local BM25 index. Build only on first use or after a note edit.
@@ -51,9 +59,10 @@ function tokens(text) {
   }
   return out;
 }
-export function indexSearch(docs) {
+export function createIndex(docs) {
   const posts=new Map(), lens=[];
-  for(const [i,d] of docs.entries()) {
+  let avg=1;
+  function append(d,i) {
     const words=tokens(d.title+' '+d.title+' '+d.text);
     lens.push(words.length);
     for(const w of words){
@@ -62,17 +71,40 @@ export function indexSearch(docs) {
       row.set(i,(row.get(i)||0)+1);
     }
   }
-  const avg=lens.reduce((a,b)=>a+b,0)/lens.length||1;
-  return (q,k=4)=>{
-    const score=new Map();
-    for(const w of new Set(tokens(q.slice(0,400)))) {
+  function build(limit=Infinity) {
+    const end=Math.min(docs.length,lens.length+limit);
+    while(lens.length<end)append(docs[lens.length],lens.length);
+    if(end!==docs.length)return false;
+    avg=lens.reduce((a,b)=>a+b,0)/lens.length||1;
+    return true;
+  }
+  function search(q,k=4){
+    const score=new Map(),matches=new Map();
+    const all=[...new Set(tokens(q.slice(0,400)))];
+    // Avoid returning dozens of documents just because they share one Han character.
+    const strong=all.filter(w=>w.length>1 && !['the','of','to','in','and','on','at','for','an','is','be'].includes(w));
+    const terms=strong.length?strong:all;
+    for(const w of terms) {
       const row=posts.get(w);
       if(!row)continue;
       const idf=Math.log(1+(docs.length-row.size+.5)/(row.size+.5));
-      for(const [i,f] of row) score.set(i,(score.get(i)||0)+idf*f*2.2/(f+1.2*(.25+.75*lens[i]/avg))*(w.length===1?.22:1));
+      for(const [i,f] of row) {
+        matches.set(i,(matches.get(i)||0)+1);
+        score.set(i,(score.get(i)||0)+idf*f*2.2/(f+1.2*(.25+.75*lens[i]/avg)));
+      }
+    }
+    const threshold=Math.max(1,Math.ceil(terms.length*.55));
+    const exact=q.trim().toLowerCase();
+    for(const [i,n] of score){
+      if(matches.get(i)<threshold)score.delete(i);
+      else if((docs[i].title+' '+docs[i].text).toLowerCase().includes(exact))score.set(i,n+50);
     }
     return [...score].sort((a,b)=>b[1]-a[1]).slice(0,k).map(([i])=>docs[i]);
-  };
+  }
+  return {build,search};
+}
+export function indexSearch(docs){
+  const index=createIndex(docs);index.build();return index.search;
 }
 export function readChoice(value,n) {
   const text=String(value).trim();

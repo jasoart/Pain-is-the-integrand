@@ -1,5 +1,5 @@
 const PREFIX='yixi-'+new URL(self.registration.scope).pathname+'-';
-const VERSION=PREFIX+'1';
+const VERSION=PREFIX+'2';
 const ASSETS=[
   'index.html','mark.svg','style.css','hills.svg',
   'js/app.mjs','js/icons.mjs','js/data.mjs','js/grade.mjs','js/store.mjs','js/coach.mjs','js/model.mjs',
@@ -7,12 +7,13 @@ const ASSETS=[
 ];
 const base=self.registration.scope;
 const known=new Set(ASSETS.map(path=>new URL(path,base).href));
-// Installation is atomic. Keep the previous version serving existing tabs until they close.
+// Installation is atomic. Switch only after the complete new snapshot is ready.
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(VERSION);
     const updating=!!self.registration.active;
     await cache.addAll([...known].map(url=>new Request(url,{cache:updating?'reload':'default'})));
+    if(updating)await self.skipWaiting();
   })());
 });
 self.addEventListener('activate',event=>{

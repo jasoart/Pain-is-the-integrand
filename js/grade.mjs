@@ -55,8 +55,8 @@ const typo = {
   goverment:'government',enviroment:'environment',enviornment:'environment',becuase:'because',freind:'friend',freinds:'friends',
   diffrent:'different',definately:'definitely',recieve:'receive',seperate:'separate',responsiblity:'responsibility',
   thier:'their',belive:'believe',beacuse:'because',pepole:'people',preasure:'pressure',committment:'commitment',langauge:'language',
-  occured:'occurred',untill:'until',tommorow:'tomorrow',writting:'writing',useing:'using',knowed:'knew',teached:'taught',buyed:'bought',
-  happend:'happened',beautifull:'beautiful',becouse:'because',informations:'information',advices:'advice',equipments:'equipment',homeworks:'homework'
+  occured:'occurred',untill:'until',tommorow:'tomorrow',writting:'writing',useing:'using',knowed:'knew',teached:'taught',
+  setted:'set',choosed:'chose',buyed:'bought',brang:'brought',runned:'ran',teh:'the',libray:'library',studnet:'student',wich:'which',intrests:'interests',happend:'happened',beautifull:'beautiful',becouse:'because',informations:'information',advices:'advice',equipments:'equipment',homeworks:'homework'
 };
 const preserveCase=(x,y)=>/^[A-Z]/.test(x)?y[0].toUpperCase()+y.slice(1):y;
 const beVerbs={is:'be',are:'be',was:'be',were:'be',has:'have',had:'have',does:'do',goes:'go',went:'go',makes:'make',made:'make',takes:'take',took:'take',learns:'learn',uses:'use',helps:'help',keeps:'keep',leaves:'leave',gets:'get',giving:'give',gave:'give',says:'say',sees:'see',becomes:'become',brings:'bring',avoids:'avoid',knows:'know',finds:'find',tries:'try',spends:'spend',eats:'eat',wants:'want',needs:'need',thinks:'think',cares:'care'};
@@ -105,6 +105,21 @@ function edits(s,exact) {
     });
     scan(/\b(enjoy(?:ed|s)?|avoid(?:ed|s)?|finish(?:ed|es)?|mind(?:ed|s)?)\s+to\s+(read|walk|play|eat|help|watch|work|learn|do|travel|listen|talk|visit|wait|buy|spend|go|study)\b/gi,m=>
       add(m.index,m[0],m[1]+' '+m[2]+'ing','V4','avoid','這個動詞後接另一個動作時要用動名詞。'));
+    scan(/\b(let|lets|made|make|makes)\s+(us|them|him|her|students|me|you)\s+to\s+(?=go|do|use|keep|read|write|take|leave|learn|decide|wait|play|choose|work)\b/gi,m=>
+      add(m.index,m[0].trim(),m[1]+' '+m[2],'V5',m[1].toLowerCase().startsWith('let')?'let':'make','主動使役用法後面接受詞和原形動詞，省去 to。'));
+    scan(/\b(one of (?:the |my |our |his |her |your |their )?)(student|classmate|friend|book|teacher|neighbor|reason|member|parent|school|problem|rule|visitor|day)\b(?=\s+(?:is|has|was|will|had|can|who|that|in|from|to|at)\b|[.,!?])/gi,m=>
+      add(m.index+m[1].length,m[2],m[2]+'s','N3','one','one of 表示群體中的一個，後面的名詞要用複數。'));
+    scan(/\b(be|am|is|are|was|were) responsible (of|to) (?=(?:taking|doing|keeping|helping|feeding|making|cleaning)\b)/gi,m=>
+      add(m.index,m[0].trim(),m[1]+' responsible for','P3','by','對某件事負責可寫 be responsible for＋名詞或動名詞。'));
+    scan(/\b(everyone|every student|each student|my father|my mother|our school) (want|need|take|get|give|offer|provide|ask|keep|like|enjoy|use|make|open)\b/gi,m=>{
+      if(m.index!==0||/^(?:please|to) /i.test(s))return;
+      add(m.index+m[1].length+1,m[2],m[2]+'s','V6','agreement','主詞是第三人稱單數，現在簡單式動詞要加 s。',m[0].toLowerCase());
+    });
+    scan(/\b(in order to|look forward to|instead of|in addition to|without|by) (read|learn|work|visit|play|eat|study|do|watch|walk|travel|help|wait|buy|meet)\b(?= (?:it|us|them|him|her|me|my|your|our|the|a|an|this|these|books|food|english|music)\b)/gi,m=>{
+      if(m[1].toLowerCase()==='in order to')return;
+      const tag=({'instead of':'instead','in addition to':'besides','without':'without'})[m[1].toLowerCase()]||'by';
+      add(m.index+m[1].length+1,m[2],m[2]+'ing','V7',tag,'介系詞後面表達動作時，動詞用 V-ing。',m[0].toLowerCase());
+    });
     scan(/\b(last (?:week|month|year)|yesterday)\b/gi,()=>{
       const m=s.match(/\b(we|they|he|she|our school|i)\s+(?:has|have)\s+(set up|started|opened|visited|joined|met|built|left|moved|decided|finished)\b/i);
       if(m&&!/since|before|after|until|[;.].+\b/i.test(s.replace(/\.$/,'')))add(m.index,m[0],m[1]+' '+m[2],'T1','past','明確結束的過去時間通常搭配簡單過去式。');
@@ -127,6 +142,19 @@ function cleanSentence(s) {
     .replace(/\bstick to (?:our|their) (?:own )?principles\b/g,m=>m.replace('own ',''))
     .replace(/\b(?:stand by|hold on to|adhere to) (our|their) principles\b/g,'stick to $1 principles')
     .replace(/\b(?:in fact|actually)\b/g,'actually').trim();
+}
+// A short local contrast gives context without assuming that a different translation is wrong.
+function closeVariant(answer, references){
+  const a=answer.split(' ');
+  for (const [version,ref] of references){
+    const b=ref.split(' ');
+    let start=0,end=0;
+    while(start<a.length && start<b.length && a[start]===b[start])start++;
+    while(end<a.length-start&&end<b.length-start&&a[a.length-1-end]===b[b.length-1-end])end++;
+    if(start+end<6 || Math.max(a.length,b.length)-start-end>3)continue;
+    const span=t=>t.slice(start,t.length-end).join(' ')||'（省略）';
+    return {desc:'核對「'+span(a)+'」',detail:version+'在這裡用「'+span(b)+'」。若意思和文法都正確，可以保留你的用法。'};
+  }
 }
 function analyze(item,answer,i,choices,seen) {
   const text=answer.trim().slice(0,700);
@@ -175,7 +203,10 @@ function analyze(item,answer,i,choices,seen) {
         ask('polarity','肯定與否定','請核對原句的語氣。若用反義詞表達相同意思，可以保留。');
       }
       if(/[\u3400-\u9fff]/.test(text))ask('han','英文作答','句中仍有中文，請確認是否漏譯。');
-      if(!checks.length)ask('sense','整句語意、時態與語序','關鍵字相符，請核對主詞、動作和時間。字詞相符無法保證整句正確。');
+      if(!checks.length){
+        const contrast=closeVariant(stable,[['穩健版',base],['進階版',adv]]);
+        ask('sense',contrast?.desc||'整句語意、時態與語序',contrast?.detail||'關鍵字相符，請核對主詞、動作和時間。字詞相符無法保證整句正確。');
+      }
     }
   }
   const zero=!!text && !same && choices[i+'z']==='miss';

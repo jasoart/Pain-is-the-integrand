@@ -29,7 +29,7 @@
       const observer=new ResizeObserver(check);
       observer.observe(doc.body);check();
     };
-    frame.src='../';
+    frame.src='../?preview='+w;
     col.append(out,frame);document.querySelector('main').append(col);
   }
 </script>

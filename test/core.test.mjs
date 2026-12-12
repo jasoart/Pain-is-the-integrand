@@ -129,3 +129,54 @@ test('offline cache covers every dependency and is under the size budget',()=>{
   assert.ok(bytes<210000);
   console.log({files:new Set(assets).size,bytes,compressed});
 });
+test('targeted constructions are corrected without rewriting acceptable alternatives',()=>{
+  for(const [left,right] of [
+    ['Let us to read.','Let us read.'],
+    ['One of my friend has a bike.','One of my friends has a bike.'],
+    ['Our school offer lunch.','Our school offers lunch.'],
+    ['She is responsible of feeding the cat.','She is responsible for feeding the cat.'],
+    ['We look forward to meet him.','We look forward to meeting him.'],
+    ['We met in order to help them.','We met in order to help them.']
+  ])assert.equal(grade(q,[left,'']).parts[0].minimal,right);
+  const answer=sample[0].replace('entrance','door');
+  const r=grade(q,[answer,'']).parts[0];
+  assert.equal(r.score,null);assert.equal(r.checks[0].cost,0);
+  assert.match(r.checks[0].detail,/entrance/);
+});
+test('exact phrase retrieval discards unrelated single-character matches',()=>{
+  const docs=sets.flatMap(q=>q.items.map(i=>({title:i.zh,text:i.basic+' '+i.advanced})));
+  const search=indexSearch(docs);
+  assert.equal(search('同儕壓力',100).length,1);
+  assert.equal(filterSets(sets,'#003','','','',{})[0].id,'local0');
+  assert.ok(filterSets(sets,'假設語氣','','','',{}).length>=6);
+});
+test('service worker can serve the project and all offline dependencies without a network',async()=>{
+  const {runInNewContext}=await import('node:vm');
+  const scope='https://example.org/practice/';
+  const cached=new Map(),events={};
+  const self={registration:{scope},clients:{claim(){}},addEventListener:(k,f)=>{events[k]=f}};
+  const caches={
+    async open(){return {async addAll(requests){
+      for(const req of requests){
+        const f=req.url.slice(scope.length);
+        assert.ok(existsSync(file(f)),f);
+        cached.set(req.url,readFileSync(file(f),'utf8'));
+      }
+    }}},
+    async keys(){return ['unrelated-app']},
+    async match(k){return cached.get(k)}
+  };
+  const fetch=()=>{throw Error('No network')};
+  runInNewContext(readFileSync(file('sw.js'),'utf8'),{self,caches,URL,Request,fetch});
+  let promise;
+  for(const e of ['install','activate']){
+    events[e]({waitUntil:p=>{promise=p}});await promise;
+  }
+  async function offline(url){
+    let res;events.fetch({request:new Request(url),respondWith:p=>{res=p}});return res;
+  }
+  assert.match(await offline(scope),/譯習室/);
+  for(const [url,data] of cached)assert.equal(await offline(url),data);
+  assert.equal(await offline(scope+'other.txt'),undefined);
+  assert.equal(await offline('https://example.org/elsewhere/index.html'),undefined);
+});

@@ -1,4 +1,4 @@
-import {topics,levels,files,compile,filterSets,indexSearch} from './data.mjs';
+import {topics,levels,files,compile,filterSets,createIndex} from './data.mjs';
 import {grade,words} from './grade.mjs';
 import {read,save,warnStorage,answers,cleanNotes,cleanRecords,stats} from './store.mjs';
 import {icon as I} from './icons.mjs';
@@ -203,7 +203,7 @@ function analysis(p,i) {
     ${p.found.length?`<div class="found">${I('checkring',17)}<span>${p.same?'內容符合參考譯法':'找到相關用詞'} · ${p.found.join('、')}</span></div>`:''}
     ${corrections}
     ${p.minimal!==p.text?`<div class="version">最小修改</div><p class="en" lang="en">${esc(p.minimal)}</p>`:''}
-    ${p.zero?'':p.checks.map(c=>`<div class="uncertain"><b>${c.desc}</b><p>${esc(c.detail)}</p>
+    ${p.zero?'':p.checks.map(c=>`<div class="uncertain"><b>${esc(c.desc)}</b><p>${esc(c.detail)}</p>
       <div class="row">${['ok','miss'].map((v,k)=>`<button class="pick" data-do="decide" data-key="${c.id}" data-v="${c.state===v?'':v}" aria-pressed="${c.state===v}">${k?'漏譯或有誤 −0.5':'意思相符'}</button>`).join('')}</div></div>`).join('')}
     ${p.checks.length?`<button data-do="decide" data-key="${i}z" data-v="${p.zero?'':'miss'}" class="link edit right">${p.zero?'恢復分項核對':'整句未達意，記 0 分'}</button>`:''}
     <button class="link edit" data-do="focus" data-i="${i}">${I('pen',15)}修改第 ${i+1} 句</button>
@@ -217,6 +217,13 @@ function micro(l){
     <div class="row">${order.map(k=>`<button class="pick" data-do="quiz" data-tag="${l.id}" data-v="${k}" aria-pressed="${answered===k}" ${ready?'disabled':''}>${esc(l[k])}</button>`).join('')}</div>
     <div role="status">${answered?`<p class="${ready?'good':'bad'}">${ready?'答對了。':'再想想。'}${l.rule}</p>`:''}</div></section>`;
 }
+function nextPractice(lesson){
+  const key=lesson.id;
+  const candidates=db.sets.filter(x=>x!==q&&x.items.some(item=>item.lesson.id===key));
+  const next=candidates.find(x=>!records[x.id]?.done)||candidates[0];
+  if(!next)return '';
+  return `<div class="follow"><small>同考點再練 · ${lesson.title}</small><button class="link" data-do="jump" data-id="${next.id}">#${pad(next.no)} ${next.title} ${I('arrow',16)}</button></div>`;
+}
 function coachPanel() {
   const lesson=db.lessons.get(coachTag||report.tags[0]);
   const counts=new Map();
@@ -226,7 +233,7 @@ function coachPanel() {
    ${counts.size?`<p>${[...counts].map(([t,n])=>db.lessons.get(t).title+' × '+n).join('　')}</p>`:''}
    <div class="assist"><b>${lesson.title}</b><p>${lesson.rule}</p><p class="en">${esc(lesson.example)}</p></div>
    <div class="row sources"><small>考點來源</small>${tags.map(t=>`<button class="link" data-do="lesson" data-tag="${t}">${db.lessons.get(t).title}</button>`).join('')}</div>
-   <div id="micro">${micro(lesson)}</div>
+   <div id="micro">${micro(lesson)}</div>${nextPractice(lesson)}
    ${ai.ready&&tags.length>1?'<button class="link" data-do="choose" id="choose">用本機 AI 再選考點</button>':''}`;
 }
 function renderResults() {
@@ -249,13 +256,17 @@ function renderResults() {
   const button=main.querySelector('.actions [data-do="refs"]');
   if(button)button.setAttribute('aria-expanded',showRefs);
 }
-function saveResult(){
+function saveResult(recheck=false){
   const rec=record(),r=report;
   const entry={a:draft.a.slice(),choices:{...choices},when:Date.now(),score:r.score,tags:r.tags.slice(0,8),help:report.help};
   if(r.full || !rec.done)rec.last=entry;
   if(r.full) rec.done=true;
-  if(r.parts.some(p=>p.zero||p.marks.some(m=>m.cost)||(!r.missing&&p.checks.some(c=>c.cost)))){
+  const error=r.parts.some(p=>p.zero||p.marks.some(m=>m.cost)||p.checks.some(c=>c.cost));
+  if(error){
+    if(!rec.review)report.autoAdded=true;
     rec.review=true;rec.wrong=entry;
+  }else if(recheck && report.autoAdded){
+    rec.review=false;delete rec.wrong;report.autoAdded=false;
   }
   persist();
 }
@@ -286,8 +297,8 @@ async function choose(){
 function regrade(el) {
   const top=el.getBoundingClientRect().top,key=el.dataset.key;
   if(el.dataset.v)choices[key]=el.dataset.v;else delete choices[key];
-  const help=report.help;report=grade(q,draft.a,choices);report.help=help;coachTag='';aiTicket++;
-  saveResult();renderResults();
+  const {help,autoAdded}=report;report=grade(q,draft.a,choices);Object.assign(report,{help,autoAdded});coachTag='';aiTicket++;
+  saveResult(true);renderResults();
   const replace=main.querySelector('[data-key="'+key+'"]');
   if(replace)window.scrollBy(0,replace.getBoundingClientRect().top-top);
   if(!report.missing)toast('本次估分 '+report.score+' / '+report.max);
@@ -301,7 +312,7 @@ function searchBox(query,placeholder) {
 }
 function bank(){
   main.innerHTML=`<div class="between heading"><h1>練習題庫</h1><button class="btn outline" data-do="reset">清除篩選</button></div>
-    <div class="filter">${searchBox(filters.query,'搜尋題目、單字或考點')}
+    <div class="filter">${searchBox(filters.query,'搜尋題號、單字或考點')}
     ${selectHtml('topic','全部主題',topics,filters.topic)}
     ${selectHtml('level','全部難度',Object.fromEntries(levels.map(l=>[l,l])),filters.level)}
     ${selectHtml('state','全部狀態',{new:'未完成',done:'已完成',saved:'收藏',review:'錯題'},filters.state)}</div>
@@ -347,7 +358,7 @@ function past(id){
     const p=result.parts[i];return `<div class="compare"><b>${x.zh}</b><p class="en answer">${esc(p.text)||'未作答'}</p>
     ${p.minimal!==p.text?`<div class="version">最小修改</div><p class="en">${esc(p.minimal)}</p>`:''}
     ${p.marks.filter(e=>!e.waived).map(e=>`<p>${e.code} · ${e.why}</p>`).join('')}
-    ${p.checks.filter(e=>e.state!=='ok').map(e=>`<p>${e.state?'已標記':'待確認'} · ${e.desc}</p>`).join('')}
+    ${p.zero?'<p>整句未達意</p>':p.checks.filter(e=>e.state!=='ok').map(e=>`<p>${e.state?'已標記':'待確認'} · ${esc(e.desc)}</p>`).join('')}
     <div class="version">穩健版</div><p class="en">${esc(x.basic)}</p><div class="version gold">進階版</div><p class="en">${esc(x.advanced)}</p></div>`;
   }).join('')}<button class="btn primary" data-do="again" data-id="${id}">重新練習</button>`);
 }
@@ -363,11 +374,32 @@ function makeIndex(){
     ...[...db.lessons.values()].map(l=>({title:l.title,text:l.rule+' '+l.example,kind:'lesson',l})),
     ...db.sets.flatMap(x=>x.items.map(item=>({title:item.zh,text:item.basic+' '+item.advanced,kind:'phrase',item,q:x})))
   ];
-  return {docs,search:indexSearch(docs)};
+  const idx=createIndex(docs);
+  const entry={docs,search:idx.search,ready:false};
+  // Assemble short batches after the first notebook render instead of blocking a keystroke.
+  function build(){
+    if(searchNotes!==entry)return;
+    if(screen!=='notes'){entry.resume=build;return}
+    const start=performance.now();
+    do {
+      if(idx.build(8)){
+        entry.ready=true;
+        if(noteQuery.trim())noteList();
+        return;
+      }
+    }while(performance.now()-start<4);
+    setTimeout(build,8);
+  }
+  setTimeout(build,16);
+  return entry;
 }
 function noteList() {
   searchNotes??=makeIndex();
-  const results=(noteQuery.trim()?searchNotes.search(noteQuery,600):searchNotes.docs).filter(n=>noteTab==='all'||noteTab===n.kind);
+  if(searchNotes.resume){setTimeout(searchNotes.resume,0);searchNotes.resume=null}
+  const key=noteQuery.trim().toLowerCase();
+  const entries=!key?searchNotes.docs:searchNotes.ready?searchNotes.search(noteQuery,600):
+    searchNotes.docs.filter(n=>(n.title+' '+n.text).toLowerCase().includes(key));
+  const results=entries.filter(n=>noteTab==='all'||noteTab===n.kind);
   const cards=results.slice(page*PAGE,page*PAGE+PAGE).map((n,i)=>{
     const controls=n.kind==='lesson'?`<button class="link" data-do="lesson" data-tag="${n.l.id}">考點小測 ${I('arrow')}</button>`:
       n.kind==='phrase'?`<button class="link" data-do="jump" data-id="${n.q.id}">前往第 ${pad(n.q.no)} 組 ${I('arrow')}</button>`:`<button class="link" data-do="add" data-i="${n.i}">編輯筆記</button>`;
@@ -497,7 +529,7 @@ const actions={
   },
   related:({tag})=>{closeDialog();filters={query:db.lessons.get(tag).title,topic:'',level:'',state:''};go('bank')},
   decide:(_,el)=>regrade(el),focus:({i})=>{$('ans'+i).focus();$('ans'+i).scrollIntoView({block:'center'})},
-  wrong:()=>{const r=record();r.review=!r.review;if(r.review)r.wrong={a:draft.a.slice(),choices:{...choices},tags:report.tags,when:Date.now(),score:report.score,help:report.help};persist();renderResults();toast(r.review?'已加入錯題本':'已移出錯題本')},
+  wrong:()=>{report.autoAdded=false;const r=record();r.review=!r.review;if(r.review)r.wrong={a:draft.a.slice(),choices:{...choices},tags:report.tags,when:Date.now(),score:report.score,help:report.help};persist();renderResults();toast(r.review?'已加入錯題本':'已移出錯題本')},
   master:({id})=>{records[id].review=false;persist();list();toast('已移出錯題本，仍可於紀錄中回顧')},
   reset:()=>{page=0;filters={query:'',topic:'',level:'',state:''};bank()},
   page:({i})=>{page+=Number(i);screen==='notes'?noteList():list();frame()},

@@ -1,15 +1,19 @@
-export const prefix='yixi.translation.v1.';
+// Test frames have their own session-only records and never access the learner's history.
+const preview=new URLSearchParams(globalThis.location?.search).get('preview');
+const isolated=['320','390','430'].includes(preview);
+const storage=()=>isolated?sessionStorage:localStorage;
+export const prefix='yixi.translation.v1.'+(isolated?'test.'+preview+'.':'');
 let onError=()=>{};
 export function warnStorage(fn){ onError=fn }
 const tmp=new Map();
 export function read(key,fallback) {
   if(tmp.has(key))return tmp.get(key);
-  try {return JSON.parse(localStorage.getItem(prefix+key))??fallback}
+  try {return JSON.parse(storage().getItem(prefix+key))??fallback}
   catch {onError();return fallback}
 }
 export function save(key,value){
   tmp.set(key,value);
-  try {localStorage.setItem(prefix+key,JSON.stringify(value))}
+  try {storage().setItem(prefix+key,JSON.stringify(value))}
   catch {onError()}
 }
 const clip=(str,n)=>typeof str==='string'?str.slice(0,n):'';

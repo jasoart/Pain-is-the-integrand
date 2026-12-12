@@ -308,3 +308,5 @@ dialog .between:first-child{margin-bottom:12px}
  .actions .btn{padding-inline:8px}
 }
 @media print{header,aside,button,.controls,#notice{display:none!important}.columns{display:block}.panel{box-shadow:none}.wrap{width:100%}}
+
+.follow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:8px}

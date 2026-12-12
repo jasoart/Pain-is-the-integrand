@@ -15,7 +15,7 @@ let db,q,records,notes,draft,screen,report,choices={},showRefs=false,steps=[0,0]
 let toastTimer,writeTimer,filterTimer,storageWarned=false,aiTicket=0,coachTag='';
 let timer=0,endTime=0,page=0;
 let filters={query:'',topic:'',level:'',state:''},noteQuery='',noteTab='all';
-let queue=[],quickAnswers={},reviewList=false;
+let queue=[],quickAnswers={},quizPage={},reviewList=false;
 const font=()=>document.documentElement.dataset.size=read('large',false)?'large':'normal';
 const theme=()=>document.documentElement.dataset.theme=read('theme','auto');
 font();theme();
@@ -74,7 +74,7 @@ function flush() {
 function restoreDraft() {
   const data=read('draft.'+q.id,{});
   draft={a:answers(data?.a),help:!!data?.help};
-  choices={};report=null;steps=[0,0];showRefs=false;quickAnswers={};aiTicket++;
+  choices={};report=null;steps=[0,0];showRefs=false;quickAnswers={};quizPage={};aiTicket++;
 }
 function select(id,blank=false){
   if(!db.byId.has(id))return;
@@ -210,12 +210,19 @@ function analysis(p,i) {
   </section>`;
 }
 function micro(l){
-  const answered=quickAnswers[l.id], ready=answered==='good';
-  const order=(q.no+l.id.length)%2?['good','bad']:['bad','good'];
-  return `<section class="quiz"><h3>一題快練</h3>
-    <p class="en" lang="en">${esc(l.before)}<strong>${ready?esc(l.good):'____'}</strong>${esc(l.after)}</p>
-    <div class="row">${order.map(k=>`<button class="pick" data-do="quiz" data-tag="${l.id}" data-v="${k}" aria-pressed="${answered===k}" ${ready?'disabled':''}>${esc(l[k])}</button>`).join('')}</div>
+  const n=quizPage[l.id]||0,x=l.quizzes[n];
+  const answered=quickAnswers[l.id+n], ready=answered==='good';
+  const order=(q.no+l.id.length+n)%2?['good','bad']:['bad','good'];
+  return `<section class="quiz"><div class="between"><h3>考點快練　${n+1} / 2</h3>
+    <button class="link" data-do="swapQuiz" data-tag="${l.id}">換一題 ${I('next',15)}</button></div>
+    <p class="en" lang="en">${esc(x.before)}<strong>${ready?esc(x.good):'____'}</strong>${esc(x.after)}</p>
+    <div class="row">${order.map(k=>`<button class="pick" data-do="quiz" data-tag="${l.id}" data-v="${k}" aria-pressed="${answered===k}" ${ready?'disabled':''}>${esc(x[k])}</button>`).join('')}</div>
     <div role="status">${answered?`<p class="${ready?'good':'bad'}">${ready?'答對了。':'再想想。'}${l.rule}</p>`:''}</div></section>`;
+}
+function refreshQuiz(tag) {
+  const l=db.lessons.get(tag);
+  if(dialog.open&&$('lessonQuiz'))$('lessonQuiz').innerHTML=micro(l);
+  if($('micro')&&report&&(coachTag||report.tags[0])===tag)$('micro').innerHTML=micro(l);
 }
 function nextPractice(lesson){
   const key=lesson.id;
@@ -231,7 +238,7 @@ function coachPanel() {
   const tags=report.tags.slice(0,3);
   return `<div class="between"><h2>${I('sparkle')} 本機教練</h2><small id="aiNote">${coachTag?'AI 選題':'依本次作答'}</small></div>
    ${counts.size?`<p>${[...counts].map(([t,n])=>db.lessons.get(t).title+' × '+n).join('　')}</p>`:''}
-   <div class="assist"><b>${lesson.title}</b><p>${lesson.rule}</p><p class="en">${esc(lesson.example)}</p></div>
+   <div class="assist"><b>${lesson.title}</b><p>${lesson.rule}</p></div>
    <div class="row sources"><small>考點來源</small>${tags.map(t=>`<button class="link" data-do="lesson" data-tag="${t}">${db.lessons.get(t).title}</button>`).join('')}</div>
    <div id="micro">${micro(lesson)}</div>${nextPractice(lesson)}
    ${ai.ready&&tags.length>1?'<button class="link" data-do="choose" id="choose">用本機 AI 再選考點</button>':''}`;
@@ -239,7 +246,7 @@ function coachPanel() {
 function renderResults() {
   const out=$('results');if(!out)return;
   let result='';
-  if($('advice'))$('advice').textContent=report?(report.missing?'逐項核對尚未辨識的內容，同義譯法可保留。':'已完成批改，可以用一題快練複習本次考點。'):'先找出每句的主詞和動詞，再補上時間、地點或原因。';
+  if($('advice'))$('advice').textContent=report?(report.missing?'逐項核對尚未辨識的內容，同義譯法可保留。':'已完成批改，可以用考點快練複習本次考點。'):'先找出每句的主詞和動詞，再補上時間、地點或原因。';
   if(report){
     const r=report, review=record().review;
     result=`<section class="panel block" id="grade" tabindex="-1">
@@ -422,9 +429,9 @@ function finishNote(){
 }
 function lesson(tag){
   const l=db.lessons.get(tag);if(!l)return;
-  openDialog(l.title,`<p>${l.rule}</p><p class="en answer">${esc(l.example)}</p>
+  openDialog(l.title,`<p>${l.rule}</p>
   <div id="lessonQuiz">${micro(l)}</div>
-  <button data-do="related" data-tag="${tag}" class="link">搜尋相關題目 ${I('arrow')}</button>`);
+  ${db.sets.some(s=>s.items.some(x=>x.lesson.id===tag))?`<button data-do="related" data-tag="${tag}" class="link">搜尋相關題目 ${I('arrow')}</button>`:''}`);
 }
 function help(){
   openDialog('使用說明',`<h3>先試著寫兩句</h3><p>每組包含兩句相關的中文。可以只批改一句，完成兩句才計入組數。鍵盤可用 Ctrl 或 ⌘ 加 Enter 送出。換題會保留草稿。</p>
@@ -523,10 +530,10 @@ const actions={
   timer:timeMenu, start:({i})=>{closeDialog();flush();restoreDraft();endTime=Date.now()+i*60000;practice();tick()},
   tip:({i})=>toggleHint(+i,false),fold:({i})=>toggleHint(+i,true),
   lesson:({tag})=>lesson(tag),quiz:({tag,v})=>{
-    quickAnswers[tag]=v;const l=db.lessons.get(tag);
-    if($('lessonQuiz'))$('lessonQuiz').innerHTML=micro(l);
-    if($('micro')&&report&&(coachTag||report.tags[0])===tag)$('micro').innerHTML=micro(l);
+    quickAnswers[tag+(quizPage[tag]||0)]=v;
+    refreshQuiz(tag);
   },
+  swapQuiz:({tag})=>{quizPage[tag]=1-(quizPage[tag]||0);refreshQuiz(tag)},
   related:({tag})=>{closeDialog();filters={query:db.lessons.get(tag).title,topic:'',level:'',state:''};go('bank')},
   decide:(_,el)=>regrade(el),focus:({i})=>{$('ans'+i).focus();$('ans'+i).scrollIntoView({block:'center'})},
   wrong:()=>{report.autoAdded=false;const r=record();r.review=!r.review;if(r.review)r.wrong={a:draft.a.slice(),choices:{...choices},tags:report.tags,when:Date.now(),score:report.score,help:report.help};persist();renderResults();toast(r.review?'已加入錯題本':'已移出錯題本')},

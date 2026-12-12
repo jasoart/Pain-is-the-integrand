@@ -11,10 +11,14 @@ const searchTerms={
   with:'with o oc 附帶狀況',purpose:'so that in order to',time:'時間副詞子句'
 };
 export function compile(raw) {
-  const lessons = new Map(lines(raw.lessons).map(line => {
-    const [id, title, rule, quiz] = line.split('|');
+  function drill(quiz) {
     const [,before, good, bad, after] = quiz.match(/^(.*?)\[([^\]/]+)\/([^\]]+)\](.*)$/);
-    return [id,{id,title,rule,before,good,bad,after,example:before+good+after}];
+    return {before,good,bad,after,example:before+good+after};
+  }
+  const lessons=new Map(lines(raw.lessons).map(line=>{
+    const [id,title,rule,a,b]=line.split('|');
+    const quizzes=[drill(b||a),drill(a)];
+    return [id,{id,title,rule,example:quizzes[1].example,quizzes}];
   }));
   const sets = [];
   function parse(s) {

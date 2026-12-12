@@ -23,11 +23,17 @@ test('122 distinct pairs, balanced by topic and level, plus source examples',()=
     assert.equal(sets.filter(q=>!q.source&&q.topic===topic&&q.level===level).length,8);
   assert.equal(sets.filter(q=>q.source).length,2);
 });
-test('86 unique lesson cards have complete micro quizzes',()=>{
+test('86 lesson cards have two distinct drills each, 172 unique examples in total',()=>{
   assert.equal(lessons.size,86);
-  for(const x of lessons.values()){
-    assert.ok(x.rule&&x.good&&x.bad&&x.title);assert.notEqual(x.good,x.bad);assert.doesNotMatch(x.example,/[[\]]/);
+  const examples=new Set();
+  for(const l of lessons.values()){
+    assert.equal(l.quizzes.length,2);assert.ok(l.rule&&l.title);
+    for(const x of l.quizzes){
+      assert.ok(x.good&&x.bad);assert.notEqual(x.good,x.bad);assert.doesNotMatch(x.example,/[[\]]/);
+      examples.add(x.example);
+    }
   }
+  assert.equal(examples.size,172);
 });
 test('all 488 translations and 244 mixed pairs pass, with valid aligned segments',()=>{
   for (const s of sets) {

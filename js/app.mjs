@@ -1,4 +1,4 @@
-import {vocabRound,vocabQuiz,summarizeVocab} from './vocab-coach.mjs';
+import {vocabRound,vocabQuiz,summarizeVocab,cleanVocabSession} from './vocab-coach.mjs';
 import {tasksFor,cleanProgress,updateProgress,correctionMatches,contextQuiz,diagnosis,transferLesson,mergeProgress} from './remediation.mjs';
 import {topics,levels,files,compile,filterSets,createIndex} from './data.mjs';
 import {grade,words,liveIssue} from './grade.mjs';
@@ -80,7 +80,7 @@ function progress(s) {
 }
 function loadProfile(){
   records=cleanRecords(read('records',{}),db);notes=cleanNotes(read('notes',[]));
-  repairProgress=cleanProgress(read('repairProgress',{}));repairSession=null;vocabSession=null;
+  repairProgress=cleanProgress(read('repairProgress',{}));repairSession=null;vocabSession=cleanVocabSession(read('vocabSession',null));
   attempts=timeline(read('attempts',[]),records,db);
   samples=cleanSamples(read('samples',[]));learn=read('learn',true)!==false;
   live=read('live',false)===true;
@@ -325,7 +325,7 @@ function repairState(){return repairProgress[repairSession.task.key]||{stage:0,t
 
 function vocabExplanation(quiz){
  if(!quiz.details)return '';
- return '<section class="assist"><h3>線索與選項解析</h3><p>'+esc(quiz.clue)+'</p><p>'+esc(quiz.zh)+'</p>'+quiz.details.map((o,i)=>'<details '+(i===quiz.correct?'open':'')+'><summary>'+esc(String.fromCharCode(65+i)+'. '+o.word+' · '+o.pos+' '+o.meaning+' · L'+o.level+' · '+o.type)+'</summary><p>'+esc(o.why)+'</p><p class="en" lang="en">'+esc(o.example)+'</p><p>'+esc(o.translation)+'</p></details>').join('')+'<p>核心搭配：'+esc(quiz.collocations.join('／'))+'</p><p>近義辨析：'+esc(quiz.contrast)+'</p><small>歷屆關聯：'+esc(quiz.link)+'；詞彙級別查自 KB1，題目及例句均為自擬。</small></section>';
+ return '<section class="assist"><h3>線索與選項解析</h3><p>'+esc(quiz.clue)+'</p><p>'+esc(quiz.zh)+'</p>'+quiz.details.map((o,i)=>'<details '+(i===quiz.correct?'open':'')+'><summary>'+esc(String.fromCharCode(65+i)+'. '+o.word+(o.pos?' · '+o.pos+' '+o.meaning:'')+(o.level?' · L'+o.level+(o.headword!==o.word?'（原形 '+o.headword+'）':''):'')+' · '+o.type)+'</summary><p>'+esc(o.why)+'</p><p class="en" lang="en">'+esc(o.example)+'</p><p>'+esc(o.translation)+'</p></details>').join('')+'<p>核心搭配：'+esc(quiz.collocations.join('／'))+'</p><p>近義辨析：'+esc(quiz.contrast)+'</p><small>歷屆關聯：'+esc(quiz.link||'搭配補強（無歷屆題號）')+'；詞彙級別若有標示，查自 KB1，題目及例句均為自擬。</small></section>';
 }
 function vocabStart(){
  if(endTime)return;
@@ -349,10 +349,10 @@ function renderVocab(){
 function vocabPick({i}){
  const s=vocabSession,q=s&&vocabRound[s.index],n=Number(i);
  if(!q||Number.isInteger(s.answers[q.id])||!Number.isInteger(n)||n<0||n>=4)return;
- s.answers[q.id]=n;renderVocab();
+ s.answers[q.id]=n;save('vocabSession',s);renderVocab();
 }
-function vocabNext(){if(vocabSession&&Number.isInteger(vocabSession.answers[vocabRound[vocabSession.index]?.id])){vocabSession.index++;renderVocab()}}
-function vocabReset(){vocabSession={index:0,answers:{}};renderVocab()}
+function vocabNext(){if(vocabSession&&Number.isInteger(vocabSession.answers[vocabRound[vocabSession.index]?.id])){vocabSession.index++;save('vocabSession',vocabSession);renderVocab()}}
+function vocabReset(){vocabSession={index:0,answers:{}};save('vocabSession',vocabSession);renderVocab()}
 function vocabReview({id}){const q=vocabRound.find(q=>q.id===id);if(q)openDialog('詞彙錯題解析',vocabExplanation(vocabQuiz(q))+'<button class="btn primary" data-do="vocabStart">返回診斷</button>')}
 
 function renderRepair(){
@@ -367,7 +367,7 @@ function renderRepair(){
    if(task.semantic)body+='<p>'+esc(task.zh)+'</p><p>重新翻譯整句，尤其注意：'+esc(task.desc||'中文語意完整性')+'</p>';
    else body+='<p>原句：'+esc(task.sentence.slice(0,task.pos))+'<strong>['+esc(task.orig||'缺漏')+']</strong>'+esc(task.sentence.slice(task.pos+task.orig.length))+'</p><p>請只填入括號內的正確替換文字。若應刪除，留空提交。</p>';
  }else if(s.stage===1){
-   body+='<p class="muted">'+esc(quiz.source)+'</p><p class="en" lang="en">'+esc(quiz.prompt)+'</p><p>'+esc(quiz.zh)+'</p><div class="row">'+quiz.options.map((o,j)=>'<button class="pick" data-do="repairQuiz" data-i="'+j+'" aria-pressed="'+(selected===j)+'">'+esc(o)+'</button>').join('')+'</div>';
+   body+='<p class="muted">'+esc(quiz.source)+'</p><p class="en" lang="en">'+esc(quiz.prompt)+'</p>'+(quiz.details?'':'<p>'+esc(quiz.zh)+'</p>')+'<div class="row">'+quiz.options.map((o,j)=>'<button class="pick" data-do="repairQuiz" data-i="'+j+'" aria-pressed="'+(selected===j)+'">'+esc(o)+'</button>').join('')+'</div>';
  }else{
    const target=s.stage===2?repairSession.transfer.drill:repairSession.item;
    body+='<p>'+esc(target.zh)+'</p><p class="muted">'+(s.stage===2?'用同一考點翻譯新的句子。':'不看參考答案，重新翻譯原句。')+'</p>';

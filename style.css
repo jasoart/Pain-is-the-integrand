@@ -456,3 +456,11 @@ nav a{min-width:68px}
  .area span{font-size:.75rem}
  .bars small{font-size:.64rem}
 }
+
+.handoff p{margin:6px 0 12px;font-size:.93rem}
+.handoff .link{min-height:44px}
+.handoff textarea{width:100%;font-size:16px;overflow-wrap:anywhere}
+.handoff .btn{white-space:normal;text-align:center}
+.handoff .field{font-size:.92rem;min-width:0;grid-template-columns:minmax(0,1fr)}
+.handoff details{margin:0}
+.handoff h3{font-size:1.03rem;margin-top:14px}

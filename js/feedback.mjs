@@ -91,11 +91,12 @@ export function analysis(p,i,hints,drill=false){
 
 // Standalone writing practice has its own controls and never writes to the
 // two-sentence report or the learner's stored grades.
-export function drillView(lesson,part){
+export function drillView(lesson,part,review){
   const item=lesson.drill;
   return `<p class="muted">仿擬題 · 單句練習，不計入均分</p>
     <div class="drillPrompt">${esc(item.zh)}</div>
-    ${part?`${analysis(part,0,null,true)}
+    ${part?`<button class="btn outline wide" data-do="drillGemini">${I("sparkle",16)}用 Gemini 批改</button>
+      ${geminiSummary(review)}${analysis(part,0,review?.hints,true)}
       ${versions(item)}${contrast(lesson)}
       <button class="btn outline wide" data-do="drillEdit">${I('pen',16)}再寫一次</button>`:
       `<textarea id="drillAnswer" rows="3" lang="en" maxlength="700" aria-label="單句英譯" placeholder="試著翻成英文…" autocorrect="off" spellcheck="false"></textarea>
@@ -118,4 +119,10 @@ export function reviewText(q,parts){
     if(targets.length)rows.push('我想核對　'+targets.join('、'));
   });
   return rows.join('\n');
+}
+
+export function geminiSummary(review){
+  if(!review)return '';
+  return `<div class="assist" role="status"><b>${esc(review.estimate||'已載入 Gemini 建議')}</b>
+    <p>依貼回的內容整理，僅供比對。保留本機估分與個人紀錄。</p></div>`;
 }

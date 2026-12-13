@@ -4,9 +4,9 @@ import {read,save,warnStorage,answers,cleanNotes,cleanRecords,stats,profile,prof
 import {timeline,dashboard,personalTip} from './insights.mjs';
 import {icon as I} from './icons.mjs';
 import {ai} from './coach.mjs';
-import {esc,examStrip,sourceLinks,references,analysis,versions,contrast,points,drillView,reviewText} from './feedback.mjs';
+import {esc,examStrip,sourceLinks,references,analysis,versions,contrast,points,drillView,reviewText,geminiSummary} from './feedback.mjs';
 import {cleanSamples,feedback,fit,prioritize} from './learning.mjs';
-import {reviewInput,reviewHint,transfer,importedHints} from './inference.mjs';
+import {reviewInput,reviewHint,transfer,mobileReview} from './inference.mjs';
 
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(3,'0');
@@ -301,8 +301,8 @@ function renderResults() {
       ${r.full?`<div class="split">${r.parts.map((p,i)=>`<span>第 ${i+1} 句　${p.score==null?'待核對':p.score+' / 4'}</span>`).join('')}</div>`:''}
       ${r.score!=null&&r.score<=r.max/2?`<div class="callout">先做一件事　找出中文裡「誰做什麼」，用英文寫出主詞和動詞，再補細節。</div>`:''}
       <p class="muted">${r.missing?'未辨識的改寫先不扣分。核對原意與文法，每處確認的錯誤扣 0.5，同一處只標一次。':'本機能辨識部分常見錯誤，仍需自行確認整句語意與文法。'}${r.full?'':'單句不計入完成組數。'}</p>
-      <div class="row guidance"><button class="link" id="reviewAI" data-do="reviewAI">${I('sparkle',16)}${ai.ready?'重新核對':'本機 AI 設定'}</button>
-      <button class="link" data-do="geminiWeb">Gemini 網頁複核 ${I('next',15)}</button><small id="aiProgress" role="status">${esc(r.aiStatus||aiEstimate(r))}</small></div>
+      ${geminiSummary(r.webReview)}<div class="row guidance"><button class="btn outline" data-do="geminiWeb">${I("sparkle",16)}用 Gemini 批改</button><button class="link" id="reviewAI" data-do="reviewAI">${I('sparkle',16)}${ai.ready?'重新核對':'本機 AI 設定'}</button>
+      <small id="aiProgress" role="status">${esc(r.aiStatus??aiEstimate(r))}</small></div>
       ${r.parts.map((p,i)=>analysis(p,i,r.hints)).join('')}
       <button class="link" data-do="externalReview">整理原題與作答，交給學測中譯英名師複核 ${I('next',15)}</button>
       <div class="row"><button class="btn outline" data-do="retry">${I('redo')}重新練習</button><button class="btn primary" data-do="next">下一組 ${I('arrow')}</button></div>
@@ -342,7 +342,8 @@ function submit(){
   if(report.full){showRefs=true;draft.help=true;flush()}
   preflight(0);preflight(1);saveResult();renderResults();
   $('grade').focus({preventScroll:true});$('grade').scrollIntoView({block:'start'});
-  if(ai.ready)reviewAI();
+  if(read('openGemini',false)===true)geminiWeb();
+  else if(ai.ready)reviewAI();
 }
 function modelLabel(){
   return ai.ready?'Gemini Nano':ai.phase==='downloadable'?'首次啟用':ai.running?'檢查中':'教材批改';
@@ -367,6 +368,7 @@ async function reviewAI(){
   if(!ai.ready){settings(true);return}
   if(!report)return;
   const active=report,ticket=++aiTicket;
+  if(active.webReview){delete active.webReview;delete active.hints;renderResults()}
   const button=$('reviewAI');
   if(button)button.disabled=true;
   const label=text=>{
@@ -394,22 +396,46 @@ async function reviewAI(){
   if($('reviewAI'))$('reviewAI').disabled=false;
 }
 let exchange;
-function geminiWeb(){
-  if(!report)return;
-  if(exchange?.report!==report){
-    exchange={report,job:transfer(q,report,crypto.randomUUID())};
-  }
-  openDialog('用 Gemini 網頁複核',`<p>先複製這份資料，再貼到自己的 Gemini 對話。只有你貼上後，Gemini 才會收到題目與作答。</p>
-    <textarea id="reviewText" aria-label="Gemini 複核內容" rows="5" readonly>${esc(exchange.job.request)}</textarea>
-    <div class="row guidance"><button class="btn primary" data-do="copyReview">複製複核內容</button><a class="link" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">開啟 Gemini ↗</a></div>
+const handoffs=new WeakMap();
+function geminiWeb(single=false){
+  const target=single?drill?.part:report;
+  if(!target)return;
+  const question=single?{items:[drill.lesson.drill]}:q;
+  const result=single?{parts:[target]}:target;
+  if(!handoffs.has(target))handoffs.set(target,transfer(question,result,crypto.randomUUID()));
+  const job=handoffs.get(target);
+  exchange={target,single,job};
+  openDialog('Gemini 批改',`<div class="handoff">
+    <p>只分享本題、參考資料及你的作答。請先移除個資，並確認你符合 Gemini 的使用資格。</p>
+    <details><summary>預覽要分享的內容</summary><textarea id="reviewText" aria-label="Gemini 複核內容" rows="5" readonly>${esc(job.request)}</textarea></details>
+    <h3>1　送出作答</h3>
+    <p>到 Gemini 貼上並送出。若可選模型，建議選輕量或快速模式。</p>
+    <a class="btn primary wide" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" data-do="copyReview">${I('sparkle',17)}複製並開啟 Gemini ↗</a>
+    <div class="between"><button class="link" data-do="copyReview">只複製文字</button>
+      ${navigator.share?'<button class="link" data-do="shareReview">系統分享</button>':''}</div>
     <small id="copyStatus" role="status"></small>
-    <label class="field">貼回回覆末尾的 JSON 判斷結果<textarea id="returned" autocomplete="off" rows="3" maxlength="640" spellcheck="false"></textarea></label>
-    <button class="btn outline" data-do="importHints">比對本次作答</button><p id="hintError" class="bad" role="status"></p>`);
+    <h3>2　帶回批改結果</h3>
+    <label class="field">貼上整段回覆，也可只貼回回覆末尾的 JSON<textarea id="returned" autocomplete="off" rows="3" maxlength="16000" spellcheck="false" placeholder="在這裡長按貼上…"></textarea></label>
+    <button class="btn primary wide" data-do="importHints">比對本次作答</button>
+    <p id="hintError" class="bad" role="status"></p>
+    ${single?'<button class="link" data-do="backDrill">返回單句練習</button>':''}
+  </div>`);
+}
+async function shareReview(){
+  const message=$('copyStatus');
+  try{
+    await navigator.share({text:$('reviewText').value});
+    message.textContent='分享視窗已關閉，請確認已在 Gemini 送出。';
+  }catch(e){message.textContent=e.name==='AbortError'?'已取消分享。':'請改用複製文字。'}
 }
 function importHints(){
-  const hints=exchange?.report===report&&importedHints($('returned').value,exchange.job);
-  if(!hints){$('hintError').textContent='格式或題號不符，請只貼回這次複核的 JSON 物件。';return}
-  aiTicket++;report.hints=hints;report.aiStatus='已載入 Gemini 網頁建議。'+aiEstimate(report);
+  if(!exchange){$('hintError').textContent='作答已變更，請重新開啟批改。';return}
+  const {target,single,job}=exchange;
+  const review=target===(single?drill?.part:report)&&mobileReview($('returned').value,job);
+  if(!review){$('hintError').textContent='無法比對這次作答。請確認回覆末尾有完整的 JSON，且沒有換題或修改答案。';return}
+  if(single){drill.review=review;showDrill();return}
+  aiTicket++;report.hints=review.hints;report.webReview=review;
+  report.aiStatus=review.estimate?'':aiEstimate(report);
   closeDialog();renderResults();$('grade').scrollIntoView({block:'start'});
 }
 function regrade(el) {
@@ -571,7 +597,7 @@ function lesson(tag){
   ${db.sets.some(s=>s.items.some(x=>x.lesson.id===tag))?`<button data-do="related" data-tag="${tag}" class="link">搜尋相關題目 ${I('arrow')}</button>`:''}`);
 }
 function showDrill(revise=false){
-  openDialog(drill.lesson.title,drillView(drill.lesson,drill.part));
+  openDialog(drill.lesson.title,drillView(drill.lesson,drill.part,drill.review));
   if(!drill.part){
     $('drillAnswer').value=revise?drill.text:'';
     $('drillAnswer').focus({preventScroll:true});
@@ -586,16 +612,18 @@ function gradeDrill(choice){
     drill.text=text;
   }else if(choice.v)drill.choices[choice.key]=choice.v;
   else delete drill.choices[choice.key];
+  drill.review=null;
   drill.part=grade({items:[drill.lesson.drill]},[drill.text],drill.choices).parts[0];
   showDrill();
-  if(ai.ready&&!choice)reviewDrill(drill,drill.part);
+  if(!choice&&read('openGemini',false)===true)geminiWeb(true);
+  else if(ai.ready&&!choice)reviewDrill(drill,drill.part);
   if(choice)dialog.querySelector('[data-key="'+choice.key+'"]')?.focus();
 }
 async function reviewDrill(attempt,part){
   const job=reviewInput(attempt.lesson.drill,part,{complete:true});
   if(!job)return;
   const codes=await ai.review(job.payload);
-  if(!codes||drill!==attempt||attempt.part!==part||!dialog.open)return;
+  if(!codes||attempt.review||drill!==attempt||attempt.part!==part||!dialog.open)return;
   job.ids.forEach((id,j)=>{
     const box=$('drillAi-'+(id==='whole'?'0whole':id));
     if(box)box.textContent='Gemini Nano · '+reviewHint(codes[j],part.checks.find(c=>c.id===id));
@@ -609,7 +637,7 @@ function externalReview(){
 async function copyReview(){
   const field=$('reviewText'),message=$('copyStatus');
   try{await navigator.clipboard.writeText(field.value);message.textContent='已複製。'}
-  catch{field.focus();field.select();message.textContent='已選取文字，請使用裝置的複製功能。'}
+  catch{const panel=field.closest('details');if(panel)panel.open=true;field.focus();field.select();message.textContent='已選取文字，請使用裝置的複製功能。'}
 }
 function help(){
   openDialog('使用說明',`<h3>先試著寫兩句</h3><p>每組包含兩句相關的中文。可以只批改一句，完成兩句才計入組數。鍵盤可用 Ctrl 或 ⌘ 加 Enter 送出。換題會保留草稿。</p>
@@ -631,6 +659,9 @@ function aiStatus() {
 function settings(openModel=false){
   openDialog('設定',`<div class="between setting"><label for="theme">外觀</label>${selectHtml('theme','跟隨系統',{light:'淺色',dark:'深色'},read('theme','auto'))}</div>
   <label class="between setting">加大題目與作答文字<input type="checkbox" id="large" ${read('large',false)?'checked':''}></label>
+  <h3>Gemini 批改</h3>
+  <label class="between setting">交卷後開啟 Gemini 分享視窗<input type="checkbox" id="openGemini" ${read('openGemini',false)===true?'checked':''}></label>
+  <small>雙句題與單句練習都適用。由你選擇是否分享，不會自動外傳，也不需要金鑰。</small>
   <h3>本機教練</h3>
   <label class="between setting">打字時提醒拼字與文法<input type="checkbox" id="live" ${live?'checked':''}></label>
   <small>停筆後只提醒一處，不先給解答。計時練習時關閉。</small>
@@ -724,7 +755,7 @@ const actions={
   timer:timeMenu, start:({i})=>{closeDialog();flush();restoreDraft();endTime=Date.now()+i*60000;practice();tick()},
   tip:({i})=>toggleHint(+i,false),fold:({i})=>toggleHint(+i,true),
   reveal:()=>{if(!showRefs)refs();else $('refs')?.scrollIntoView({block:'start'})},
-  externalReview,copyReview,geminiWeb,importHints,aiSettings:()=>settings(true),
+  externalReview,copyReview,shareReview,geminiWeb:()=>geminiWeb(),drillGemini:()=>geminiWeb(true),backDrill:()=>showDrill(),importHints,aiSettings:()=>settings(true),
   drill:({tag})=>{
     const lesson=db.lessons.get(tag);
     if(!lesson)return;
@@ -790,6 +821,7 @@ document.addEventListener('change',e=>{
   const el=e.target;
   if(['topic','level','state'].includes(el.id)){filters[el.id]=el.value;page=0;list()}
   if(el.id==='live'){live=el.checked;save('live',live);preflight(0);preflight(1)}
+  if(el.id==='openGemini')save('openGemini',el.checked);
   if(el.id==='autoNano'){save('autoNano',el.checked);aiTicket++;setupAI()}
   if(el.id==='learn'){learn=el.checked;save('learn',learn)}
   if(el.id==='large'){save('large',el.checked);font()}

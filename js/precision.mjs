@@ -81,6 +81,7 @@ export function acceptedFor(item,id){
    const t=s.replace(re,repl);
    if(t!==s)out.add(t);
  }
+ const first=[...out];for(const s of first){for(const [re,repl] of equivalents){if(out.size>=18)break;const v=s.replace(re,repl);if(v!==s)out.add(v)}if(out.size>=18)break}
  return [...out];
 }
 // Additional context-bound mistakes. Each rule is generated only when its
@@ -114,6 +115,24 @@ const expansions=[
 ];
 // Remove constructions whose grammaticality can legitimately depend on
 // broader context: "and also", reason is because, adjective choice, etc.
+const precise=[
+ [/\b(?:decides?|decided|hopes?|hoped|plans?|planned|promises?|promised|agrees?|agreed|expects?|expected|learns?|learned|wants?|wanted|refuses?|refused) (to (?:go|do|use|keep|visit|learn|study|help|read|write|speak|work|make|take|join|share|protect|improve|reduce|choose|leave|save|find|start|finish|be|have))\b/gi,m=>m[1].slice(3),'F','purpose','此動詞後接另一個動作時用 to + 原形動詞。'],
+ [/\b(?:different) (from) (?=[a-z]+)/gi,()=> 'of','P','strategy','表示與某事物不同可用 different from。'],
+ [/\b(?:concentrate|concentrates|concentrated|concentrating) (on) (?=[a-z]+)/gi,()=> 'in','P','strategy','專注於某事用 concentrate on。'],
+ [/\b(?:in response) (to) (?=[a-z]+)/gi,()=> 'for','P','strategy','回應某事使用 in response to。'],
+ [/\b(?:in charge) (of) (?=[a-z]+)/gi,()=> 'for','P','strategy','負責某事使用 in charge of。'],
+ [/\b(?:in terms) (of) (?=[a-z]+)/gi,()=> 'for','P','strategy','就某方面而言使用 in terms of。'],
+ [/\b(?:at the age) (of) (?=\d|[a-z])/gi,()=> 'in','P','strategy','在某個年齡用 at the age of。'],
+ [/\b(?:thank|thanks|thanked|thanking|blame|blames|blamed|blaming) (?:us|them|me|him|her|you|students|people) (for) (?=[a-z]+ing\b)/gi,()=> 'to','P','strategy','thank/blame 人 for 事情。'],
+ [/\b(?:provide|provides|provided|providing) (?:us|them|me|him|her|you|students|people|children|visitors) (with) (?=[a-z]+)/gi,()=> 'of','P','strategy','provide 人 with 物。'],
+ [/\b(?:arrive|arrives|arrived|arriving) (at) (?:the|a|our|their|my) (?:park|station|airport|school|office|hotel|library)\b/gi,()=> 'to','P','strategy','抵達具體地點用 arrive at。'],
+ [/\b(?:arrive|arrives|arrived|arriving) (in) (?:Taipei|Taiwan|Japan|London|Paris|China|Canada|Yilan)\b/g,()=> 'to','P','strategy','抵達城市或國家用 arrive in。'],
+ [/\b(?:very|really|quite) (interested) in\b/gi,()=> 'interesting','F','strategy','描述人的感受用 interested；interesting 表示引起興趣。'],
+ [/\b(much|far|even) (?=(?:better|worse|cheaper|easier|harder|larger|smaller|more|less) than\b)/gi,()=> 'very','F','compare','比較級可用 much/far/even 加強；不用 very 修飾比較級。'],
+ [/\b(?:should|must|can|could|may|might|will|would) (be) (?:replaced|introduced|enforced|protected|used|made|built|given|seen|known|changed|improved|required|allowed)\b/gi,()=> 'is','V','passive','情態助動詞後用原形 be，再接過去分詞。'],
+ [/\b(?:is|are|was|were) (becoming|changing|increasing|growing|developing|getting|improving|learning|working|studying)\b/gi,m=>({becoming:'become',changing:'change',increasing:'increase',growing:'grow',developing:'develop',getting:'get',improving:'improve',learning:'learn',working:'work',studying:'study'})[m[1].toLowerCase()],'T','progressive','進行式使用 be + V-ing。'],
+ [/\b(?:many|several|different|various|a few) (opportunities|communities|families|cities|responsibilities|experiences|methods|resources|opinions|traditions|customs|solutions)\b/gi,m=>({opportunities:'opportunity',communities:'community',families:'family',cities:'city',responsibilities:'responsibility'})[m[1].toLowerCase()]||m[1].slice(0,-1),'N','few','此處數量詞後需複數可數名詞。']
+];
 const safeExpansions=expansions.filter((_,i)=>![0,3,19,20,21,23].includes(i)).concat([
  [/\b(a) (?=book|student|teacher|school|group|friend|problem|decision|good|great|new|small|large|long|short|big|different|beautiful|useful|university|unique|young|wonderful|safe|simple|difficult|clear|strong|public|local|special|common|personal|healthy|real|single|whole|world|day|year|week|month|place|plan|chance|choice|way|reason|goal|lesson|language|picture|photo)\b/gi,()=> 'an','A','article','冠詞依後方單字的發音選擇，此處使用 a。'],
  [/\b(an) (?=apple|idea|animal|activity|event|example|experience|opportunity|important|interesting|excellent|easy|old|ordinary|unusual|umbrella|honest|hour|English|effort|environment|answer|article|adult|exercise|accident|advantage|effect|issue|organization)\b/gi,()=> 'a','A','article','冠詞依後方單字的發音選擇，此處使用 an。'],
@@ -124,7 +143,7 @@ const safeExpansions=expansions.filter((_,i)=>![0,3,19,20,21,23].includes(i)).co
 ]);
 export function additionalErrors(accepted){
  const out=[];
- for(const reference of accepted)for(const [re,make,code,tag,why] of safeExpansions){
+ for(const reference of accepted)for(const [re,make,code,tag,why] of [...safeExpansions,...precise]){
   for(const m of reference.matchAll(new RegExp(re.source,re.flags+'d'))){
    const pos=m.indices[1][0],fix=m[1];let original=make(m);
    if(!original||original===fix)continue;

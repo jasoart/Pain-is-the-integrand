@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {tasksFor,contextQuiz,correctionMatches,cleanProgress,updateProgress,diagnosis} from '../js/remediation.mjs';
+import {tasksFor,contextQuiz,correctionMatches,cleanProgress,updateProgress,diagnosis,mergeProgress} from '../js/remediation.mjs';
 test('four stages advance only when passed and stay bounded',()=>{
  let p={};for(const v of [false,true,false,true,true,true,true])p=updateProgress(p,'life0:0:F',v);
  assert.equal(p['life0:0:F'].stage,4);assert.equal(p['life0:0:F'].tries,7);
@@ -13,3 +13,5 @@ test('actual deducted error yields one targeted task and case is enforced for ca
  const x=contextQuiz(t,{quizzes:[{good:'into',bad:'to',before:'divide',after:' groups'}],contrast:{why:'分組'},rule:'divide into'});assert.equal(x.options.length,4);assert.equal(x.options[x.correct],'into');assert.equal(x.why.length,4);
  assert.equal(correctionMatches({fix:'English',code:'CAP'},'english'),false);assert.equal(diagnosis(t).title,'介系詞');
 });
+
+ test('backup merges latest progress',()=>{const a={x:{stage:1,tries:1,when:10}},b={x:{stage:3,tries:4,when:20},y:{stage:2,tries:2,when:5}};assert.deepEqual(mergeProgress(a,b),b);});

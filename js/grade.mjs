@@ -1,7 +1,7 @@
 import {matchLattice} from './precision.mjs';
 import {matchesExam,examCues} from './exams.mjs';
 import {constructions} from './rubric.mjs';
-import {planFor,teacherCodes,choiceCost,scoreFor} from './teacher-rules.mjs';
+import {planFor,teacherCodes,choiceCost,scoreFor,lessonError} from './teacher-rules.mjs';
 
 const variants = new Map();
 for(const line of [
@@ -105,7 +105,7 @@ function edits(s,exact,item) {
       const wrong=item.basic.replace(fix,bad);
       if(s===wrong||s+'.'===wrong){
         const tag=item.lesson.id;
-        const code=tag==='form'?'C3':tag==='spell'?'S1':'G1';
+        const code=tag==='form'?'C3':tag==='spell'?'S1':lessonError[tag]||'STR';
         add(item.basic.indexOf(fix),bad,fix,code,tag,why);
       }
     }
@@ -113,7 +113,7 @@ function edits(s,exact,item) {
     if(contrast?.bad&&contrast.fix&&item.basic.indexOf(contrast.fix)>=0&&item.basic.indexOf(contrast.fix)===item.basic.lastIndexOf(contrast.fix)){
       const wrong=item.basic.replace(contrast.fix,()=>contrast.bad);
       if(s===wrong||s+'.'===wrong){
-        const tag=item.lesson.id, code=({perfect:'T',past:'T',passive:'V',agreement:'SV',article:'A',uncount:'N',form:'CAP',spell:'SP',divide:'P',respect:'P'})[tag]||'F';
+        const tag=item.lesson.id, code=lessonError[tag]||'STR';
         add(item.basic.indexOf(contrast.fix),contrast.bad,contrast.fix,code,tag,contrast.why);
       }
     }
@@ -248,7 +248,9 @@ function analyze(item,answer,i,choices,seen) {
     minimal=minimal.slice(0,e.pos)+fix+minimal.slice(e.pos+e.orig.length);
   }
   const stable=cleanSentence(minimal);
-  const same=matches(stable) && !/[^a-zA-Z0-9\s.,!'’‘"“”()?:;\-–—]/.test(minimal.normalize('NFKC'));
+  const hardStops=s=>(s.replace(/[.!?]["'”’)]*\s*$/,'').match(/[.!?;:]/g)||[]).length;
+  const structuralPunctuation=matches(stable)&&hardStops(minimal)>Math.max(...plan.accepted.map(hardStops));
+  const same=!structuralPunctuation&&matches(stable) && !/[^a-zA-Z0-9\s.,!'’‘"“”()?:;\-–—]/.test(minimal.normalize('NFKC'));
   const vocab=new Set();
   for(const token of words(minimal)){
     for(const form of forms(token)){
@@ -282,6 +284,7 @@ function analyze(item,answer,i,choices,seen) {
       else ask(k,label,part,coverage,undefined,k);
     });
     if(!same){
+      if(structuralPunctuation)ask('extra','句子斷點與標點','字詞符合接受譯法，但句中多了句號、分號或冒號。請確認沒有把主詞、動詞或子句拆開；合法分句可保留。',1,'form');
       for(const v of qualifierHits){
         // Exact removal from the reference: replace a broad chunk alert with
         // the more precise modifier alert, not a second deduction.

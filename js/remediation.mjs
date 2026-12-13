@@ -37,6 +37,12 @@ export function contextQuiz(task,lesson){
  const text=[task.orig,task.fix,task.why,task.desc].filter(Boolean).join(' ');
  const hit=['P','W','F','T','M'].includes(task.code)?vocabCases.find(x=>x.re.test(text)):null;
  if(hit)return {...hit,source:'英文名師 · 搭配／語境仿擬'};
+ // For localized errors, contrast the actual written form with its correction.
+ if(!task.semantic&&task.orig!==task.fix&&task.sentence&&Number.isInteger(task.pos)){
+   const correct=task.fix||'（刪除）',wrong=task.orig||'（不填）';
+   const opts=task.key.length%2?[wrong,correct]:[correct,wrong];
+   return {prompt:task.sentence.slice(0,task.pos)+'_____'+task.sentence.slice(task.pos+task.orig.length),options:opts,correct:opts.indexOf(correct),why:opts.map(o=>o===correct?'正確修正：'+task.why:'此處保留原錯法：'+task.why),zh:'原句局部辨析；下一關才是新句遷移。',source:'中譯英名師 · 實際錯處辨析'};
+ }
  const x=lesson.quizzes[0];
  const opts=[x.good,x.bad];
  // Stable rotation keeps the correct answer from always occupying first place.
@@ -72,4 +78,13 @@ export function correctionMatches(task,input){
  // capitalization and punctuation must be practiced exactly.
  if(['CAP','PUNC'].includes(task.code))return a===b;
  return a.toLowerCase()===b.toLowerCase();
+}
+
+export function transferLesson(task,lessons,defaultLesson){
+ const fallback={M:'strategy',STR:'strategy',T:'past',V:'passive',SV:'agreement',N:'few',A:'article',P:'divide',F:'allow',W:'cause',PR:'strategy',ORD:'question',SP:'spell',CAP:'form',PUNC:'form'};
+ if(['SP','CAP','PUNC','A','SV','V'].includes(task.code))return lessons.get(fallback[task.code])||defaultLesson;
+ return lessons.get(task.tag)||lessons.get(fallback[task.code])||defaultLesson;
+}
+export function mergeProgress(local,imported){
+ const a=cleanProgress(local),b=cleanProgress(imported);for(const [k,v] of Object.entries(b))if(!a[k]||v.when>a[k].when)a[k]=v;return cleanProgress(a);
 }

@@ -1,4 +1,4 @@
-import {tasksFor,cleanProgress,updateProgress,correctionMatches,contextQuiz,diagnosis} from './remediation.mjs';
+import {tasksFor,cleanProgress,updateProgress,correctionMatches,contextQuiz,diagnosis,transferLesson,mergeProgress} from './remediation.mjs';
 import {topics,levels,files,compile,filterSets,createIndex} from './data.mjs';
 import {grade,words,liveIssue} from './grade.mjs';
 import {read,save,warnStorage,answers,cleanNotes,cleanRecords,stats,profile,profiles,nameProfile,switchProfile} from './store.mjs';
@@ -300,7 +300,7 @@ function repairOverview(){
 }
 function openRepair(question,task){
  const lesson=db.lessons.get(task.tag)||question.items[task.i].lesson;
- repairSession={task,lesson,item:question.items[task.i],quiz:contextQuiz(task,lesson),feedback:'',answer:'',selected:null};
+ repairSession={task,lesson,transfer:transferLesson(task,db.lessons,lesson),item:question.items[task.i],quiz:contextQuiz(task,lesson),feedback:'',answer:'',selected:null};
  renderRepair();
 }
 function repairStart({i,key}){
@@ -335,12 +335,12 @@ function renderRepair(){
  }else if(s.stage===1){
    body+='<p class="muted">'+esc(quiz.source)+'</p><p class="en" lang="en">'+esc(quiz.prompt)+'</p><p>'+esc(quiz.zh)+'</p><div class="row">'+quiz.options.map((o,j)=>'<button class="pick" data-do="repairQuiz" data-i="'+j+'" aria-pressed="'+(selected===j)+'">'+esc(o)+'</button>').join('')+'</div>';
  }else{
-   const target=s.stage===2?lesson.drill:repairSession.item;
+   const target=s.stage===2?repairSession.transfer.drill:repairSession.item;
    body+='<p>'+esc(target.zh)+'</p><p class="muted">'+(s.stage===2?'用同一考點翻譯新的句子。':'不看參考答案，重新翻譯原句。')+'</p>';
  }
  if(s.stage!==1)body+='<textarea id="repairAnswer" rows="3" lang="en" maxlength="700" aria-label="補強作答" autocorrect="off" spellcheck="false">'+esc(answer||'')+'</textarea><button class="btn primary" data-do="repairSubmit">送出檢查</button>';
  if(feedback)body+='<div class="assist" role="status"><p>'+esc(feedback)+'</p></div>';
- if(s.stage!==1)body+='<details><summary>卡住了？看考點提示</summary><p>'+esc(lesson.rule)+'</p></details>';
+ if(s.stage!==1)body+='<details><summary>卡住了？看考點提示</summary><p>'+esc(s.stage===2?repairSession.transfer.rule:lesson.rule)+'</p></details>';
  openDialog('錯誤補強',body);
 }
 function finishRepair(success,message){
@@ -358,7 +358,7 @@ function repairSubmit(){
    const ok=correctionMatches(t,input);
    finishRepair(ok,ok?'修正正確。下一步用不同語境確認觀念。':'尚未符合指定修正。請看規則及原句；這是局部修正練習，不代表其他自由譯法錯誤。');return;
  }
- const item=s===2?repairSession.lesson.drill:repairSession.item;
+ const item=s===2?repairSession.transfer.drill:repairSession.item;
  if(!/[a-z]/i.test(input)){repairSession.feedback='請先輸入英文譯文。';renderRepair();return}
  const p=grade({items:[item]},[input]).parts[0],ok=p.score===4&&!p.missing;
  const errors=p.marks.filter(m=>m.cost).map(m=>m.orig+' → '+m.fix+'：'+m.why);
@@ -405,6 +405,7 @@ function renderResults() {
       ${r.score!=null&&r.score<=r.max/2?`<div class="callout">先做一件事　找出中文裡「誰做什麼」，用英文寫出主詞和動詞，再補細節。</div>`:''}
       <p class="muted">${r.missing?'未辨識的改寫先不扣分。核對原意與文法，一般錯誤扣 0.5，主要語意漏譯可扣 1；同一根因不重複計分。':'依名師規則離線估分；同義改寫、疑義及未能確定的語意不自動扣分。'}${r.full?'':'單句不計入完成組數。'}</p>
       ${r.parts.map((p,i)=>analysis(p,i)).join('')}
+      ${Object.keys(r.codeCounts||{}).length?`<p class="muted">有效扣分代碼：${Object.entries(r.codeCounts).map(([k,n])=>esc(k)+' × '+n).join('、')}</p>`:''}
       <button class="link" data-do="externalReview">整理原題與作答，交給學測中譯英名師複核 ${I('next',15)}</button>
       <div class="row"><button class="btn outline" data-do="retry">${I('redo')}重新練習</button><button class="btn primary" data-do="next">下一組 ${I('arrow')}</button></div>
     </section><section id="coachResult" class="panel block">${coachPanel()}</section>`;
@@ -663,7 +664,7 @@ function backup() {
     const d=read('draft.'+x.id,null);
     if(d?.a?.some?.(a=>a))drafts[x.id]=d;
   }
-  const blob=new Blob([JSON.stringify({app:'yixi/1',records,notes,drafts,attempts})],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({app:'yixi/1',records,notes,drafts,attempts,repairProgress})],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yixi-'+new Date().toISOString().slice(0,10)+'.json';
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
@@ -676,7 +677,7 @@ async function importFile(file){
     const data=JSON.parse(await file.text());
     if(profile().id!==owner)return;
     if(data?.app!=='yixi/1'||!data.records||!Array.isArray(data.notes))throw Error();
-    incoming={records:cleanRecords(data.records,db),notes:cleanNotes(data.notes),drafts:data.drafts,attempts:timeline(data.attempts,{},db)};
+    incoming={records:cleanRecords(data.records,db),notes:cleanNotes(data.notes),drafts:data.drafts,attempts:timeline(data.attempts,{},db),repairProgress:cleanProgress(data.repairProgress)};
     openDialog('合併備份',`<p>讀到 ${Object.keys(incoming.records).length} 組紀錄、${incoming.notes.length} 筆筆記。重複作答保留較新版本，收藏和錯題合併，保留本機已有的草稿。筆記上限 200 筆。</p><button class="btn primary" data-do="merge">確認合併</button>`);
   }catch{if($('importInfo'))$('importInfo').textContent='無法讀取，請選擇從譯習室匯出的 JSON 備份。'}
 }
@@ -697,6 +698,7 @@ function merge() {
   }
   for(const note of incoming.notes)if(notes.length<200&&!notes.some(x=>x.title===note.title&&x.text===note.text))notes.push(note);
   attempts=timeline([...incoming.attempts,...attempts],records,db);save('attempts',attempts);
+  repairProgress=mergeProgress(repairProgress,incoming.repairProgress);save('repairProgress',repairProgress);
   save('notes',notes);searchNotes=null;incoming=null;persist();restoreDraft();closeDialog();route();toast('已合併備份');
 }
 function toggleBookmark(id) {

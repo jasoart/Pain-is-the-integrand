@@ -2,9 +2,11 @@ import {acceptedFor,additionalErrors,compileLattice,qualifierPlans} from './prec
 import {vocabulary} from './vocab-levels.mjs';
 // Per-prompt deterministic rubric. Teaching estimates, not official scores.
 // Sources: 學測中譯英名師 KB01/03/08; 英文名師 KB3 (word usage and collocations).
-export const rubricVersion='teacher-rules-2';
+export const rubricVersion='teacher-rules-3';
 export const teacherCodes=Object.freeze({M1:'M',M2:'M',M3:'M',M4:'M',M5:'M',T1:'T',T2:'T',T3:'T',T4:'T',V1:'F',V2:'F',V3:'SV',V4:'F',V5:'F',V6:'SV',V7:'F',V8:'F',V9:'STR',V10:'F',V11:'F',V12:'F',V13:'F',V14:'F',N1:'A',N2:'N',N3:'N',N4:'N',N5:'N',P1:'P',P2:'PUNC',P3:'P',P4:'P',P5:'P',P6:'P',P7:'P',P8:'W',C1:'CAP',C2:'CAP',C3:'CAP',S1:'SP',S2:'SP',A1:'F',G1:'STR'});
 export const stages=Object.freeze(['語意','句構','時態語態','名詞與代名詞','介系詞與搭配','拼字與標點']);
+// KB01/03: classify authored contrasts by their diagnosed root.
+export const lessonError=Object.freeze({past:'T',present:'SV',perfect:'T',pastPerfect:'T',passive:'V',progressive:'T',part:'STR',reduced:'F',relative:'STR',where:'STR',what:'STR',whether:'STR',question:'ORD',time:'T',if:'T',would:'T',until:'ORD',only:'ORD',cleft:'STR',as:'STR',while:'STR',although:'STR',even:'STR',however:'STR',because:'STR',thanks:'P',why:'STR',soResult:'STR',so:'STR',purpose:'F',both:'STR',contrast:'STR',partial:'M',necessarily:'M',mean:'F',more:'STR',compare:'F',equal:'STR',super:'F',one:'N',number:'SV',few:'N',uncount:'N',agreement:'SV',parallel:'F',gerund:'F',let:'F',make:'F',allow:'F',help:'F',keep:'F',find:'F',prevent:'P',ask:'F',suggest:'F',avoid:'F',remember:'F',stop:'F',promise:'T',borrow:'W',spend:'F',take:'W',used:'F',with:'F',without:'F',instead:'F',besides:'F',worth:'F',difficulty:'F',enough:'ORD',willing:'F',able:'F',remind:'P',surprise:'F',expect:'F',notice:'F',modal:'F',noLonger:'ORD',best:'F',by:'F',there:'STR',lie:'P',imperative:'STR',form:'CAP',article:'A',spell:'SP',strategy:'STR',mixed:'T',divide:'P',respect:'P',progress:'N',sight:'F',cause:'W',unless:'STR',degree:'F',sequence:'M'});
 // Create exact, item-specific error variants only from accepted translations.
 function scopedVariants(accepted,item){
   const specs=[
@@ -57,7 +59,7 @@ function scopedVariants(accepted,item){
     if(pos<0||pos!==example.lastIndexOf(c.fix))continue;
     const wrong=example.slice(0,pos)+c.bad+example.slice(pos+c.fix.length);
     if(known.has(wrong.toLowerCase())||result.some(x=>x.wrong===wrong))continue;
-    result.push({wrong,pos,original:c.bad,fix:c.fix,code:'G1',tag:item.lesson.id,why:c.why});
+    result.push({wrong,pos,original:c.bad,fix:c.fix,code:lessonError[item.lesson.id]||'STR',tag:item.lesson.id,why:c.why});
   }
   return result;
 }

@@ -54,3 +54,5 @@ test('morning run paraphrase with surrounding quotation marks scores full marks'
  const q=db.byId.get('life0');for(const s of ['Last week, I promised to keep my friend company on his morning runs every day.','"Last week, I promised to keep my friend company on his morning runs every day."']){const r=grade(q,[s,'']);assert.equal(r.score,4);assert.equal(r.missing,0);}
  const wrong=grade(q,['Next week, I promised to keep my friend company on his morning runs every day.','']);assert.notEqual(wrong.score,4);
 });
+
+ test('extra sentence break requires review',()=>{const item=db.byId.get('life0').items[0],p=grade({items:[item]},[item.basic.replace('Last week','Last. week')]).parts[0];assert.equal(p.score,null);assert.ok(p.checks.some(c=>c.id==='0uextra'));});

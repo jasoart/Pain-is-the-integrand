@@ -83,7 +83,7 @@ export function analysis(p,i,hints,drill=false){
     ${p.score==null&&p.range?`<p class="muted">目前核對區間：${p.range[0]}–${p.range[1]} / 4（只按已列核對項試算，非最終分數）</p>`:''}
     ${p.same&&p.score===4?'<p class="good">語意與文法已符合本題接受譯法；不要求逐字相同。</p>':''}
     ${labels[0]?`<div class="found">${I('checkring',17)}<span>${esc(labels[0])}</span></div>`:''}
-    ${p.score!=null&&p.deduction&&!p.zero&&!p.severe?`<p class="muted">4 − ${p.deduction*2} × 0.5 ＝ ${p.score} 分</p>`:''}
+    ${p.score!=null&&p.deduction&&!p.zero&&!p.severe?`<p class="muted">4 − ${p.deduction} ＝ ${p.score} 分（只計有效扣分）</p>`:''}
     ${p.zero?'<p class="bad">整句未達意 · 已自行記為 0 分</p>':''}${p.severe?'<p class="bad">嚴重偏離原意：本句最高 1.5 分（教學估分）</p>':''}
     ${p.zero?'':p.checks.map(c=>check(c,p,hints,c===first&&p.missing>1,action)).join('')}
     ${p.marks.map(e=>correction(e,p,action)).join('')}

@@ -1,3 +1,4 @@
+import {diagnosis} from './remediation.mjs';
 import {icon as I} from './icons.mjs';
 export const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 
@@ -53,10 +54,14 @@ function costLabel(e,p){
   return '−'+e.cost;
 }
 function correction(e,p,action){
+  const d=diagnosis(e);
   return `<div class="issue">
     <div class="between"><small>第 ${e.pos+1} 字元 · ${esc(e.teacherCode||e.code)}</small><b>${costLabel(e,p)}</b></div>
     <p class="en"><del>${esc(e.orig)||'句尾'}</del> → <strong>${esc(e.fix)}</strong></p>
-    <div>${esc(e.why)} ${p.zero?'':`<button class="link" data-do="${action}" data-key="${e.id}" data-v="${e.waived?'':'ok'}">${e.waived?'恢復扣分':'保留原寫法'}</button>`}</div></div>`;
+    <p><strong>${esc(d.title)}：</strong>${esc(e.why)}</p>
+    <details><summary>為什麼錯？如何避免？</summary><p>${esc(d.rule)}</p><p>${esc(d.tip)}</p><p>本處修正：<span lang="en">${esc(e.orig)||'（缺漏）'} → ${esc(e.fix)||'（刪除）'}</span></p></details>
+    ${action==='decide'&&!e.waived&&!p.zero?`<button class="btn outline" data-do="repairStart" data-i="${e.id[0]}" data-key="${e.id}">這個錯誤的閉環練習</button>`:''}
+    <div>${p.zero?'':`<button class="link" data-do="${action}" data-key="${e.id}" data-v="${e.waived?'':'ok'}">${e.waived?'恢復扣分':'保留原寫法'}</button>`}</div></div>`;
 }
 function check(c,p,hints,first,action){
   return `<div class="uncertain">
@@ -64,6 +69,7 @@ function check(c,p,hints,first,action){
       <b>${['miss','major'].includes(c.state)?costLabel(c,p):''}</b></div>
     <b>${esc(c.desc)}</b>
     <p>${c.code==='M1'&&!c.desc.startsWith('核對')?'可對照這段譯法　':''}${esc(c.detail)}</p>
+    ${action==='decide'&&['miss','major'].includes(c.state)?`<button class="btn outline" data-do="repairStart" data-i="${c.id[0]}" data-key="${c.id}">補強這個語意錯誤</button>`:''}
     <div class="row">${(c.majorEligible?['ok','miss','major']:['ok','miss']).map((v,k)=>`<button class="pick" data-do="${action}" data-key="${c.id}" data-v="${c.state===v?'':v}" aria-pressed="${c.state===v}">${k===2?'主要語意錯（−1）':k?'一般錯誤（−0.5）':'意思相符'}</button>`).join('')}</div></div>`;
 }
 export function analysis(p,i,hints,drill=false){
@@ -75,6 +81,7 @@ export function analysis(p,i,hints,drill=false){
     <div class="between"><h3>${drill?'單句批改':'第 '+(i+1)+' 句'}</h3><strong>${p.score==null?'待核對':p.score+' / 4'}</strong></div>
     <p class="en answer" lang="en">${esc(p.text)}</p>
     ${p.score==null&&p.range?`<p class="muted">目前核對區間：${p.range[0]}–${p.range[1]} / 4（只按已列核對項試算，非最終分數）</p>`:''}
+    ${p.same&&p.score===4?'<p class="good">語意與文法已符合本題接受譯法；不要求逐字相同。</p>':''}
     ${labels[0]?`<div class="found">${I('checkring',17)}<span>${esc(labels[0])}</span></div>`:''}
     ${p.score!=null&&p.deduction&&!p.zero&&!p.severe?`<p class="muted">4 − ${p.deduction*2} × 0.5 ＝ ${p.score} 分</p>`:''}
     ${p.zero?'<p class="bad">整句未達意 · 已自行記為 0 分</p>':''}${p.severe?'<p class="bad">嚴重偏離原意：本句最高 1.5 分（教學估分）</p>':''}

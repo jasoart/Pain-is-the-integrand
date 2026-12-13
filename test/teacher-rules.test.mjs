@@ -48,3 +48,9 @@ test('repeated same error in two positions is charged only once',()=>{
 test('ambiguous spans with an identical repair do not block two clear corrections',()=>{
  const item=db.byId.get('tech20').items[1];const a='It are easy of us to forget that some problems worth solving take time to think through.';const p=grade({items:[item]},[a]).parts[0];assert.equal(p.minimal,item.basic);assert.equal(p.score,3);
 });
+
+
+test('morning run paraphrase with surrounding quotation marks scores full marks',()=>{
+ const q=db.byId.get('life0');for(const s of ['Last week, I promised to keep my friend company on his morning runs every day.','"Last week, I promised to keep my friend company on his morning runs every day."']){const r=grade(q,[s,'']);assert.equal(r.score,4);assert.equal(r.missing,0);}
+ const wrong=grade(q,['Next week, I promised to keep my friend company on his morning runs every day.','']);assert.notEqual(wrong.score,4);
+});

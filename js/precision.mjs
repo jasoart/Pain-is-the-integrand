@@ -1,6 +1,23 @@
 // KB01-03: bounded, deterministic matching against an individual prompt.
 // Never infer a grammar penalty from a word overlap or a missing keyword.
 const authored={
+ 'life0:1':[
+ 'Last week, I promised to keep my friend company on his morning runs every day.',
+ 'Last week, I promised my friend that I would run with him every morning.',
+ 'Last week, I promised to go jogging with my friend every morning.',
+ 'I promised my friend last week that I would accompany him on his daily morning runs.',
+ 'Last week, I promised to join my friend for a run every morning.',
+ 'Last week, I promised my friend I would jog with him every morning.',
+ 'I promised last week to keep my friend company on his daily morning runs.',
+ 'Last week, I promised to run with my friend each morning.',
+ 'I made a promise last week to go running with my friend every morning.',
+ ],
+ 'life0:2':[
+ 'Even though I really wanted to sleep a little longer today, I still arrived at the park on time.',
+ 'Though I wanted to get a little more sleep today, I made it to the park on time.',
+ 'Despite really wanting to sleep a little longer today, I still reached the park on time.',
+ 'I really wanted to sleep a little longer today, but I still got to the park on time.'
+ ],
  'exam115:1':['More and more high school English teachers have already increased the proportion of English they use in the classroom.','Currently, an increasing number of senior high school English teachers have raised the percentage of English they use in class.','Nowadays, a growing number of high school English teachers have increased the proportion of their classroom instruction conducted in English.'],
  'exam115:2':['They group students according to their English proficiency and organize a wide range of listening and speaking activities.','They split students into different groups according to their English ability and carry out a variety of listening and speaking activities.','They organize students into different groups according to their level of English and hold diverse listening and speaking activities.'],
  'exam114:1':['Human imagination and creativity are the most powerful forces driving technological advancement.','The greatest driving force behind advances in technology is human imagination and creativity.','No other force drives technological progress more than human imagination and creativity.'],
@@ -17,6 +34,22 @@ const authored={
 // Each replacement preserves construction and meaning in this specific full sentence.
 // Do not replace isolated words such as "can", "must", "only" or "all".
 const equivalents=[
+ [/^Although /,'Even though '],
+ [/^Even though /,'Although '],
+ [/\bevery morning\b/g,'each morning'],
+ [/\beach morning\b/g,'every morning'],
+ [/\bevery day\b/g,'each day'],
+ [/\beach day\b/g,'every day'],
+ [/\bgo running with\b/g,'go jogging with'],
+ [/\bgot to the park on time\b/g,'arrived at the park on time'],
+ [/\barrived at the park on time\b/g,'reached the park on time'],
+ [/\b(to|will|would|can|could|should|must) make use of\b/g,'$1 use'],
+ [/\b(to|will|would|can|could|should|must) take part in\b/g,'$1 participate in'],
+ [/\b(to|will|would|can|could|should|must) participate in\b/g,'$1 take part in'],
+ [/\b(to|will|would|can|could|should|must) put off\b/g,'$1 postpone'],
+ [/\b(to|will|would|can|could|should|must) look for\b/g,'$1 search for'],
+ [/\b(to|will|would|can|could|should|must) help (us|them|him|her|students|people) to\b/g,'$1 help $2'],
+
  [/^In order to /,'To '],
  [/\b in order to (?=[a-z])/g,' to '],
  [/^For example,/,'For instance,'],

@@ -23,9 +23,15 @@ test('blank ChatGPT link requires plugin selection and preview preserves delimit
   const html=reviewPanel(input,r.parts),url=link(html);
   assert.equal(url.origin+url.pathname,chat);
   const prompt=preview(html);
-  assert.match(prompt,/必須先確認使用「學測中譯英名師」外掛/);
+  assert.match(prompt,/批改前外掛審查｜必須先執行/);
   assert.match(prompt,/實際查閱其 KB01 評分規格/);
-  assert.match(prompt,/停止批改，不給分、不提供一般複核/);
+  assert.match(prompt,/審查 A｜未選取、無法確認選取或尚未啟用/);
+  assert.match(prompt,/審查 B｜已選取但無法實際讀取 KB01/);
+  assert.match(prompt,/審查 C｜確認外掛已選取且 KB01 實際讀取成功/);
+  assert.match(prompt,/不分析、不給分、不提供答案或一般複核/);
+  assert.match(prompt,/必須重新執行審查/);
+  assert.match(prompt,/不可只憑使用者確認判定成功/);
+  assert.match(prompt,/直接沿用同一對話的原題與作答/);
   assert.match(prompt,/不可拆成逐字扣分/);
   assert.match(prompt,/M 語意、STR 句構/);
   assert.ok(html.includes('href="'+teacher+'"'));

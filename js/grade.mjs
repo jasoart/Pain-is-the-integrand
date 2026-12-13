@@ -85,7 +85,14 @@ function edits(s,exact,item) {
   const out=[];
   function add(pos,orig,fix,code,tag,why,token=orig.toLowerCase()) {
     if(out.some(e=>e.pos<pos+orig.length && pos<e.pos+e.orig.length))return;
-    out.push({pos,orig,fix,code,tag,why,key:code+':'+token});
+    const category=teacherCodes[code]||code;
+    // A function word alone cannot identify a repeated error. Keep the governing
+    // construction (e.g. divide ... into versus based on).
+    const prefix=s.slice(0,pos).match(/[a-z]+(?:\s+[a-z]+){0,3}\s*$/i)?.[0]?.trim().toLowerCase()||'';
+    const head=prefix.split(/\s+/).filter(Boolean).slice(-3).join(' ');
+    const prep=category==='P'||category==='W';
+    const key=prep?category+':'+tag+':'+token+':'+fix.toLowerCase()+':'+head:category+':'+token;
+    out.push({pos,orig,fix,code,tag,why,key});
   }
   function scan(re,cb) {for(const match of s.matchAll(re))cb(match)}
   if(!exact) {
@@ -276,6 +283,10 @@ function analyze(item,answer,i,choices,seen) {
     });
     if(!same){
       for(const v of qualifierHits){
+        // Exact removal from the reference: replace a broad chunk alert with
+        // the more precise modifier alert, not a second deduction.
+        const broad=checks.findIndex(c=>c.chunk===v.chunk&&c.id===i+'u'+v.chunk&&!c.state);
+        if(broad>=0)checks.splice(broad,1);
         if(!checks.some(c=>c.chunk===v.chunk))ask('qual'+v.id,'核對「'+v.label+'」','原題「'+v.source+'」中的'+v.kind+'須保留，例如 '+v.phrase+'。若用其他方式傳達相同意思，可選意思相符。',1,v.tag,v.chunk);
       }
       const neg=t=>/\b(?:not|never|no|without|neither|nor|nothing|nobody)\b/.test(t);

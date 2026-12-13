@@ -40,3 +40,11 @@ test('additional complete historical paraphrases and all scoped accepted alterna
 test('pending marks show bounded review range without assigning a grade',()=>{
  const r=grade(db.sets[0],['I am not sure.','']);assert.equal(r.score,null);assert.ok(r.range[0]>=0&&r.range[1]<=4&&r.range[0]<=r.range[1]);
 });
+
+
+test('repeated same error in two positions is charged only once',()=>{
+ const item=db.byId.get('life13').items[1];const a=item.basic.replaceAll('it is','it are');const p=grade({items:[item]},[a]).parts[0];assert.equal(p.minimal,item.basic);assert.equal(p.score,3.5);assert.equal(p.marks.filter(m=>m.cost).length,1);
+});
+test('ambiguous spans with an identical repair do not block two clear corrections',()=>{
+ const item=db.byId.get('tech20').items[1];const a='It are easy of us to forget that some problems worth solving take time to think through.';const p=grade({items:[item]},[a]).parts[0];assert.equal(p.minimal,item.basic);assert.equal(p.score,3);
+});

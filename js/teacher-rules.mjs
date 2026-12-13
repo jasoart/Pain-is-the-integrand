@@ -66,7 +66,8 @@ export function makePlan(item,id){
   const units=item.chunks.map((source,i)=>{
     const clean=source.replace(/[，。！？、；：]$/,'').trim();
     const kind=/^(?:近年來|去年|昨天|每天|今天|上個月|在過去|有時|每當|每逢|如今|現在|最近|首先|事實上|其實)$/.test(clean)?'時間／頻率':/^(?:為了|以便|以免|因此|結果|所以|藉由|只為)/.test(clean)?'目的／結果':/^(?:很|非常|極為|甚至|僅|只有|也|仍然)/.test(clean)?'程度／範圍':'主要語意或修飾';
-    return {id:id+':'+i,source:clean,example:item.parts[i],kind,majorEligible:kind!=='程度／範圍'&&kind!=='時間／頻率'};
+    const minor=kind==='程度／範圍'||kind==='時間／頻率'||/^(?:今天早上|昨天晚上|去年夏天|上週|上星期|每天早上|每週|每年|在週末|在課堂上|在學校|有時候|不久前|最近|到目前為止|事實上|其實|然而|因此|此外|例如)$/.test(clean);
+    return {id:id+':'+i,source:clean,example:item.parts[i],kind,majorEligible:!minor,recommended:minor?.5:1};
   });
   const accepted=acceptedFor(item,id);
   const scoped=[...scopedVariants(accepted,item),...additionalErrors(accepted)].filter((r,i,arr)=>arr.findIndex(x=>x.wrong===r.wrong&&x.pos===r.pos&&x.fix===r.fix)===i);

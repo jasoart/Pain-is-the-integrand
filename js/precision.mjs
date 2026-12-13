@@ -4,9 +4,9 @@ const authored={
  'exam115:1':['More and more high school English teachers have already increased the proportion of English they use in the classroom.','Currently, an increasing number of senior high school English teachers have raised the percentage of English they use in class.','Nowadays, a growing number of high school English teachers have increased the proportion of their classroom instruction conducted in English.'],
  'exam115:2':['They group students according to their English proficiency and organize a wide range of listening and speaking activities.','They split students into different groups according to their English ability and carry out a variety of listening and speaking activities.','They organize students into different groups according to their level of English and hold diverse listening and speaking activities.'],
  'exam114:1':['Human imagination and creativity are the most powerful forces driving technological advancement.','The greatest driving force behind advances in technology is human imagination and creativity.','No other force drives technological progress more than human imagination and creativity.'],
- 'exam114:2':['Wonderful objects once featured in science fiction films are now turning into reality one after another.','Amazing things that used to appear in science fiction films are now becoming real one by one.','The magical objects once depicted in science fiction movies are now coming true one by one.'],
+ 'exam114:2':['Wonderful objects once featured in science fiction films are now turning into reality one after another.','Amazing things that used to appear in science fiction films are now becoming real one by one.','The magical objects once depicted in science fiction movies are now becoming real one at a time.'],
  'exam113:1':['Every election season, politicians can always be seen visiting well-known temples in various places.','Whenever elections come around, we always see politicians visiting famous temples across the country.','Politicians are always seen to visit famous temples in different places during each election season.'],
- 'exam113:2':['Apart from praying for favorable election results, they also wish to show respect for local culture and traditions.','They hope not only to pray for good election results but also to show respect for local culture and customs.','Besides praying for good election results, they also hope to express their respect for local culture and customs.'],
+ 'exam113:2':['Apart from praying for favorable election results, they also wish to show respect for local culture and traditions.','Besides praying for good election results, they also hope to express their respect for local culture and customs.'],
  'exam112:1':['History has repeatedly demonstrated that wars can bring about utterly devastating disasters.','History proves again and again that wars can result in extremely terrible disasters.','History has shown repeatedly that war can cause truly dreadful disasters.'],
  'exam112:2':['All human beings ought to pursue the goals of avoiding conflicts and ensuring world peace.','The prevention of conflicts and the maintenance of world peace should be goals pursued by all people.','Avoiding conflicts and securing world peace should be goals for everyone to pursue.'],
  'source0:1':['To keep a pet is not a brief experience in life but a lifelong commitment to an animal.','Owning a pet is not a temporary life experience but a lifetime commitment to an animal.'],
@@ -27,7 +27,6 @@ const equivalents=[
  [/\ba variety of (?=[a-z])/g,'a range of '],
  [/\bcarry out (research|activities|experiments|a plan|the plan)\b/g,'conduct $1'],
  [/\bconduct (research|experiments|activities)\b/g,'carry out $1'],
- [/\btake good care of\b/g,'look after'],
  [/\bmake sure that\b/g,'ensure that'],
  [/\bso as to (?=[a-z])/g,'in order to '],
  [/\btime and again\b/g,'again and again'],
@@ -54,6 +53,7 @@ export function acceptedFor(item,id){
 // Additional context-bound mistakes. Each rule is generated only when its
 // correct pattern occurs in this prompt's reference. A match is not a guess.
 const expansions=[
+
  [/\b(?:a|an|the) (information|advice|equipment|furniture|homework|traffic|knowledge|progress|evidence|luggage|weather)\b/gi,m=>m[1]+'s','N','uncount','這裡是不可數名詞，不加複數字尾。'],
  [/\b(much) (?:information|advice|homework|equipment|traffic|knowledge|progress|evidence)\b/gi,()=> 'many','N','uncount','不可數名詞用 much，不用 many。'],
  [/\b(?:a piece of|some|useful|valuable|enough|more|the) (information|advice|equipment|homework|furniture|luggage)\b/gi,m=>m[1]+'s','N','uncount','這裡是不可數名詞，不加 s。'],
@@ -81,7 +81,14 @@ const expansions=[
 ];
 // Remove constructions whose grammaticality can legitimately depend on
 // broader context: "and also", reason is because, adjective choice, etc.
-const safeExpansions=expansions.filter((_,i)=>![0,3,19,20,21,23].includes(i));
+const safeExpansions=expansions.filter((_,i)=>![0,3,19,20,21,23].includes(i)).concat([
+ [/\b(a) (?=book|student|teacher|school|group|friend|problem|decision|good|great|new|small|large|long|short|big|different|beautiful|useful|university|unique|young|wonderful|safe|simple|difficult|clear|strong|public|local|special|common|personal|healthy|real|single|whole|world|day|year|week|month|place|plan|chance|choice|way|reason|goal|lesson|language|picture|photo)\b/gi,()=> 'an','A','article','冠詞依後方單字的發音選擇，此處使用 a。'],
+ [/\b(an) (?=apple|idea|animal|activity|event|example|experience|opportunity|important|interesting|excellent|easy|old|ordinary|unusual|umbrella|honest|hour|English|effort|environment|answer|article|adult|exercise|accident|advantage|effect|issue|organization)\b/gi,()=> 'a','A','article','冠詞依後方單字的發音選擇，此處使用 an。'],
+ [/\b(?:have|has|had) (been) (?:working|learning|studying|waiting|living|using|trying|doing|taking|helping|making)\b/gi,()=> 'be','T','perfect','完成進行式使用 have/has/had been + V-ing。'],
+ [/\b(?:be|is|are|was|were) (able) to\b/gi,()=> 'ability','F','able','be able to 後接原形動詞，able 是形容詞。'],
+ [/\b(?:be|is|are|was|were) (willing) to\b/gi,()=> 'will','F','willing','be willing to 表示意願，使用 willing。'],
+ [/\b(?:the) (first|second|third) (?=time|day|week|year|step|place|thing|person|student)\b/gi,m=>({first:'one',second:'two',third:'three'})[m[1].toLowerCase()],'F','strategy','此處需要序數，而不是基數。'],
+]);
 export function additionalErrors(accepted){
  const out=[];
  for(const reference of accepted)for(const [re,make,code,tag,why] of safeExpansions){
@@ -137,10 +144,13 @@ export function matchLattice(text,lattice,max=4){
  if(!candidates.length)return null;
  candidates.sort((a,b)=>a.length-b.length);
  const best=candidates[0];
- const sig=es=>es.map(e=>[e.pos,e.orig,e.fix].join(':')).join('|');
- // Ambiguity is never resolved by arbitrarily choosing one correction.
- if(candidates.some(es=>es.length===best.length&&sig(es)!==sig(best)))return null;
- return best;
+ const corrected=es=>[...es].sort((a,b)=>b.pos-a.pos).reduce((s,e)=>s.slice(0,e.pos)+e.fix+s.slice(e.pos+e.orig.length),input);
+ const target=corrected(best);
+ const equallyGood=candidates.filter(es=>es.length===best.length);
+ // Different corrected sentences are ambiguous. When spans differ but the
+ // correction is identical, prefer smaller, more specific spans.
+ if(equallyGood.some(es=>corrected(es)!==target))return null;
+ return equallyGood.sort((a,b)=>a.reduce((n,e)=>n+e.orig.length+e.fix.length,0)-b.reduce((n,e)=>n+e.orig.length+e.fix.length,0))[0];
 }
 const qualifierSpecs=[
  ['每次／每逢',/每次|每逢|每當|每一回/,/\b(?:every time|whenever|each time)\b/i,'頻率','sequence'],

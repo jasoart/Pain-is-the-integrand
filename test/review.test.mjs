@@ -11,6 +11,7 @@ const db=compile(Object.fromEntries(files.map(f=>[f,readFileSync(new URL('../ban
 const q=db.byId.get('exam115');
 const [first,second]=q.items.map(x=>x.basic);
 const teacher='https://chatgpt.com/g/g-1157ba561b13ce378ee74ab5ce9a727b';
+const chat='https://chatgpt.com/';
 const link=html=>new URL(html.match(/<a [^>]*href="([^"]+)"/)[1]);
 
 test('native teacher link round-trips the preview exactly once, including URL and HTML delimiters',()=>{
@@ -18,7 +19,11 @@ test('native teacher link round-trips the preview exactly once, including URL an
   const r=grade(q,[text,'']);
   const input={...q,notes:'SECRET',profile:'SECRET',attempts:['SECRET']};
   const html=reviewPanel(input,r.parts),url=link(html);
-  assert.equal(url.origin+url.pathname,teacher);
+  assert.equal(url.origin+url.pathname,chat);
+  assert.ok(url.searchParams.get('q').startsWith('@學測中譯英名師：'));
+  assert.match(url.searchParams.get('q'),/若外掛未啟用/);
+  assert.ok(html.includes('href="'+teacher+'"'));
+  assert.match(html,/鍵入 @ 並選取名師/);
   assert.deepEqual([...url.searchParams.keys()],['q']);
   assert.equal(url.hash,'');
   assert.equal(url.searchParams.get('q'),reviewText(input,r.parts));
@@ -48,10 +53,11 @@ test('review includes both actual answers, but only outstanding checks and no re
   assert.doesNotMatch(reviewText(q,grade(q,answers,{'1z':'miss'}).parts),/待核對　/);
 });
 
-test('an oversized URL falls back to a full preview and the plain teacher page',()=>{
+test('an oversized URL falls back to a full preview and plain ChatGPT page',()=>{
   const answers=['A'+'字'.repeat(699),'B'+'詞'.repeat(699)];
   const html=reviewPanel(q,grade(q,answers).parts);
-  assert.equal(link(html).href,teacher);
+  assert.equal(link(html).href,chat);
+  assert.ok(html.includes('href="'+teacher+'"'));
   assert.ok(answers.every(a=>html.includes(a)));
   assert.match(html,/<details open>/);
   const clipped=grade(q,['Example\uD83D','']);

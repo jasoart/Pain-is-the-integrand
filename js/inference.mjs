@@ -11,7 +11,7 @@ export function reviewInput(item,part){
   if(part.zero||!checks.length||checks.length>6||part.minimal.length>400)return null;
   return {ids:checks.map(c=>c.id),payload:{
     source:item.zh,examples:[item.basic,item.advanced],
-    focus:checks.map(c=>c.code==='M1'?c.desc:c.code==='M2'?'整句的語意及語法':c.desc),
+    focus:checks.map(c=>c.code==='M1'?c.desc.replace(/^核對「(.+)」$/,'$1'):c.code==='M2'?'整句的語意及語法':c.desc),
     translation:part.minimal
   }};
 }

@@ -23,8 +23,8 @@ test('240 balanced mocks, 4 past exams and 2 source examples',()=>{
     assert.equal(sets.filter(q=>q.kind==='mock'&&q.topic===topic&&q.level===level).length,16);
   assert.equal(sets.filter(q=>q.source).length,2);
 });
-test('94 lesson cards have two distinct drills each, 188 unique examples in total',()=>{
-  assert.equal(lessons.size,94);
+test('96 lesson cards have two distinct drills each, 192 unique examples in total',()=>{
+  assert.equal(lessons.size,96);
   const examples=new Set();
   for(const l of lessons.values()){
     assert.equal(l.quizzes.length,2);assert.ok(l.rule&&l.title);
@@ -33,7 +33,7 @@ test('94 lesson cards have two distinct drills each, 188 unique examples in tota
       examples.add(x.example);
     }
   }
-  assert.equal(examples.size,188);
+  assert.equal(examples.size,192);
 });
 test('all 984 translations and 492 mixed pairs pass, with valid aligned segments',()=>{
   for (const s of sets) {

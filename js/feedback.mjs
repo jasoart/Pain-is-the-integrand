@@ -48,7 +48,7 @@ function check(c,p,hints,first){
     <div class="between"><small>${c.code} · ${c.state==='ok'?'已確認達意':c.state?'已確認有誤':first?'優先核對':'待核對'}</small>
       <b>${c.state==='miss'?costLabel(c,p):''}</b></div>
     <b>${esc(c.desc)}</b>
-    <p>${c.code==='M1'?'可對照這段譯法　':''}${esc(c.detail)}</p>
+    <p>${c.code==='M1'&&!c.desc.startsWith('核對')?'可對照這段譯法　':''}${esc(c.detail)}</p>
     <div class="aiHint" id="ai-${c.id}">${hint!=null?'本機 AI · '+advice[hint]:''}</div>
     <div class="row">${['ok','miss'].map((v,k)=>`<button class="pick" data-do="decide" data-key="${c.id}" data-v="${c.state===v?'':v}" aria-pressed="${c.state===v}">${k?'漏譯或有誤':'意思相符'}</button>`).join('')}</div></div>`;
 }

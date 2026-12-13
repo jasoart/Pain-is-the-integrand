@@ -62,3 +62,45 @@ const accepted={
 export function matchesExam(item,text){
   return !!accepted[item.year]?.[item.index]?.test(text);
 }
+
+// A word match in most of a phrase can hide the missing qualifier.
+// Point back to the source chunk and let the learner confirm alternatives.
+const cues={
+  '115.0':[
+    [0,/\b(more and more|growing number|increasing number|rising number|increasingly|ever more)\b/,'越來越多','比較的是老師的人數。可用 more and more 或 a growing number of。','number'],
+    [2,/\b(percentage|proportion|share|fraction|percent)\b/,'百分比','檢查是否說明英文使用的比例，例如 the percentage of English use。','strategy']
+  ],
+  '115.1':[
+    [1,/\b(ability|abilities|proficiency|levels?|skills?|command|fluen\w+|competence)\b/,'依英語能力','分組之外還要交代依據，例如 based on their English proficiency。','divide'],
+    [2,/\b(listen\w*|aural)\b.*\b(speak\w*|oral)\b|\b(speak\w*|oral)\b.*\b(listen\w*|aural)\b/,'聽、說','兩種活動都要有對應的意思，例如 listening and speaking activities。','parallel'],
+    [2,/\b(various|variety|diverse|different(?! groups?)|range|kinds|types|varied)\b/,'多樣','檢查是否表達活動的多樣性，例如 a variety of。','few']
+  ],
+  '114.0':[
+    [1,/\b(greatest|strongest|biggest|largest|most|nothing|no other|leading|primary|foremost|chief|main)\b/,'最大','原句比較所有驅動力，可用 the greatest 或同等的最高程度。','super']
+  ],
+  '114.1':[
+    [1,/\b(one (by|after) (one|another|the other)|one at a time|in succession|successively)\b/,'逐一','檢查有沒有帶出一件接一件的意思，例如 one by one。','sequence']
+  ],
+  '113.0':[
+    [0,/\b(each|every|whenever|always|invariably)\b/,'每逢、總會','確認句子有反覆發生的意思，可用 every election season。','present'],
+    [2,/\b(different|various|many|around|across|throughout|everywhere|nationwide|countrywide|all over)\b/,'各地','除了「著名」，還要帶出地點分散的意思，例如 in different places。','strategy']
+  ],
+  '113.1':[
+    [2,/\b(customs?|traditions?|practices?)\b/,'習俗','檢查是否同時表達了文化與習俗，例如 local culture and customs。','parallel']
+  ],
+  '112.0':[
+    [0,/\b(again|repeatedly|repeated|often|countless|over and over|many times|time after time|repeated occasions)\b/,'一再','完成式本身沒有反覆發生的意思。可用 repeatedly 或 time and again。','sequence'],
+    [2,/\b(extremely|very|truly|terribly|incredibly|utterly|exceptionally|immensely|unimaginably|particularly|horrific|devastating|catastrophic)\b/,'極為','terrible 可表達「可怕」，還要核對「極為」的程度，例如 extremely terrible。若已用強烈措辭達意，也可保留。','degree']
+  ],
+  '112.1':[
+    [0,/\b(world|worldwide|global|international|earth|globe)\b/,'世界和平','確認和平的範圍，例如 world peace 或 global peace。','strategy'],
+    [2,/\b(all|everyone|everybody|every|humanity|mankind|humankind)\b/,'所有人類','請核對目標適用的對象，例如 all people 或 all of humanity。','strategy']
+  ]
+};
+export function examCue(item,k,text){
+  const found=cues[item.year+'.'+item.index]?.find(([index,pattern])=>k===index&&!pattern.test(text));
+  if(found){
+    const [,,meaning,detail,tag]=found;
+    return {desc:'核對「'+meaning+'」',detail,tag};
+  }
+}

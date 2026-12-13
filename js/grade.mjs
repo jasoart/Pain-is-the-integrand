@@ -1,4 +1,4 @@
-import {matchesExam} from './exams.mjs';
+import {matchesExam,examCue} from './exams.mjs';
 import {constructions} from './rubric.mjs';
 
 const variants = new Map();
@@ -210,10 +210,10 @@ function analyze(item,answer,i,choices,seen) {
   }
   const has=token=>[...forms(token)].some(form=>vocab.has(form));
   const found=[], checks=[];
-  function ask(id,desc,detail,coverage=0) {
+  function ask(id,desc,detail,coverage=0,focusTag) {
     const key=i+'u'+id;
     const code=({sense:'M2',polarity:'M3',han:'M4',tense:'T3',extra:'M5'})[id]||'M1';
-    const tag=({polarity:'contrast',han:'strategy',tense:'perfect',extra:'form'})[id]||item.lesson.id;
+    const tag=focusTag||({polarity:'contrast',han:'strategy',tense:'perfect',extra:'form'})[id]||item.lesson.id;
     checks.push({id:key,code,tag,desc,detail,coverage,state:choices[key]||'',cost:choices[key]==='miss'?.5:0});
   }
   if(text) {
@@ -221,8 +221,11 @@ function analyze(item,answer,i,choices,seen) {
       const important=words(part).filter(t=>!stop.has(t));
       const matching=important.filter(has);
       const label=item.chunks[k].replace(/[，。]$/,'');
-      if(same || (important.length && matching.length>=Math.ceil(important.length*.65)))found.push(label);
-      else ask(k,label,part,matching.length/Math.max(1,important.length));
+      const coverage=matching.length/Math.max(1,important.length);
+      const cue=!same&&item.year&&coverage>=.5&&examCue(item,k,stable);
+      if(cue)ask(k,cue.desc,cue.detail,coverage,cue.tag);
+      else if(same||coverage>=.65)found.push(label);
+      else ask(k,label,part,coverage);
     });
     if(!same){
       const neg=t=>/\b(?:not|never|no|without|neither|nor|nothing|nobody)\b/.test(t);

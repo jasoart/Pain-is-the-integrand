@@ -233,3 +233,23 @@ test('live assistance defers an unfinished word and never gives a premature punc
     assert.equal(liveIssue(x,x.advanced),null);
   }
 });
+
+test('partially matching phrases get a precise, reversible qualifier check',()=>{
+  for(const [year,i,omit,label,tag] of [
+    [112,0,'extremely ','極為','degree'],[112,0,'time and again ','一再','sequence'],
+    [112,1,'all ','所有人類','strategy'],[113,1,' and customs','習俗','parallel'],
+    [114,0,'greatest ','最大','super'],[114,1,' one by one','逐一','sequence'],
+    [115,0,'more and more ','越來越多','number'],[115,1,'and speaking ','聽、說','parallel'],
+    [115,1,'various ','多樣','few']
+  ]){
+    const s=exam(year),a=basic(s);a[i]=a[i].replace(omit,'');
+    const r=grade(s,a);
+    assert.equal(r.score,null,label);
+    const c=r.parts[i].checks.find(x=>x.desc.includes(label));
+    assert.ok(c,label);assert.equal(c.tag,tag);assert.ok(db.lessons.has(c.tag));
+    assert.equal(c.cost,0);
+    assert.equal(grade(s,a,{[c.id]:'ok'}).score,8);
+    const confirmed=grade(s,a,{[c.id]:'miss'});
+    assert.equal(confirmed.score,7.5);assert.equal(confirmed.tags[0],tag);
+  }
+});

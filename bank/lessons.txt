@@ -92,3 +92,5 @@ sight|看見某人做某事|用 see＋人＋原形動詞或 V-ing，前者著重
 cause|導致與造成|cause 直接接受詞，lead to 的 to 是介系詞，後面可接名詞。勿把兩個片語混寫。|Delays can [cause/cause to] trouble.|Small mistakes may lead [to/in] bigger problems.
 unless|除非與否則|unless 已有「如果不」的意思，表達未來條件時子句用現在式。避免把同一個否定重複寫兩次。|Unless it [rains/will rain] tomorrow, we will go hiking.|We will miss the bus [unless/unless if] we hurry.
 progressive|現在進行式|說明正在發生的變化，用 am、is 或 are 加 V-ing。become 去掉字尾 e 再加 ing。|The days are [getting/get] longer.|Her dream is finally [becoming/become] a reality.
+degree|程度副詞|very 或 extremely 可用來加強一般形容詞的程度。若已用語氣很強的形容詞，先核對語意再決定是否另加副詞。|The instructions were [extremely/extreme] difficult to follow.|The differences were [very/much] small.
+sequence|反覆與順序|repeatedly 或 time and again 表示「一再」。one by one 表示「逐一」，強調多個人或事物依序出現。|The same mistake has occurred [repeatedly/repeated].|The lights went out one [by/with] one.

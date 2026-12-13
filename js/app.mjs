@@ -1,3 +1,4 @@
+import {vocabRound,vocabQuiz,summarizeVocab,cleanVocabSession} from './vocab-coach.mjs';
 import {tasksFor,cleanProgress,updateProgress,correctionMatches,contextQuiz,diagnosis,transferLesson,mergeProgress} from './remediation.mjs';
 import {topics,levels,files,compile,filterSets,createIndex} from './data.mjs';
 import {grade,words,liveIssue} from './grade.mjs';
@@ -22,7 +23,7 @@ const emptyFilter=()=>({query:'',topic:'',level:'',state:'',kind:''});
 let samples=cleanSamples(read('samples',[])),learn=read('learn',true)!==false;
 let filters=emptyFilter(),noteQuery='',noteTab='all';
 let queue=[],quickAnswers={},quizPage={},reviewList=false;
-let drill,attempts=[],repairProgress={},repairSession=null;
+let drill,attempts=[],repairProgress={},repairSession=null,vocabSession=null;
 const font=()=>document.documentElement.dataset.size=read('large',false)?'large':'normal';
 const theme=()=>document.documentElement.dataset.theme=read('theme','auto');
 font();theme();
@@ -79,7 +80,7 @@ function progress(s) {
 }
 function loadProfile(){
   records=cleanRecords(read('records',{}),db);notes=cleanNotes(read('notes',[]));
-  repairProgress=cleanProgress(read('repairProgress',{}));repairSession=null;
+  repairProgress=cleanProgress(read('repairProgress',{}));repairSession=null;vocabSession=cleanVocabSession(read('vocabSession',null));
   attempts=timeline(read('attempts',[]),records,db);
   samples=cleanSamples(read('samples',[]));learn=read('learn',true)!==false;
   live=read('live',false)===true;
@@ -206,7 +207,7 @@ function timeControls(){
 function practice() {
   main.innerHTML=`<div class="between heading"><div class="row"><h1>中譯英練習</h1><span class="context">學測英文</span></div>
       <div class="row controls">${timeControls()}</div></div>
-    ${!endTime?examStrip(db.sets,q,records):''}
+    ${!endTime?examStrip(db.sets,q,records)+'<button class="btn outline" data-do="vocabStart">英文名師 · 詞彙練習</button>':''}
     ${queue.length?`<div class="between filterbar">${reviewList?'複習清單':q.exam&&queue.every(id=>db.byId.get(id)?.exam)?'歷屆原題':'篩選結果'}　${queue.indexOf(q.id)+1} / ${queue.length}<button class="link" data-do="all">退出清單 ${I('close',15)}</button></div>`:''}
     <div class="columns"><div class="left"><article class="paper panel">
       <div class="between paperhead"><div class="row titleline"><span class="qid">#${pad(q.no)}</span><h2>${q.title}</h2></div>
@@ -321,6 +322,39 @@ function repairSaved({id,i,key}){
  if(task)openRepair(question,task);
 }
 function repairState(){return repairProgress[repairSession.task.key]||{stage:0,tries:0}}
+
+function vocabExplanation(quiz){
+ if(!quiz.details)return '';
+ return '<section class="assist"><h3>線索與選項解析</h3><p>'+esc(quiz.clue)+'</p><p>'+esc(quiz.zh)+'</p>'+quiz.details.map((o,i)=>'<details '+(i===quiz.correct?'open':'')+'><summary>'+esc(String.fromCharCode(65+i)+'. '+o.word+(o.pos?' · '+o.pos+' '+o.meaning:'')+(o.level?' · L'+o.level+(o.headword!==o.word?'（原形 '+o.headword+'）':''):'')+' · '+o.type)+'</summary><p>'+esc(o.why)+'</p><p class="en" lang="en">'+esc(o.example)+'</p><p>'+esc(o.translation)+'</p></details>').join('')+'<p>核心搭配：'+esc(quiz.collocations.join('／'))+'</p><p>近義辨析：'+esc(quiz.contrast)+'</p><small>歷屆關聯：'+esc(quiz.link||'搭配補強（無歷屆題號）')+'；詞彙級別若有標示，查自 KB1，題目及例句均為自擬。</small></section>';
+}
+function vocabStart(){
+ if(endTime)return;
+ if(!vocabSession)vocabSession={index:0,answers:{}};
+ renderVocab();
+}
+function renderVocab(){
+ const s=vocabSession;if(!s)return;
+ const summary=summarizeVocab(s.answers);
+ let body='<p class="muted">英文名師 · 自擬學測詞彙題 · 不計入中譯英成績</p>';
+ if(s.index>=vocabRound.length){
+   body+='<div class="score"><b>'+summary.score+'</b> / 10</div><p>'+esc(summary.weaknesses.length?'優先補強：'+summary.weaknesses.map(x=>x[0]+' × '+x[1]).join('、'):'本回全部答對。')+'</p>';
+   body+=vocabRound.filter(q=>s.answers[q.id]!==q.correct).map(q=>'<button class="link" data-do="vocabReview" data-id="'+q.id+'">複習 '+esc(q.options[q.correct][0])+'</button>').join('')+'<div class="row"><button class="btn primary" data-do="vocabReset">重新練習</button><button class="btn outline" data-do="close">完成</button></div>';
+ }else{
+   const q=vocabQuiz(vocabRound[s.index]),pick=s.answers[q.id],done=Number.isInteger(pick);
+   body+='<h3>第 '+(s.index+1)+' / 10 題</h3><p class="en" lang="en">'+esc(q.prompt)+'</p><div class="row">'+q.options.map((o,j)=>'<button class="pick" data-do="vocabPick" data-i="'+j+'" aria-pressed="'+(pick===j)+'" '+(done?'disabled':'')+'>'+esc(String.fromCharCode(65+j)+'. '+o)+'</button>').join('')+'</div>';
+   if(done)body+='<p class="'+(pick===q.correct?'good':'bad')+'">'+(pick===q.correct?'答對':'答錯')+' · 正解 '+esc(q.options[q.correct])+'</p>'+vocabExplanation(q)+'<button class="btn primary" data-do="vocabNext">'+(s.index===9?'查看本回診斷':'下一題')+'</button>';
+ }
+ openDialog('英文名師｜詞彙練習',body);
+}
+function vocabPick({i}){
+ const s=vocabSession,q=s&&vocabRound[s.index],n=Number(i);
+ if(!q||Number.isInteger(s.answers[q.id])||!Number.isInteger(n)||n<0||n>=4)return;
+ s.answers[q.id]=n;save('vocabSession',s);renderVocab();
+}
+function vocabNext(){if(vocabSession&&Number.isInteger(vocabSession.answers[vocabRound[vocabSession.index]?.id])){vocabSession.index++;save('vocabSession',vocabSession);renderVocab()}}
+function vocabReset(){vocabSession={index:0,answers:{}};save('vocabSession',vocabSession);renderVocab()}
+function vocabReview({id}){const q=vocabRound.find(q=>q.id===id);if(q)openDialog('詞彙錯題解析',vocabExplanation(vocabQuiz(q))+'<button class="btn primary" data-do="vocabStart">返回診斷</button>')}
+
 function renderRepair(){
  if(!repairSession)return;
  const {task,lesson,quiz,feedback,answer,selected}=repairSession,s=repairState(),d=diagnosis({teacherCode:task.code,why:task.why},lesson);
@@ -333,13 +367,14 @@ function renderRepair(){
    if(task.semantic)body+='<p>'+esc(task.zh)+'</p><p>重新翻譯整句，尤其注意：'+esc(task.desc||'中文語意完整性')+'</p>';
    else body+='<p>原句：'+esc(task.sentence.slice(0,task.pos))+'<strong>['+esc(task.orig||'缺漏')+']</strong>'+esc(task.sentence.slice(task.pos+task.orig.length))+'</p><p>請只填入括號內的正確替換文字。若應刪除，留空提交。</p>';
  }else if(s.stage===1){
-   body+='<p class="muted">'+esc(quiz.source)+'</p><p class="en" lang="en">'+esc(quiz.prompt)+'</p><p>'+esc(quiz.zh)+'</p><div class="row">'+quiz.options.map((o,j)=>'<button class="pick" data-do="repairQuiz" data-i="'+j+'" aria-pressed="'+(selected===j)+'">'+esc(o)+'</button>').join('')+'</div>';
+   body+='<p class="muted">'+esc(quiz.source)+'</p><p class="en" lang="en">'+esc(quiz.prompt)+'</p>'+(quiz.details?'':'<p>'+esc(quiz.zh)+'</p>')+'<div class="row">'+quiz.options.map((o,j)=>'<button class="pick" data-do="repairQuiz" data-i="'+j+'" aria-pressed="'+(selected===j)+'">'+esc(o)+'</button>').join('')+'</div>';
  }else{
    const target=s.stage===2?repairSession.transfer.drill:repairSession.item;
    body+='<p>'+esc(target.zh)+'</p><p class="muted">'+(s.stage===2?'用同一考點翻譯新的句子。':'不看參考答案，重新翻譯原句。')+'</p>';
  }
  if(s.stage!==1)body+='<textarea id="repairAnswer" rows="3" lang="en" maxlength="700" aria-label="補強作答" autocorrect="off" spellcheck="false">'+esc(answer||'')+'</textarea><button class="btn primary" data-do="repairSubmit">送出檢查</button>';
  if(feedback)body+='<div class="assist" role="status"><p>'+esc(feedback)+'</p></div>';
+ if(repairSession.vocabExplained&&s.stage>=2)body+=vocabExplanation(quiz);
  if(s.stage!==1)body+='<details><summary>卡住了？看考點提示</summary><p>'+esc(s.stage===2?repairSession.transfer.rule:lesson.rule)+'</p></details>';
  openDialog('錯誤補強',body);
 }
@@ -369,12 +404,12 @@ function repairQuiz({i}){
  if(!repairSession||repairState().stage!==1)return;
  const quiz=repairSession.quiz,j=Number(i);if(!Number.isInteger(j)||!quiz.options[j])return;
  const ok=j===quiz.correct;
- const reason=quiz.why[j];
+ const reason=quiz.why[j];if(ok&&quiz.details)repairSession.vocabExplained=true;
  finishRepair(ok,(ok?'答對。':'再試一次。')+reason+(ok?' 選項辨析：'+quiz.options.map((o,k)=>o+'：'+quiz.why[k]).join('；'):''));
 }
 function repairReset(){
  if(!repairSession)return;
- delete repairProgress[repairSession.task.key];save('repairProgress',repairProgress);repairSession.answer='';repairSession.feedback='';renderRepair();if(report&&screen==='practice')renderResults();else if(screen==='review')review();
+ delete repairProgress[repairSession.task.key];save('repairProgress',repairProgress);repairSession.answer='';repairSession.feedback='';repairSession.vocabExplained=false;renderRepair();if(report&&screen==='practice')renderResults();else if(screen==='review')review();
 }
 
 function coachPanel() {
@@ -383,6 +418,7 @@ function coachPanel() {
   const tags=[...new Set([lesson.id,...report.tags])].slice(0,2);
   return `<div class="between"><h2>${I('sparkle')} 本機教練</h2><small id="aiNote">依本次作答</small></div>
    ${repairPanel()}
+   <button class="btn outline wide" data-do="vocabStart">英文名師 · 10 題詞彙練習</button>
    ${counts.size?`<p>${[...counts].map(([t,n])=>db.lessons.get(t).title+' × '+n).join('　')}</p>`:''}
    <div class="assist"><b>${counts.size?'先練 · ':''}${lesson.title}</b><p>${lesson.rule}</p></div>
    ${personalTip(attempts,report,lesson)}
@@ -503,6 +539,7 @@ function review(){
   <a class="link statsLink" href="#profile">${I('chart',16)}檢視個人錯誤與主題表現 ${I('next',15)}</a>
   ${priorities()}
   ${repairOverview()}
+  <button class="btn outline wide" data-do="vocabStart">英文名師 · 詞彙練習與錯因診斷</button>
   ${tabs({review:'錯題本',saved:'我的收藏',last:'作答紀錄'},reviewTab,'reviewTab')}<div id="list"></div>`;
   list();
 }
@@ -734,7 +771,7 @@ const actions={
   timer:timeMenu, start:({i})=>{closeDialog();flush();restoreDraft();endTime=Date.now()+i*60000;practice();tick()},
   tip:({i})=>toggleHint(+i,false),fold:({i})=>toggleHint(+i,true),
   reveal:()=>{if(!showRefs)refs();else $('refs')?.scrollIntoView({block:'start'})},
-  externalReview,copyReview,repairStart,repairSaved,repairSubmit,repairQuiz,repairReset,
+  externalReview,copyReview,repairStart,repairSaved,repairSubmit,repairQuiz,repairReset,vocabStart,vocabPick,vocabNext,vocabReset,vocabReview,
   drill:({tag})=>{
     const lesson=db.lessons.get(tag);
     if(!lesson)return;

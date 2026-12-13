@@ -1,3 +1,4 @@
+import {targetedVocab} from './vocab-coach.mjs';
 // Complementary teaching modules: translation teacher KB01/04 for correction
 // and transfer; English teacher KB3 for contextual collocations and distractors.
 // These are authored exercises, not official exam items or live AI calls.
@@ -28,6 +29,8 @@ const vocabCases=[
  {re:/encourage|鼓勵/i,tag:'allow',prompt:'The program encourages students _____ their ideas clearly.',options:['express','expressing','to express','expressed'],correct:2,why:['encourage + O 後不能直接接原形。','此結構不接 V-ing。','encourage + O + to V。','過去分詞不能表這裡的主動行為。'],zh:'這項計畫鼓勵學生清楚表達想法。'},
  {re:/promise|答應|承諾/i,tag:'promise',prompt:'I promised my sister that I _____ help her the following morning.',options:['would','have','am','did'],correct:0,why:['would 可表從過去看未來的承諾。','have 後應接過去分詞，且不合時間。','am 不能直接接 help。','did 表過去動作，不表示當時的未來。'],zh:'我答應妹妹隔天早上會幫她。'}
 ];
+const legacyTeaching=[["lonely / stayed","keep someone company／enjoy someone's company／in the company of","company 可表示陪伴，也可表示公司。",["I stayed to keep her company.|我留下來陪她。","He runs a small business.|他經營小生意。","The group met after class.|小組下課後集合。","Our team won the match.|我們的隊伍贏得比賽。"]],["divided the class / four groups","divide A into B／split A into B／divide the work among people","into 表分組結果；among 表分配給多個人。",["She walked to school.|她走路上學。","Divide the cake into six pieces.|把蛋糕分成六塊。","He worked with a friend.|他和朋友一起工作。","She returned from school.|她從學校回來。"]],["assigned to groups / English proficiency","based on evidence／based on ability／according to ability","based on 以某事為依據；according to 可指依據或引述。",["The report is based on facts.|報告以事實為基礎。","A cup of tea is on the table.|一杯茶在桌上。","We met at the station.|我們在車站見面。","This gift is for you.|這份禮物是給你的。"]],["show respect / local traditions","show respect for／have respect for／respect local customs","名詞 respect 常接 for；動詞 respect 直接接受詞。",["Meet me at the gate.|在大門見我。","The roof of the house is red.|房子的屋頂是紅色的。","Show respect for other cultures.|尊重其他文化。","The book was written by a student.|這本書由學生撰寫。"]],["participate / community activities","participate in activities／take part in a contest／join a club","participate in 接活動；join 可直接接團體。",["I went with my sister.|我和妹妹一起去。","She studied for the test.|她為考試讀書。","We walked to the park.|我們走到公園。","They participate in school events.|他們參與校內活動。"]],["lack of sleep / poor concentration","lead to problems／result in changes／result from a cause","lead to 和 result in 引出結果；result from 引出原因。",["A piece of cake is enough.|一塊蛋糕就夠了。","Stress can lead to headaches.|壓力可能導致頭痛。","I agree with you.|我同意你。","She looked at the picture.|她看著圖片。"]],["encourages / students / ideas","encourage someone to V／allow someone to V／enable someone to V","encourage + O + to V；let + O + 原形。",["Please express your opinion.|請表達你的意見。","She enjoys expressing her ideas.|她喜歡表達自己的想法。","Teachers encourage us to express our ideas.|老師鼓勵我們表達自己的想法。","He expressed his gratitude.|他表達了感謝。"]],["promised / following morning","promise to V／promise someone that ...／keep a promise","過去的承諾可用 would 表當時的未來；promise to V 也可。",["She said she would return.|她說她會回來。","I have finished my work.|我已完成工作。","I am ready to help.|我準備好幫忙。","I did my homework yesterday.|我昨天做了作業。"]]];
+function enrichLegacy(hit){const [clue,collocations,contrast,examples]=legacyTeaching[vocabCases.indexOf(hit)];return {...hit,clue,collocations:collocations.split('／'),contrast,source:'英文名師 · 搭配／語境仿擬',details:hit.options.map((word,i)=>({word,why:hit.why[i],type:i===hit.correct?'正解':'搭配／句法不合',example:examples[i].split('|')[0],translation:examples[i].split('|')[1]}))};}
 export function diagnosis(issue,lesson){
  const code=issue.teacherCode||issue.code||'M';
  const [title,rule,tip]=categories[code]||categories.M;
@@ -35,8 +38,9 @@ export function diagnosis(issue,lesson){
 }
 export function contextQuiz(task,lesson){
  const text=[task.orig,task.fix,task.why,task.desc].filter(Boolean).join(' ');
+ const rich=targetedVocab(task);if(rich)return rich;
  const hit=['P','W','F','T','M'].includes(task.code)?vocabCases.find(x=>x.re.test(text)):null;
- if(hit)return {...hit,source:'英文名師 · 搭配／語境仿擬'};
+ if(hit)return enrichLegacy(hit);
  // For localized errors, contrast the actual written form with its correction.
  if(!task.semantic&&task.orig!==task.fix&&task.sentence&&Number.isInteger(task.pos)){
    const correct=task.fix||'（刪除）',wrong=task.orig||'（不填）';

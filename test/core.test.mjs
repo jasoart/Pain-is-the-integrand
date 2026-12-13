@@ -132,8 +132,8 @@ test('offline cache covers every dependency and is under the size budget',()=>{
   assert.ok(materials<235000);
   // Includes the offline profile, per-prompt lattice, vocabulary lookup and
   // four-stage remedial exercises. Keep a hard sub-500 KB uncompressed budget.
-  assert.ok(bytes-materials<245000);
-  assert.ok(bytes<480000);
+  assert.ok(bytes-materials<270000);
+  assert.ok(bytes<500000);
   assert.ok(compressed<205000);
   console.log({files:new Set(assets).size,bytes,compressed});
 });

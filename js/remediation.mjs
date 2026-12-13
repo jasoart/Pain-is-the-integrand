@@ -1,3 +1,4 @@
+import {targetedVocab} from './vocab-coach.mjs';
 // Complementary teaching modules: translation teacher KB01/04 for correction
 // and transfer; English teacher KB3 for contextual collocations and distractors.
 // These are authored exercises, not official exam items or live AI calls.
@@ -35,6 +36,7 @@ export function diagnosis(issue,lesson){
 }
 export function contextQuiz(task,lesson){
  const text=[task.orig,task.fix,task.why,task.desc].filter(Boolean).join(' ');
+ const rich=targetedVocab(task);if(rich)return rich;
  const hit=['P','W','F','T','M'].includes(task.code)?vocabCases.find(x=>x.re.test(text)):null;
  if(hit)return {...hit,source:'英文名師 · 搭配／語境仿擬'};
  // For localized errors, contrast the actual written form with its correction.

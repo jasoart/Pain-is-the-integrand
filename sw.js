@@ -1,5 +1,5 @@
 const PREFIX='yixi-'+new URL(self.registration.scope).pathname+'-';
-const VERSION=PREFIX+'18';
+const VERSION=PREFIX+'19';
 const ASSETS=[
   'index.html','mark.svg','style.css','hills.svg',
   'js/app.mjs','js/feedback.mjs','js/exams.mjs','js/rubric.mjs','js/teacher-rules.mjs','js/precision.mjs','js/remediation.mjs','js/vocab-coach.mjs','js/vocab-levels.mjs','js/learning.mjs','js/icons.mjs','js/data.mjs','js/grade.mjs','js/store.mjs','js/insights.mjs',
@@ -26,6 +26,7 @@ self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET')return;
   const url=new URL(event.request.url);
   url.search='';
+  url.hash=''; // Routes such as #exam-115 share the cached application shell.
   const key=url.href===base?new URL('index.html',base).href:url.href;
   if(!known.has(key))return;
   event.respondWith((async()=>{

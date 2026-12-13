@@ -184,6 +184,8 @@ test('service worker can serve the project and all offline dependencies without 
     let res;events.fetch({request:new Request(url),respondWith:p=>{res=p}});return res;
   }
   assert.match(await offline(scope),/譯習室/);
+  assert.equal(await offline(scope+'?preview=320#exam-115'),cached.get(scope+'index.html'));
+  assert.equal(await offline(scope+'index.html#practice'),cached.get(scope+'index.html'));
   for(const [url,data] of cached)assert.equal(await offline(url),data);
   assert.equal(await offline(scope+'other.txt'),undefined);
   assert.equal(await offline('https://example.org/elsewhere/index.html'),undefined);

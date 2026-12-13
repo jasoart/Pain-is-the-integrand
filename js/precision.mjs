@@ -1,6 +1,16 @@
 // KB01-03: bounded, deterministic matching against an individual prompt.
 // Never infer a grammar penalty from a word overlap or a missing keyword.
 const authored={
+ 'school0:1':[
+ 'Our school set up a book exchange shelf at the library entrance last month.',
+ 'Last month, our school put up a bookshelf for exchanging books at the entrance to the library.'
+ ],
+ 'school0:2':[
+ 'Students can leave books they have already read and take a book that interests them.',
+ 'Students can drop off books they have read and pick up one they are interested in.'
+ ],
+ 'tech0:1':['Many people use their phones to record their daily lives today.'],
+ 'local0:1':['Many residents go jogging in Luodong Sports Park every weekend.'],
  'life0:1':[
  'Last week, I promised to keep my friend company on his morning runs every day.',
  'Last week, I promised my friend that I would run with him every morning.',
@@ -34,6 +44,13 @@ const authored={
 // Each replacement preserves construction and meaning in this specific full sentence.
 // Do not replace isolated words such as "can", "must", "only" or "all".
 const equivalents=[
+ // Only omit object relatives with a separate subject. "One that interests
+ // them" and emphatic clefts must keep their subject or linking word.
+ [/\b(books|[Ss]tories|picture|paper|articles|button|route) that (?=(?:they have (?:read|finished)|we have never challenged|you consider|I carry|students had written|readers can press|a navigation app identifies)\b)/g,'$1 '],
+ [/\bbooks (they have (?:read|finished))\b/g,'books that $1'],
+ [/\bbooks (they have (?:read|finished))\b/g,'books which $1'],
+ [/\bso that (?=(?:I|we|you|they|he|she|everyone|our family recipes|customers|wildlife|shy students|generations to come) (?:can|could|will|would|may|might)\b)/g,'so '],
+ [/\b(learned|noticed|realized|suggested|discovered|discover|assumed|find|expect|check|ensure|decided|guarantee|mean|make sure|forget|keep in mind|Admitting|proposed|insists|promised my teammates|told him) that (?=(?:I|he|she|we|you|they|it|a|my|every|each|everyone|all|the)\b)/g,'$1 '],
  [/^Although /,'Even though '],
  [/^Even though /,'Although '],
  [/\bevery morning\b/g,'each morning'],

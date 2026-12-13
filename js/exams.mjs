@@ -25,11 +25,11 @@ export function examInfo(year){
 // Full-sentence patterns only. Do not replace words across unrelated prompts.
 const accepted={
   115:[
-    /^(?:now|nowadays|today|currently) (?:more and more|an increasing number of|a growing number of) (?:senior )?high school english teachers have (?:already )?(?:increased|raised) the (?:percentage|proportion) of (?:english use|using english|english used|time spent using english|time (?:that )?they (?:spend using|use) english) in (?:class|the classroom)$/,
-    /^they divide (?:their |the )?students into different groups (?:based on|according to) (?:their|the students) (?:english (?:ability|proficiency|level)|level of english proficiency|proficiency in english) and (?:conduct|carry out|organize|hold) (?:various|diverse|a variety of|a range of) listening and speaking activities$/
+    /^(?:now|nowadays|today|currently) (?:more and more|an increasing number of|a growing number of) (?:senior )?high school english teachers have (?:already )?(?:increased|raised) the (?:percentage|proportion) of (?:english use|using english|english used|english (?:that )?they (?:use|speak)|time spent using english|time (?:that )?they (?:spend using|use) english) in (?:class|the classroom)$/,
+    /^they (?:divide|split) (?:their |the )?students into different groups (?:based on|according to) (?:their|the students) (?:english (?:ability|proficiency|level)|level of english(?: proficiency)?|proficiency in english) and (?:conduct|carry out|organize|hold) (?:various|diverse|a (?:wide )?(?:variety|range) of) listening and speaking activities$/
   ],
   114:[
-    /^(?:human|mankind's) imagination and creativity (?:are|is) the (?:greatest|biggest|strongest|most powerful) driving (?:force|power) (?:behind|for|of) technological (?:progress|advances|advancement|advance)$/,
+    /^(?:human|mankind's) imagination and creativity (?:are|is(?! .* forces )) the (?:greatest|biggest|strongest|most powerful) driving (?:forces?|power) (?:behind|for|of) technological (?:progress|advances|advancement|advance)$/,
     /^(?:the )?(?:amazing|fantastic|magical|wonderful) (?:objects|things|items) (?:that|which) (?:appeared in (?:science fiction|sci fi) (?:films|movies) in the past|(?:once appeared|used to appear) in (?:science fiction|sci fi) (?:films|movies)) are now becoming (?:a reality|reality|real) one by one$/
   ],
   113:[

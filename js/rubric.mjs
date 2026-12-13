@@ -31,7 +31,8 @@ export function constructions(item, scan, add){
   rule(/\b(?:divide|divides|divided|dividing) (?:the |their )?(?:students|people|members|class) (to|in) (?:several |different |small |three |four |two )?groups\b/gi,'into','P','divide','把整體分成組別使用 divide A into B。');
   rule(/\b(?:show|shows|showed|demonstrate|demonstrated) (?:their |our |his |her )?respect (of|on) (?=(?:local|the|different|other)\b)/gi,'for','P','respect','展現對某事物的尊重用 respect for。');
   rule(/\b((?:join|joins|joined) online learning)\b/gi,m=>({join:'take part in',joins:'takes part in',joined:'took part in'})[m[1].split(' ')[0].toLowerCase()]+' online learning','W','strategy','參與線上學習使用 take part in 或 participate in。');
-  rule(/\b((?:more|most) (?:better|best|worse|worst|greater|greatest|easier|easiest))\b/gi,m=>m[1].split(' ')[1],'F','compare','比較級和最高級不疊加 more 或 most。');
+  rule(/\b((?:more|most) (?:better|worse|greater|easier))\b/gi,m=>m[1].split(' ')[1],'F','compare','比較級前不再加 more 或 most。');
+  rule(/\b((?:more|most) (?:best|worst|greatest|easiest|biggest|strongest|longest|highest))\b/gi,m=>m[1].split(' ')[1],'F','super','這個字已是最高級，不再加 more 或 most。');
   const participle={went:'gone',saw:'seen',wrote:'written',took:'taken',chose:'chosen',gave:'given',grew:'grown',knew:'known',broke:'broken',began:'begun',did:'done'};
   rule(/\b(?:have|has|had) (?:already )?(went|saw|wrote|took|chose|gave|grew|knew|broke|began|did)\b/gi,
     m=>participle[m[1].toLowerCase()],'T2','perfect','完成式用 have、has 或 had 加過去分詞。');
@@ -83,10 +84,6 @@ export function constructions(item, scan, add){
     rule(/\b(?:according|based) (with|by) (?:the |their )?(?:english|level)\b/gi,
       m=>/^according/i.test(m[0])?'to':'on','P6','divide','依據能力分組可用 according to 或 based on。');
     rule(/\b(listen and speak) activities\b/gi,'listening and speaking','V9','parallel','修飾 activities 的兩個活動名稱用 listening 和 speaking。');
-  }
-  if(item.year===114 && item.index===0){
-    rule(/\bthe (most (?:biggest|strongest|greatest)) driving\b/gi,m=>m[1].split(' ')[1],
-      'A1','super','最高級字尾 -est 前面不再加 most。');
   }
   if(item.year===114 && item.index===1){
     rule(/\b(?:that|which) (appear) in (?:science[- ]fiction|sci-fi) (?:movies|films) in the past\b/gi,

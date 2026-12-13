@@ -10,7 +10,7 @@ for(const line of [
   'recognize recognise','realize realise','harbor harbour','meter metre','kilometer kilometre','practice practise','program programme',
   'travelers travellers','canceled cancelled','canceling cancelling','recognized recognised','organized organised',
   'favorable favourable','judgment judgement','defense defence','analyze analyse','realized realised',
-  'honor honour','labour labor','flavor flavour','gray grey','license licence','learned learnt','toward towards',
+  'honor honour','honored honoured','labour labor','flavor flavour','gray grey','license licence','learned learnt','toward towards',
   'practiced practised','practicing practising','recognizing recognising','organizing organising','digitized digitised',
   'memorize memorise','summarizing summarising','hospitalized hospitalised','specialize specialise','apologizing apologising',
   'colored coloured','aging ageing','defenseless defenceless','emphasize emphasise','fulfill fulfil'
@@ -80,9 +80,26 @@ const typo = {
 };
 const preserveCase=(x,y)=>/^[A-Z]/.test(x)?y[0].toUpperCase()+y.slice(1):y;
 const beVerbs={is:'be',are:'be',was:'be',were:'be',has:'have',had:'have',does:'do',goes:'go',went:'go',makes:'make',made:'make',takes:'take',took:'take',learns:'learn',uses:'use',helps:'help',keeps:'keep',leaves:'leave',gets:'get',giving:'give',gave:'give',says:'say',sees:'see',becomes:'become',brings:'bring',avoids:'avoid',knows:'know',finds:'find',tries:'try',spends:'spend',eats:'eat',wants:'want',needs:'need',thinks:'think',cares:'care'};
-// Each edit carries original offsets. Rebuild from right to left, never by rewriting arbitrary prose.
-function edits(s,exact,item) {
+// Detect on a single-spaced copy but always mark and repair the submitted text.
+// Offsets are UTF-16 indices, like textarea selections and String.slice().
+function edits(source,exact,item){
+  if(!/ {2}|[^\S ]/.test(source))return detectEdits(source,exact,item);
+  let s='';
+  const offsets=[];
+  for(const m of source.matchAll(/\s+|\S/g)){
+    offsets.push(m.index);
+    s+=/\s/.test(m[0])?' ':m[0];
+  }
+  offsets.push(source.length);
+  return detectEdits(s,exact,item).map(e=>{
+    const pos=offsets[e.pos],end=offsets[e.pos+e.orig.length];
+    return {...e,pos,orig:source.slice(pos,end)};
+  });
+}
+
+function detectEdits(s,exact,item) {
   const out=[];
+  const quoted=/^"[^"]+"$|^“[^”]+”$/.test(s);
   function add(pos,orig,fix,code,tag,why,token=orig.toLowerCase()) {
     if(out.some(e=>e.pos<pos+orig.length && pos<e.pos+e.orig.length))return;
     const category=teacherCodes[code]||code;
@@ -91,13 +108,25 @@ function edits(s,exact,item) {
     const prefix=s.slice(0,pos).match(/[a-z]+(?:\s+[a-z]+){0,3}\s*$/i)?.[0]?.trim().toLowerCase()||'';
     const head=prefix.split(/\s+/).filter(Boolean).slice(-3).join(' ');
     const prep=category==='P'||category==='W';
-    const key=prep?category+':'+tag+':'+token+':'+fix.toLowerCase()+':'+head:category+':'+token;
+    // All punctuation faults share one allowance, including different endings.
+    // Identical words can be distinct errors in different constructions.
+    const key=category==='PUNC'?'PUNC':prep?[category,tag,token,fix.toLowerCase(),head].join(':'):[category,tag,token].join(':');
     out.push({pos,orig,fix,code,tag,why,key});
   }
   function scan(re,cb) {for(const match of s.matchAll(re))cb(match)}
   if(!exact) {
-    const compound=matchLattice(s,planFor(item).lattice||[]);
-    if(compound?.length>1){for(const e of compound)add(e.pos,e.orig,e.fix,e.code,e.tag,e.why)}else{
+    // Initial case, outer quotes and terminal punctuation have their own checks.
+    // Do not let these hide a known grammar error elsewhere in the sentence.
+    const probe=(quoted?s.slice(1,-1):s).replace(/^[a-z]/,v=>v.toUpperCase()).replace(/[。！？,;:；!?]$/,'.');
+    const compound=matchLattice(probe,planFor(item).lattice||[]);
+    if(compound?.length && (compound.length>1||probe!==s)){
+      for(const e of compound){
+        const pos=e.pos+Number(quoted);
+        const orig=s.slice(pos,pos+e.orig.length);
+        const fix=e.pos===0&&/^[a-z]/.test(orig)?e.fix[0].toLowerCase()+e.fix.slice(1):e.fix;
+        add(pos,orig,fix,e.code,e.tag,e.why);
+      }
+    }else{
     // The authored contrast belongs to this exercise and meaning only. Never
     // search for short fragments such as "take" as errors in free translation.
     if(item.practice){
@@ -189,9 +218,10 @@ function edits(s,exact,item) {
     if(m.index!==first)add(m.index,m[0],preserveCase('A',m[0]),'C3','form','語言、國名或地名的第一個字母要大寫。');
   });
   scan(/[，、](?=\s*\w)|[。](?=\s*\w)|,{2,}|\.{2}(?!\.)/g,m=>add(m.index,m[0],/^[。\.]/.test(m[0])?'.':',','P2','form','請確認英文標點，並避免重複。',/[，、。]/.test(m[0])?'fullwidth':'duplicate'));
-  if(s && !/[.!?]["'”’)]*$/.test(s)) {
-    const tail=/[。，！？,;:；]$/.test(s)?s.slice(-1):'';
-    add(s.length-tail.length,tail,'.','P2','form','句尾需要英文標點。',/[。，！？；]/.test(tail)?'fullwidth':'end');
+  const body=quoted?s.slice(0,-1):s;
+  if(body && !/[.!?]["'”’)]*$/.test(body)) {
+    const tail=/[。，！？,;:；]$/.test(body)?body.slice(-1):'';
+    add(body.length-tail.length,tail,'.','P2','form','句尾需要英文標點。');
   }
   return out.sort((a,b)=>a.pos-b.pos||Number(b.code==='C2')-Number(a.code==='C2'));
 }
@@ -204,6 +234,31 @@ function cleanSentence(s) {
     .replace(/\b(?:stand by|hold on to|adhere to) (our|their) principles\b/g,'stick to $1 principles')
     .replace(/\b(?:in fact|actually)\b/g,'actually').trim();
 }
+// One possible spelling slip in an otherwise recognized sentence. A real word
+// can also be one letter away, so offer a check, never a silent correction.
+function spellingCandidate(input,accepted){
+  const tokens=input.split(' ');
+  let candidate;
+  for(const sentence of accepted){
+    const ref=sentence.split(' ');
+    if(tokens.length!==ref.length)continue;
+    const k=tokens.findIndex((w,i)=>w!==ref[i]);
+    if(k<0||tokens.slice(k+1).some((w,i)=>w!==ref[k+1+i]))continue;
+    const a=tokens[k],b=ref[k];
+    if(!/^[a-z]{5,}$/.test(a)||!/^[a-z]{5,}$/.test(b)||Math.abs(a.length-b.length)>1)continue;
+    let j=0;
+    while(a[j]===b[j])j++;
+    // Keep changes in inflection (e.g. singular vs plural) for grammar review.
+    const swap=a[j]===b[j+1]&&a[j+1]===b[j]&&a.slice(j+2)===b.slice(j+2);
+    const inside=j>0&&j<Math.min(a.length,b.length)-1&&
+      a.slice(j+Number(a.length>=b.length))===b.slice(j+Number(b.length>=a.length));
+    if(!swap&&!inside)continue;
+    if(candidate)return null;
+    candidate={word:a,suggestion:b};
+  }
+  return candidate;
+}
+
 // A short local contrast gives context without assuming that a different translation is wrong.
 function closeVariant(answer, references){
   const a=answer.split(' ');
@@ -249,8 +304,11 @@ function analyze(item,answer,i,choices,seen) {
   }
   const stable=cleanSentence(minimal);
   const hardStops=s=>(s.replace(/[.!?]["'”’)]*\s*$/,'').match(/[.!?;:]/g)||[]).length;
-  const structuralPunctuation=matches(stable)&&hardStops(minimal)>Math.max(...plan.accepted.map(hardStops));
-  const same=!structuralPunctuation&&matches(stable) && !/[^a-zA-Z0-9\s.,!'’‘"“”()?:;\-–—]/.test(minimal.normalize('NFKC'));
+  const extraStop=hardStops(minimal)>Math.max(...plan.accepted.map(hardStops));
+  const extraSymbols=/[^a-zA-Z0-9\s.,!'’‘"“”()?:;\-–—]/.test(minimal.normalize('NFKC'));
+  const structuralPunctuation=matches(stable)&&extraStop;
+  const same=!extraStop&&!extraSymbols&&matches(stable);
+  const spelling=text&&!same&&!extraStop&&!extraSymbols&&!marks.some(m=>m.waived)&&spellingCandidate(stable,accepted);
   const vocab=new Set();
   for(const token of words(minimal)){
     for(const form of forms(token)){
@@ -262,16 +320,29 @@ function analyze(item,answer,i,choices,seen) {
   const found=[], checks=[];
   const omitted=new Set((plan.omissions||[]).filter(v=>cleanSentence(v.example)===stable).map(v=>v.unit));
   const qualifierHits=!item.year&&!same?(plan.qualifiers||[]).filter(v=>cleanSentence(v.without)===stable):[];
-  function ask(id,desc,detail,coverage=0,focusTag,chunk) {
+  function ask(id,desc,detail,coverage=0,focusTag,chunk,wholeUnit=false) {
     const key=i+'u'+id;
-    const code=({sense:'M2',polarity:'M3',han:'M4',tense:'T3',extra:'M5'})[id]||'M1';
+    const code=({sense:'M2',polarity:'M3',han:'M4',tense:'T3',extra:'M5',spell:'S1'})[id]||'M1';
     const tag=focusTag||({polarity:'contrast',han:'strategy',tense:'perfect',extra:'form'})[id]||item.lesson.id;
-    const majorEligible=Number.isInteger(chunk)&&!id.toString().includes('x')&&!id.toString().startsWith('qual')&&plan.units[chunk]?.majorEligible===true;
+    const majorEligible=wholeUnit&&plan.units[chunk]?.majorEligible===true;
     const selected=choices[key];
     const state=['ok','miss'].includes(selected)||(selected==='major'&&majorEligible)?selected:'';
-    checks.push({id:key,code,teacherCode:teacherCodes[code]||code,tag,desc,detail,chunk,coverage,majorEligible,state,cost:choiceCost(state,majorEligible)});
+    const check={id:key,code,teacherCode:teacherCodes[code]||code,tag,desc,detail,chunk,coverage,majorEligible,state,cost:choiceCost(state,majorEligible)};
+    checks.push(check);
+    return check;
   }
-  if(text) {
+  if(spelling){
+    const {word,suggestion}=spelling;
+    const check=ask('spell','核對「'+word+'」的拼字','這裡可能想寫 '+suggestion+'。請對照原文，若選字和拼法都正確就保留。',1,'spell');
+    check.key='SP:spell:'+word+':'+suggestion;
+    const re=new RegExp('\\b'+word+'\\b','gi');
+    const hits=[...text.matchAll(re)];
+    if(hits.length===1&&minimal.match(re)?.length===1){
+      const pos=hits[0].index,orig=hits[0][0],fix=preserveCase(orig,suggestion);
+      Object.assign(check,{pos,orig,fix,why:'確認過的拼字修正為 '+fix+'。'});
+      if(check.state==='miss')minimal=minimal.replace(re,w=>preserveCase(w,suggestion));
+    }
+  }else if(text) {
     item.parts.forEach((part,k)=>{
       const important=words(part).filter(t=>!stop.has(t));
       const matching=important.filter(has);
@@ -279,9 +350,9 @@ function analyze(item,answer,i,choices,seen) {
       const coverage=matching.length/Math.max(1,important.length);
       const cues=!same&&item.year&&coverage>=.5?examCues(item,k,stable):[];
       if(cues.length)for(const c of cues)ask(c.slot?k+'x'+c.slot:k,c.desc,c.detail,coverage,c.tag,k);
-      else if(!same&&omitted.has(k))ask(k,label,part+'。這個語意單位可能被整段省略；若已用其他說法表達，請保留。',coverage,undefined,k);
+      else if(!same&&omitted.has(k))ask(k,label,part+'。這個語意單位可能被整段省略；若已用其他說法表達，請保留。',coverage,undefined,k,true);
       else if(same||coverage>=.65)found.push(label);
-      else ask(k,label,part,coverage,undefined,k);
+      else ask(k,label,part,coverage,undefined,k,true);
     });
     if(!same){
       if(structuralPunctuation)ask('extra','句子斷點與標點','字詞符合接受譯法，但句中多了句號、分號或冒號。請確認沒有把主詞、動詞或子句拆開；合法分句可保留。',1,'form');
@@ -297,10 +368,10 @@ function analyze(item,answer,i,choices,seen) {
         ask('polarity','肯定與否定','請核對原句的語氣。若用反義詞表達相同意思，可以保留。');
       }
       if(/[\u3400-\u9fff]/.test(text))ask('han','英文作答','句中仍有中文，請確認是否漏譯。');
-      if(!checks.length && item.year===115 && i===0 && !/\b(?:have|has)\b/.test(stable)){
+      if(!checks.length && item.year===115 && item.index===0 && !/\b(?:have|has)\b/.test(stable)){
         ask('tense','「已經增加」的時態','本題看的是到目前為止的改變，檢查 have increased 或相等的現在完成式。');
       }
-      if(!checks.length && /[^a-zA-Z0-9\s.,!'’‘"“”()?:;\-–—]/.test(minimal.normalize('NFKC'))){
+      if(!checks.length && extraSymbols){
         ask('extra','額外符號','確認句子裡沒有誤植的符號或其他文字。');
       }
       if(!checks.length){
@@ -331,7 +402,7 @@ function analyze(item,answer,i,choices,seen) {
     deduction+=e.cost;
   }
   const score=zero ? 0 : (!text || missing) ? null : scoreFor(deduction,severe);
-  const range=!text?null:zero?[0,0]:[scoreFor(deduction+checks.filter(c=>!c.state).reduce((n,c)=>n+(c.majorEligible?1:.5),0),severe),scoreFor(deduction,severe)];
+  const range=!text?null:zero?[0,0]:[scoreFor(deduction+checks.filter(c=>!c.state&&!c.repeat).reduce((n,c)=>n+(c.majorEligible?1:.5),0),severe),scoreFor(deduction,severe)];
   const used=marks.filter(m=>!m.waived);
   // Point to words the student actually wrote, even if another clause is pending.
   const hit=item.parts.map((s,k)=>[s,k]).filter(([s])=>words(s).length>=2&&text.includes(s))

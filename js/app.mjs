@@ -5,7 +5,7 @@ import {grade,words,liveIssue} from './grade.mjs';
 import {read,save,warnStorage,answers,cleanNotes,cleanRecords,stats,profile,profiles,nameProfile,switchProfile} from './store.mjs';
 import {timeline,dashboard,personalTip} from './insights.mjs';
 import {icon as I} from './icons.mjs';
-import {esc,examStrip,sourceLinks,references,analysis,versions,contrast,points,drillView,reviewText} from './feedback.mjs';
+import {esc,examStrip,sourceLinks,references,analysis,versions,contrast,points,drillView,reviewPanel} from './feedback.mjs';
 import {cleanSamples,feedback,fit,prioritize} from './learning.mjs';
 
 const $=id=>document.getElementById(id);
@@ -50,6 +50,18 @@ function openDialog(title,body) {
   dialog.scrollTop=0;
 }
 function closeDialog(){if(dialog.close)dialog.close();else dialog.removeAttribute('open')}
+// A failed comparison must not overwrite a saved result or count as a wrong answer.
+function assess(question,values,decisions,back=''){
+  try{return grade(question,values,decisions)}
+  catch(error){
+    console.error('本機批改無法完成',error.name);
+    const parts=question.items.map((_,i)=>({text:values[i]?.trim()||'',checks:[]}));
+    openDialog('本機比對未完成',`<p>已保留作答，這次不計分。可以重試或請名師複核。</p>
+      ${reviewPanel(question,parts)}
+      ${back?`<button class="btn outline" data-do="${back}">回到作答</button>`:''}`);
+    return null;
+  }
+}
 dialog.addEventListener('click',e=>{
   if(e.target===dialog && (e.clientX<dialog.getBoundingClientRect().left || e.clientX>dialog.getBoundingClientRect().right)) closeDialog();
 });
@@ -227,7 +239,7 @@ function practice() {
         ${endTime?'<p>計時中，完成批改後開放提示與解答。</p>':`<p>本題考點</p>${q.items.map((item,i)=>`<button class="topicline" data-do="lesson" data-tag="${item.lesson.id}"><span>${i+1}</span>${item.lesson.title}${I('next',17)}</button>`).join('')}`}
         <div class="assist" id="advice"></div>
       </section>
-      <button class="quiet local" data-do="settings">${I('cloud',17)}<span id="offline">${offline?'離線可用':'本機批改'}</span> · 作答只存於這部裝置</button>
+      <button class="quiet local" data-do="settings">${I('cloud',17)}<span id="offline">${offline?'離線可用':'本機批改'}</span> · 本機儲存，名師複核需連網</button>
     </aside></div>`;
   status();renderResults();
 }
@@ -374,6 +386,7 @@ function renderRepair(){
  }
  if(s.stage!==1)body+='<textarea id="repairAnswer" rows="3" lang="en" maxlength="700" aria-label="補強作答" autocorrect="off" spellcheck="false">'+esc(answer||'')+'</textarea><button class="btn primary" data-do="repairSubmit">送出檢查</button>';
  if(feedback)body+='<div class="assist" role="status"><p>'+esc(feedback)+'</p></div>';
+ if(repairSession.review)body+=repairSession.review;
  if(repairSession.vocabExplained&&s.stage>=2)body+=vocabExplanation(quiz);
  if(s.stage!==1)body+='<details><summary>卡住了？看考點提示</summary><p>'+esc(s.stage===2?repairSession.transfer.rule:lesson.rule)+'</p></details>';
  openDialog('錯誤補強',body);
@@ -388,14 +401,17 @@ function finishRepair(success,message){
 function repairSubmit(){
  if(!repairSession||repairState().stage===1||repairState().stage===4)return;
  const s=repairState().stage,t=repairSession.task,input=$('repairAnswer').value;
- repairSession.answer=input;
+ repairSession.answer=input;repairSession.review='';
  if(s===0&&!t.semantic){
    const ok=correctionMatches(t,input);
    finishRepair(ok,ok?'修正正確。下一步用不同語境確認觀念。':'尚未符合指定修正。請看規則及原句；這是局部修正練習，不代表其他自由譯法錯誤。');return;
  }
  const item=s===2?repairSession.transfer.drill:repairSession.item;
  if(!/[a-z]/i.test(input)){repairSession.feedback='請先輸入英文譯文。';renderRepair();return}
- const p=grade({items:[item]},[input]).parts[0],ok=p.score===4&&!p.missing;
+ const result=assess({items:[item]},[input],{},'resumeRepair');
+ if(!result)return;
+ const p=result.parts[0],ok=p.score===4&&!p.missing;
+ if(p.missing)repairSession.review=reviewPanel({items:[item]},[p]);
  const errors=p.marks.filter(m=>m.cost).map(m=>m.orig+' → '+m.fix+'：'+m.why);
  const message=ok?'此句 4/4，進入下一階段。':errors.length?errors.join('；')+'。請重新作答。':p.missing?'這個譯法尚未被離線規則辨識，不判錯；可再用其他譯法或請名師複核。尚不標記精熟。':'目前 '+p.score+'/4，請依原句語意重新翻譯。';
  finishRepair(ok,message);
@@ -439,10 +455,11 @@ function renderResults() {
       <div class="score" role="status">${r.missing?`<b>${r.missing}</b> 處待核對`:`<b>${r.score}</b> / ${r.max} 分`}<small>${report.help?'已看解答 · ':''}練習估分</small></div>
       ${r.full?`<div class="split">${r.parts.map((p,i)=>`<span>第 ${i+1} 句　${p.score==null?'待核對':p.score+' / 4'}</span>`).join('')}</div>`:''}
       ${r.score!=null&&r.score<=r.max/2?`<div class="callout">先做一件事　找出中文裡「誰做什麼」，用英文寫出主詞和動詞，再補細節。</div>`:''}
-      <p class="muted">${r.missing?'未辨識的改寫先不扣分。核對原意與文法，一般錯誤扣 0.5，主要語意漏譯可扣 1；同一根因不重複計分。':'依名師規則離線估分；同義改寫、疑義及未能確定的語意不自動扣分。'}${r.full?'':'單句不計入完成組數。'}</p>
+      <p class="muted">${r.missing?'待核對項先不扣分。請逐項確認，或請名師複核後回來選擇。':'本站提供離線估分。一般錯誤扣 0.5 分，同字同錯只扣一次。'}${r.full?'':'單句不計入完成組數。'}</p>
+      ${r.missing?reviewPanel(q,r.parts):''}
       ${r.parts.map((p,i)=>analysis(p,i)).join('')}
       ${Object.keys(r.codeCounts||{}).length?`<p class="muted">有效扣分代碼：${Object.entries(r.codeCounts).map(([k,n])=>esc(k)+' × '+n).join('、')}</p>`:''}
-      <button class="link" data-do="externalReview">整理原題與作答，交給學測中譯英名師複核 ${I('next',15)}</button>
+      ${r.missing?'':`<details><summary>對估分有疑問？請名師複核</summary>${reviewPanel(q,r.parts)}</details>`}
       <div class="row"><button class="btn outline" data-do="retry">${I('redo')}重新練習</button><button class="btn primary" data-do="next">下一組 ${I('arrow')}</button></div>
     </section><section id="coachResult" class="panel block">${coachPanel()}</section>`;
   }
@@ -476,7 +493,9 @@ function submit(){
   if(endTime){stopTimer();practice()}
   document.activeElement.blur();flush();
   const help=report?.help??draft.help,when=report?.when;
-  report=grade(q,draft.a,choices);Object.assign(report,{help,when});
+  const result=assess(q,draft.a,choices);
+  if(!result)return;
+  report=Object.assign(result,{help,when});
   if(learn)prioritize(report,q,fit(samples));
   if(report.full){showRefs=true;draft.help=true;flush()}
   preflight(0);preflight(1);saveResult();renderResults();
@@ -484,14 +503,17 @@ function submit(){
 }
 function regrade(el) {
   const top=el.getBoundingClientRect().top,key=el.dataset.key;
-  if(el.dataset.v)choices[key]=el.dataset.v;else delete choices[key];
+  const next={...choices};
+  if(el.dataset.v)next[key]=el.dataset.v;else delete next[key];
+  const updated=assess(q,draft.a,next);
+  if(!updated)return;
+  choices=next;
   const i=Number(key[0]),part=report.parts[i];
   const check=part.checks.find(c=>c.id===key);
   if(learn&&check&&!report.help){
     samples=feedback(samples,q,i,part,check,el.dataset.v);save('samples',samples);
   }
   const {help,autoAdded,when}=report;
-  const updated=grade(q,draft.a,choices);
   // Keep positions stable while the learner is working through this report.
   for(const [j,p] of updated.parts.entries()){
     const order=report.parts[j].checks.map(c=>c.id);
@@ -568,8 +590,9 @@ function list(){
 }
 function past(id){
   const data=records[id], entry=reviewTab==='review'?data.wrong??data.last:data.last;
-  const item=db.byId.get(id), result=grade(item,entry.a,entry.choices);
-  openDialog(item.title,`<p>${date(entry.when)} · ${entry.help?'曾查看解答':'未查看解答'} · ${result.score==null?'待核對':result.score+' / '+result.max}</p>${item.items.map((x,i)=>{
+  const item=db.byId.get(id),result=assess(item,entry.a,entry.choices);
+  if(!result)return;
+  openDialog(item.title,`<p>${date(entry.when)} · ${entry.help?'曾查看解答':'未查看解答'} · ${result.score==null?'待核對':result.score+' / '+result.max}</p>${result.missing?reviewPanel(item,result.parts):''}${item.items.map((x,i)=>{
     const p=result.parts[i];return `<div class="compare"><b>${x.zh}</b><p class="en answer">${esc(p.text)||'未作答'}</p>
     ${p.minimal!==p.text?`<div class="version">最小修改</div><p class="en">${esc(p.minimal)}</p>`:''}
     ${p.marks.filter(e=>!e.waived).map(e=>`<p>${e.code} · ${e.why}</p>`).join('')}
@@ -659,24 +682,22 @@ function gradeDrill(choice){
   }else if(choice.v)drill.choices[choice.key]=choice.v;
   else delete drill.choices[choice.key];
   drill.review=null;
-  drill.part=grade({items:[drill.lesson.drill]},[drill.text],drill.choices).parts[0];
+  const result=assess({items:[drill.lesson.drill]},[drill.text],drill.choices,'drillEdit');
+  if(!result)return;
+  drill.part=result.parts[0];
   showDrill();
   if(choice)dialog.querySelector('[data-key="'+choice.key+'"]')?.focus();
 }
-function externalReview(){
-  openDialog('交給學測中譯英名師複核',`<p>確認內容後複製，貼到 ChatGPT 的「學測中譯英名師」對話。網頁不會自動傳送。</p>
-    <textarea readonly id="reviewText" aria-label="複核內容" rows="10">${esc(reviewText(q,report.parts))}</textarea>
-    <button class="btn primary wide" data-do="copyReview">複製複核內容</button><p role="status" id="copyStatus"></p>`);
-}
-async function copyReview(){
-  const field=$('reviewText'),message=$('copyStatus');
-  try{await navigator.clipboard.writeText(field.value);message.textContent='已複製。'}
-  catch{const panel=field.closest('details');if(panel)panel.open=true;field.focus();field.select();message.textContent='已選取文字，請使用裝置的複製功能。'}
+async function copyReview(_,button){
+  const panel=button.closest('.handoff'),field=panel.querySelector('textarea'),message=panel.querySelector('[role="status"]');
+  try{await navigator.clipboard.writeText(field.value);message.textContent='已複製，可貼到名師對話。'}
+  catch{panel.querySelector('details').open=true;field.focus();field.select();message.textContent='已選取文字，請使用裝置的複製功能。'}
 }
 function help(){
   openDialog('使用說明',`<h3>先試著寫兩句</h3><p>每組包含兩句相關的中文。可以只批改一句，完成兩句才計入組數。鍵盤可用 Ctrl 或 ⌘ 加 Enter 送出。換題會保留草稿。</p>
-    <h3>怎麼看估分</h3><p>每句 4 分，一般錯誤扣 0.5 分，主要語意缺漏扣 1 分，最低 0 分。嚴重偏離可自行標為最高 1.5 分。同組同一拼字或文法錯誤只扣一次，句首小寫與標點不當也各只扣一次。系統比對雙版本譯文、這句可用的替換說法、常見拼法和部分文法規則，無法完整理解自由翻譯。</p>
+    <h3>怎麼看估分</h3><p>每句 4 分，一般錯誤扣 0.5 分，最低 0 分。同組同一拼字或文法錯誤只扣一次，句首小寫與標點不當也各只扣一次。整段漏譯扣 1 分、嚴重偏離最高 1.5 分是本站的自評選項，須自行選取。系統比對雙版本譯文、替換說法、常見拼法和部分文法規則，無法完整理解自由翻譯。</p>
     <p>遇到未辨識的說法，先核對語意、時態和句型。正確改寫請選「意思相符」，誤判可選「保留原寫法」。重疊的同一處漏譯只需標一次。估分供自我練習，並非正式閱卷結果。</p>
+    <p>需要第二個意見時，可預覽複核內容，再點「請學測中譯英名師複核」。網址會把原題、這次的譯文與待核對項帶到 ChatGPT。若未帶入，請複製貼上。回來後自行核對，名師回覆不會自動改分。</p>
     <h3>針對錯誤再練</h3><p>本機教練會推薦一道單句翻譯，先自行作答，再看修正和雙版本。也能從學習筆記的 96 個考點開始。單句快練不寫入題組紀錄。</p><h3>進度與複習</h3><p>每組保留最近一次雙句作答與最近一次錯題。確認扣分會加入錯題本，已掌握時按勾移除。均分只採計已核對且作答前未查看解答的完整組別，各組計一次。查看提示不影響紀錄。</p>
     <h3>題目來源</h3><p>收錄 112～115 學測原題、${db.sets.filter(x=>x.kind==='mock').length} 組仿擬題與 2 組原檔示例。輸入 115 找年度，輸入 #115 找題號。題目旁可開啟大考中心的評分原則，本站譯文與考點供練習使用。</p>`);
 }
@@ -689,7 +710,7 @@ function settings(){
   <label class="between setting">依核對紀錄調整提醒順序<input type="checkbox" id="learn" ${learn?'checked':''}></label>
   <p>依固定優先規則及最近 240 筆明確核對結果安排複習順序；不使用 AI 或訓練模型，不影響分數。</p>
   <div class="between"><small id="sampleCount">已記錄 ${samples.length} 筆</small><button class="link" data-do="clearSamples" ${!samples.length?'disabled':''}>重設學習紀錄</button></div>
-  <h3>學習資料</h3><p>資料僅存於本機。更換裝置前請先匯出，備份含作答、收藏、筆記與草稿。提醒排序的核對紀錄僅留在本裝置。</p>
+  <h3>學習資料</h3><p>練習紀錄保存在本機。開啟名師複核連結時，網址會帶入所預覽的內容，可能留在瀏覽紀錄。更換裝置前請先匯出，備份含作答、收藏、筆記與草稿。提醒排序的核對紀錄僅留在本裝置。</p>
   <div class="row"><button class="btn outline" data-do="export">${I('download')}匯出備份</button>
   <button class="btn outline" data-do="import">匯入備份</button><input type="file" id="file" accept=".json,application/json" hidden></div>
   <small id="importInfo"></small>`);
@@ -771,7 +792,7 @@ const actions={
   timer:timeMenu, start:({i})=>{closeDialog();flush();restoreDraft();endTime=Date.now()+i*60000;practice();tick()},
   tip:({i})=>toggleHint(+i,false),fold:({i})=>toggleHint(+i,true),
   reveal:()=>{if(!showRefs)refs();else $('refs')?.scrollIntoView({block:'start'})},
-  externalReview,copyReview,repairStart,repairSaved,repairSubmit,repairQuiz,repairReset,vocabStart,vocabPick,vocabNext,vocabReset,vocabReview,
+  copyReview,repairStart,repairSaved,repairSubmit,repairQuiz,repairReset,resumeRepair:renderRepair,vocabStart,vocabPick,vocabNext,vocabReset,vocabReview,
   drill:({tag})=>{
     const lesson=db.lessons.get(tag);
     if(!lesson)return;
@@ -827,6 +848,8 @@ document.addEventListener('input',e=>{
     const count=words(el.value).length;
     $('words'+i).textContent=el.value.length>=700?'已達 700 字元':count+(count===1?' word':' words');
     clearTimeout(writeTimer);writeTimer=setTimeout(flush,320);
+  }else if(el.id==='repairAnswer'&&repairSession?.review){
+    repairSession.review='';dialog.querySelector('.handoff')?.remove();
   }else if(el.id==='search'){
     if(screen==='bank')filters.query=el.value;else noteQuery=el.value;
     clearTimeout(filterTimer);filterTimer=setTimeout(()=>{page=0;if(screen==='bank')list();if(screen==='notes')noteList()},130);

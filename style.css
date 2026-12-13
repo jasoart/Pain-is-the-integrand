@@ -457,10 +457,12 @@ nav a{min-width:68px}
  .bars small{font-size:.64rem}
 }
 
-.handoff p{margin:6px 0 12px;font-size:.93rem}
-.handoff .link{min-height:44px}
+.handoff{margin:14px 0;padding:15px;border-radius:12px;background:var(--tint);overflow-wrap:anywhere}
+.handoff p{margin:10px 0 4px;font-size:.875rem;color:var(--ink)}
+.handoff .row{gap:8px}
+.handoff summary{padding:6px 0}
 .handoff textarea{width:100%;font-size:16px;overflow-wrap:anywhere}
 .handoff .btn{white-space:normal;text-align:center}
-.handoff .field{font-size:.92rem;min-width:0;grid-template-columns:minmax(0,1fr)}
-.handoff details{margin:0}
-.handoff h3{font-size:1.03rem;margin-top:14px}
+.handoff details{border:0;margin:0;padding:0}
+.handoff [role=status]{color:var(--ac);font-size:.9rem}
+@media(max-width:480px){.handoff .btn{flex:1 1 100%}}

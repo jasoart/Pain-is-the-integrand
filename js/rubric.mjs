@@ -12,6 +12,9 @@ export function constructions(item, scan, add){
     m=>m[1].toLowerCase()==='are'?'is':'has','V3','number','數量作主詞時，動詞和 number 一致。');
   rule(/^(?:nowadays,? |today,? |now,? )?(?:more and more )?(?:(?:senior )?high school )?(?:english teachers|teachers|visitors|tourists|residents|politicians) (has|is) (?:already )?(?:increased|made|seen|become|taken|learned|found|changed|started)\b/gi,
     m=>m[1].toLowerCase()==='has'?'have':'are','V3','agreement','主詞為複數，請檢查助動詞的單複數。');
+  // KB01: a noun error causing agreement errors is one root deduction.
+  rule(/\b(?:many|several|a few) (?:(?:senior |junior )?high )?((school|student|teacher|activity|country|problem|reason|disaster|group|book|friend|visitor|child) (has|is|was))\b/gi,
+    m=>(m[2].toLowerCase()==='child'?'children':m[2].replace(/y$/i,'ie')+'s')+' '+({has:'have',is:'are',was:'were'})[m[3].toLowerCase()],'N','few','複數量詞後的名詞須用複數；助動詞是連動修正，不另扣。');
   // KB01/03 red lines: restrict to contexts with a clear correction.
   rule(/\b((?:[Tt]here) (?:have|has)) (?=(?:many|several|some|a lot of) (?:people|students|books|reasons|ways|problems)\b)/g,
     m=>m[1].replace(/(?:have|has)$/,'are'),'STR','there','存在句使用 there be；此處名詞為複數。');
@@ -27,6 +30,8 @@ export function constructions(item, scan, add){
     m=>'to '+m[1],'F','allow','受詞後用 to 加原形動詞。');
   rule(/\b(?:divide|divides|divided|dividing) (?:the |their )?(?:students|people|members|class) (to|in) (?:several |different |small |three |four |two )?groups\b/gi,'into','P','divide','把整體分成組別使用 divide A into B。');
   rule(/\b(?:show|shows|showed|demonstrate|demonstrated) (?:their |our |his |her )?respect (of|on) (?=(?:local|the|different|other)\b)/gi,'for','P','respect','展現對某事物的尊重用 respect for。');
+  rule(/\b((?:join|joins|joined) online learning)\b/gi,m=>({join:'take part in',joins:'takes part in',joined:'took part in'})[m[1].split(' ')[0].toLowerCase()]+' online learning','W','strategy','參與線上學習使用 take part in 或 participate in。');
+  rule(/\b((?:more|most) (?:better|best|worse|worst|greater|greatest|easier|easiest))\b/gi,m=>m[1].split(' ')[1],'F','compare','比較級和最高級不疊加 more 或 most。');
   const participle={went:'gone',saw:'seen',wrote:'written',took:'taken',chose:'chosen',gave:'given',grew:'grown',knew:'known',broke:'broken',began:'begun',did:'done'};
   rule(/\b(?:have|has|had) (?:already )?(went|saw|wrote|took|chose|gave|grew|knew|broke|began|did)\b/gi,
     m=>participle[m[1].toLowerCase()],'T2','perfect','完成式用 have、has 或 had 加過去分詞。');

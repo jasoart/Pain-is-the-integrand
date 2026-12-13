@@ -17,3 +17,12 @@ test('free paraphrase is never penalized only because it is not a reference',()=
  const q=db.sets[0],r=grade(q,['I might choose another way to say it.','']);
  assert.equal(r.score,null);assert.ok(r.parts[0].checks.length);assert.ok(r.parts[0].checks.every(c=>c.cost===0));
 });
+
+test('scoped errors identify a specific wrong span',()=>{
+ const items=[...db.sets.flatMap(q=>q.items),...[...db.lessons.values()].map(l=>l.drill)];let count=0;
+ for(const item of items)for(const rule of item.plan.scoped){count++;const p=grade({items:[item]},[rule.wrong]).parts[0];assert.ok(p.marks.some(m=>m.cost>0),rule.wrong);assert.notEqual(p.minimal,p.text);}
+ assert.ok(count>100);
+});
+test('linked noun and verb agreement has one root deduction',()=>{
+ const p=grade({items:[db.sets[0].items[0]]},['Many senior high school has increased the number of activities.']).parts[0];const marks=p.marks.filter(m=>m.orig.includes('school'));assert.equal(marks.length,1);assert.equal(marks[0].cost,.5);assert.equal(marks[0].fix,'schools have');
+});

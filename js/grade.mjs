@@ -108,6 +108,9 @@ function edits(s,exact,item) {
       }
     }
     constructions(item,scan,add);
+    for(const rule of planFor(item).scoped||[]){
+      if(s===rule.wrong||s+'.'===rule.wrong)add(rule.pos,rule.original,rule.fix,rule.code,rule.tag,rule.why);
+    }
     scan(/\b(can|could|would|will|might|should|may|must|shall)(?:\s+not|n['’]t)?\s+to(?=\s+[a-z])/gi,m=>
       add(m.index,m[0],m[0].replace(/\s+to$/i,''),'V1','modal','情態助動詞後面直接接原形動詞。',m[1].toLowerCase()+' to'));
     scan(/\b(?:can|should|will|must|could|might|would|may|shall)(?:\s+not|n['’]t)?\s+([a-z]+)\b/gi,m=>{
@@ -174,10 +177,10 @@ function edits(s,exact,item) {
   scan(/\b(english|taiwan|taipei|canada|japan|luodong|yilan|tainan)\b/g,m=>{
     if(m.index!==first)add(m.index,m[0],preserveCase('A',m[0]),'C3','form','語言、國名或地名的第一個字母要大寫。');
   });
-  scan(/[，、](?=\s*\w)|[。](?=\s*\w)|,{2,}|\.{2}(?!\.)/g,m=>add(m.index,m[0],/^[。\.]/.test(m[0])?'.':',','P2','form','請確認英文標點，並避免重複。','end'));
+  scan(/[，、](?=\s*\w)|[。](?=\s*\w)|,{2,}|\.{2}(?!\.)/g,m=>add(m.index,m[0],/^[。\.]/.test(m[0])?'.':',','P2','form','請確認英文標點，並避免重複。',/[，、。]/.test(m[0])?'fullwidth':'duplicate'));
   if(s && !/[.!?]["'”’)]*$/.test(s)) {
     const tail=/[。，！？,;:；]$/.test(s)?s.slice(-1):'';
-    add(s.length-tail.length,tail,'.','P2','form','句尾需要英文標點。','end');
+    add(s.length-tail.length,tail,'.','P2','form','句尾需要英文標點。',/[。，！？；]/.test(tail)?'fullwidth':'end');
   }
   return out.sort((a,b)=>a.pos-b.pos||Number(b.code==='C2')-Number(a.code==='C2'));
 }
@@ -248,7 +251,8 @@ function analyze(item,answer,i,choices,seen) {
     const code=({sense:'M2',polarity:'M3',han:'M4',tense:'T3',extra:'M5'})[id]||'M1';
     const tag=focusTag||({polarity:'contrast',han:'strategy',tense:'perfect',extra:'form'})[id]||item.lesson.id;
     const majorEligible=Number.isInteger(chunk)&&!id.toString().includes('x')&&plan.units[chunk]?.majorEligible===true;
-    const state=choices[key]==='major'&&!majorEligible?'':choices[key]||'';
+    const selected=choices[key];
+    const state=['ok','miss'].includes(selected)||(selected==='major'&&majorEligible)?selected:'';
     checks.push({id:key,code,teacherCode:teacherCodes[code]||code,tag,desc,detail,chunk,coverage,majorEligible,state,cost:choiceCost(state,majorEligible)});
   }
   if(text) {
@@ -332,6 +336,7 @@ export function grade(q,answers,choices={}) {
     for(const m of [...p.marks,...p.checks])if(m.cost)counts.set(m.tag,(counts.get(m.tag)||0)+1);
   }
   const errors=[...counts].sort((a,b)=>b[1]-a[1]);
+  const codeCounts={};for(const p of active)for(const e of [...p.marks,...p.checks])if(e.cost){const c=e.teacherCode||e.code;codeCounts[c]=(codeCounts[c]||0)+1;}
   const tags=[...new Set([...errors.map(([tag])=>tag),...active.flatMap(p=>p.checks.filter(c=>!c.state).map(c=>c.tag)),...active.map(p=>p.tags.at(-1))])];
-  return {parts,missing,score,full,tags,errors,max:active.length*4};
+  return {parts,missing,score,full,tags,errors,codeCounts,max:active.length*4};
 }

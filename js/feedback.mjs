@@ -75,14 +75,14 @@ export function analysis(p,i,hints,drill=false){
     <div class="between"><h3>${drill?'單句批改':'第 '+(i+1)+' 句'}</h3><strong>${p.score==null?'待核對':p.score+' / 4'}</strong></div>
     <p class="en answer" lang="en">${esc(p.text)}</p>
     ${labels[0]?`<div class="found">${I('checkring',17)}<span>${esc(labels[0])}</span></div>`:''}
-    ${p.score!=null&&p.deduction&&!p.zero?`<p class="muted">4 − ${p.deduction*2} × 0.5 ＝ ${p.score} 分</p>`:''}
+    ${p.score!=null&&p.deduction&&!p.zero&&!p.severe?`<p class="muted">4 − ${p.deduction*2} × 0.5 ＝ ${p.score} 分</p>`:''}
     ${p.zero?'<p class="bad">整句未達意 · 已自行記為 0 分</p>':''}${p.severe?'<p class="bad">嚴重偏離原意：本句最高 1.5 分（教學估分）</p>':''}
     ${p.zero?'':p.checks.map(c=>check(c,p,hints,c===first&&p.missing>1,action)).join('')}
     ${p.marks.map(e=>correction(e,p,action)).join('')}
     ${!p.zero&&p.minimal!==p.text?`<div class="version">最小修改</div><p class="en" lang="en">${esc(p.minimal)}</p>${p.checks.some(c=>c.state!=='ok')?'<small>僅列可定位的修正，另請檢查上方語意。</small>':''}`:''}
     ${p.checks.length?`<button data-do="${action}" data-key="${i}z" data-v="${p.zero?'':'miss'}" class="link edit">${p.zero?'恢復分項核對':'整句未達意，記 0 分'}</button>`:''}
     ${p.checks.length&&!p.zero?`<button data-do="${action}" data-key="${i}z" data-v="${p.severe?'':'severe'}" class="link edit">${p.severe?'取消嚴重偏離上限':'多數語意偏離（最高 1.5 分）'}</button>`:''}
-    ${p.plan?`<details><summary>本句專屬評分清單</summary><p>${esc(p.plan.focus)}</p><p>${esc(p.plan.note)}</p>${p.plan.units.map(u=>`<p><b>${esc(u.source)}</b> — <span lang="en">${esc(u.example)}</span>（${esc(u.kind)}；合理改寫可保留）</p>`).join('')}<p>依序檢查語意、句構、時態語態、名詞、搭配、拼字標點。參考譯法並非唯一答案。</p></details>`:''}
+    ${p.plan?`<details><summary>本句專屬評分清單</summary><p>${esc(p.plan.focus)}</p><p>${esc(p.plan.note)}</p>${p.plan.units.map(u=>`<p><b>${esc(u.source)}</b> — <span lang="en">${esc(u.example)}</span>（${esc(u.kind)}；合理改寫可保留）</p>`).join('')}<p>依序檢查語意、句構、時態語態、名詞、搭配、拼字標點。參考譯法並非唯一答案。</p>${p.plan.vocab?.length?`<p>參考譯文詞彙（查表確認；不作扣分依據）：${p.plan.vocab.map(v=>`${esc(v.word)} ${esc(v.pos)} L${v.level}`).join('、')}</p>`:''}<p>用字診斷：語意、搭配、及物性與受詞、詞形、近義強度與語氣。</p></details>`:''}
     ${drill?'':`<button class="link edit" data-do="focus" data-i="${i}">${I('pen',15)}修改第 ${i+1} 句</button>`}
   </section>`;
 }

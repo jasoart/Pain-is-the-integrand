@@ -1,8 +1,13 @@
+import {matchesExam} from './exams.mjs';
+import {constructions} from './rubric.mjs';
+
 const variants = new Map();
 for(const line of [
   'color colour','center centre','organize organise','apologize apologise','neighbor neighbour','neighborhood neighbourhood',
   'favorite favourite','behavior behaviour','traveling travelling','traveled travelled','traveler traveller','theater theatre',
   'recognize recognise','realize realise','harbor harbour','meter metre','kilometer kilometre','practice practise','program programme',
+  'travelers travellers','canceled cancelled','canceling cancelling','recognized recognised','organized organised',
+  'favorable favourable','judgment judgement','defense defence','analyze analyse','realized realised',
   'honor honour','labour labor','flavor flavour','gray grey','license licence','learned learnt','toward towards'
 ]) {
   const [a,b]=line.split(' '); variants.set(b,a); variants.set(b+'s',a+'s');
@@ -17,6 +22,9 @@ export function words(input) {
 }
 const alias = new Map();
 for(const line of [
+  'ability skill proficiency','famous well-known renowned','election vote','movie film','carry conduct hold organize','disaster catastrophe',
+  'progress advance advancement development','creativity inventiveness','human mankind humanity','goal aim objective','result outcome',
+  'repeatedly again','show demonstrate prove','conflict disagreement','cause lead bring','ensure guarantee secure','divide group split',
   'set establish installed placed added built put created opened introduced','shared sharing exchange swap trading','school campus',
   'entrance gate doorway door','student pupil classmate learner','can may could','leave drop donate give','take pick choose select get',
   'read finished completed','interest interests interested like enjoy appealing attractive fascinating intriguing engaging',
@@ -50,6 +58,13 @@ function forms(w) {
   return s;
 }
 const typo = {
+  percentge:'percentage',precentage:'percentage',precent:'percent',langugae:'language',proficency:'proficiency',
+  activites:'activities',activitiy:'activity',listenting:'listening',speeking:'speaking',speacking:'speaking',varoius:'various',
+  imaginitation:'imagination',imagnation:'imagination',creativty:'creativity',techonology:'technology',tecnology:'technology',
+  technolgy:'technology',technoligical:'technological',sience:'science',politicans:'politicians',politican:'politician',
+  elction:'election',eletion:'election',cultrue:'culture',histroy:'history',diasters:'disasters',disaters:'disasters',
+  persue:'pursue',pursure:'pursue',acheive:'achieve',recieved:'received',recieveing:'receiving',remeber:'remember',
+  sucess:'success',oppertunity:'opportunity',travell:'travel',responsable:'responsible',
   studens:'students',studnets:'students',shcool:'school',libary:'library',libarary:'library',bookself:'bookshelf',
   intersting:'interesting',intresting:'interesting',intrest:'interest',foward:'forward',alot:'a lot',everytime:'every time',
   goverment:'government',enviroment:'environment',enviornment:'environment',becuase:'because',freind:'friend',freinds:'friends',
@@ -61,7 +76,7 @@ const typo = {
 const preserveCase=(x,y)=>/^[A-Z]/.test(x)?y[0].toUpperCase()+y.slice(1):y;
 const beVerbs={is:'be',are:'be',was:'be',were:'be',has:'have',had:'have',does:'do',goes:'go',went:'go',makes:'make',made:'make',takes:'take',took:'take',learns:'learn',uses:'use',helps:'help',keeps:'keep',leaves:'leave',gets:'get',giving:'give',gave:'give',says:'say',sees:'see',becomes:'become',brings:'bring',avoids:'avoid',knows:'know',finds:'find',tries:'try',spends:'spend',eats:'eat',wants:'want',needs:'need',thinks:'think',cares:'care'};
 // Each edit carries original offsets. Rebuild from right to left, never by rewriting arbitrary prose.
-function edits(s,exact) {
+function edits(s,exact,item) {
   const out=[];
   function add(pos,orig,fix,code,tag,why,token=orig.toLowerCase()) {
     if(out.some(e=>e.pos<pos+orig.length && pos<e.pos+e.orig.length))return;
@@ -69,6 +84,7 @@ function edits(s,exact) {
   }
   function scan(re,cb) {for(const match of s.matchAll(re))cb(match)}
   if(!exact) {
+    constructions(item,scan,add);
     scan(/\b(can|could|would|will|might|should|may|must|shall)(?:\s+not|n['’]t)?\s+to(?=\s+[a-z])/gi,m=>
       add(m.index,m[0],m[0].replace(/\s+to$/i,''),'V1','modal','情態助動詞後面直接接原形動詞。',m[1].toLowerCase()+' to'));
     scan(/\b(?:can|should|will|must|could|might|would|may|shall)(?:\s+not|n['’]t)?\s+([a-z]+)\b/gi,m=>{
@@ -94,6 +110,7 @@ function edits(s,exact) {
       add(m.index,m[0],m[1],'S2','spell','此處有連續重複的字。'));
     scan(/\b(they|we|you|students|people|children|he|she|it|everyone|i)\s+(is|are|am|has|have|does|do)\b/gi,m=>{
       const subject=m[1].toLowerCase(), verb=m[2].toLowerCase();
+      if(/\b(?:of|for|to|with|among)\s+$/i.test(s.slice(0,m.index)))return;
       if(subject==='it' && !/^it\b/i.test(s.slice(0,m.index+2)))return;
       const single=['he','she','it','everyone'].includes(subject);
       const fix=/^ha/.test(verb)?(single?'has':'have'):/^do/.test(verb)?(single?'does':'do'):single?'is':subject==='i'?'am':'are';
@@ -125,14 +142,21 @@ function edits(s,exact) {
       if(m&&!/since|before|after|until|[;.].+\b/i.test(s.replace(/\.$/,'')))add(m.index,m[0],m[1]+' '+m[2],'T1','past','明確結束的過去時間通常搭配簡單過去式。');
     });
   }
-  scan(/\bi\b/g,m=>add(m.index,'i','I','C1','form','人稱代名詞 I 要大寫。'));
   const first=s.search(/[a-zA-Z]/);
-  if(first>=0 && /[a-z]/.test(s[first]))add(first,s[first],s[first].toUpperCase(),'C2','form','句首字母要大寫。',s.slice(first).split(/\W/)[0]);
+  if(first>=0 && /[a-z]/.test(s[first])){
+    // A spelling fix and the initial capital can share a starting offset.
+    out.push({pos:first,orig:s[first],fix:s[first].toUpperCase(),code:'C2',tag:'form',why:'句首字母要大寫。',key:'C2:initial'});
+  }
+  scan(/\bi\b/g,m=>{if(m.index!==first)add(m.index,'i','I','C1','form','人稱代名詞 I 要大寫。')});
+  scan(/\b(english|taiwan|taipei|canada|japan|luodong|yilan|tainan)\b/g,m=>{
+    if(m.index!==first)add(m.index,m[0],preserveCase('A',m[0]),'C3','form','語言、國名或地名的第一個字母要大寫。');
+  });
+  scan(/[，、](?=\s*\w)|[。](?=\s*\w)|,{2,}|\.{2}(?!\.)/g,m=>add(m.index,m[0],/^[。\.]/.test(m[0])?'.':',','P2','form','請確認英文標點，並避免重複。','end'));
   if(s && !/[.!?]["'”’)]*$/.test(s)) {
     const tail=/[。，！？,;:；]$/.test(s)?s.slice(-1):'';
     add(s.length-tail.length,tail,'.','P2','form','句尾需要英文標點。','end');
   }
-  return out.sort((a,b)=>a.pos-b.pos);
+  return out.sort((a,b)=>a.pos-b.pos||Number(b.code==='C2')-Number(a.code==='C2'));
 }
 function cleanSentence(s) {
   return words(s).join(' ')
@@ -160,22 +184,23 @@ function analyze(item,answer,i,choices,seen) {
   const text=answer.trim().slice(0,700);
   const base=cleanSentence(item.basic), adv=cleanSentence(item.advanced);
   const raw=cleanSentence(text);
-  const match=raw===base || raw===adv;
-  const list=edits(text,match);
+  const matches=t=>t===base || t===adv || matchesExam(item,t);
+  const match=matches(raw);
+  const list=text?edits(text,match,item):[];
   const marks=list.map((e,j)=>{
-    const id=i+'e'+j, waived=choices[id]==='ok', repeat=seen.has(e.key);
-    if(!waived)seen.add(e.key);
-    return {...e,id,repeat,waived,cost:repeat||waived?0:.5};
+    const id=i+'e'+j;
+    return {...e,id,waived:choices[id]==='ok',cost:.5};
   });
   let minimal=text;
   for (const e of [...marks].reverse()) {
     if(e.waived) continue;
     let fix=e.fix;
+    if(e.code==='C2')fix=minimal[e.pos].toUpperCase();
     if(e.pos===0 && /^\p{Lu}/u.test(text))fix=preserveCase(text,fix);
     minimal=minimal.slice(0,e.pos)+fix+minimal.slice(e.pos+e.orig.length);
   }
   const stable=cleanSentence(minimal);
-  const same=(stable===base || stable===adv) && !/[\u3400-\u9fff]/.test(text);
+  const same=matches(stable) && !/[^a-zA-Z0-9\s.,!'’‘"“”()?:;\-–—]/.test(minimal.normalize('NFKC'));
   const vocab=new Set();
   for(const token of words(minimal)){
     for(const form of forms(token)){
@@ -185,9 +210,11 @@ function analyze(item,answer,i,choices,seen) {
   }
   const has=token=>[...forms(token)].some(form=>vocab.has(form));
   const found=[], checks=[];
-  function ask(id,desc,detail) {
+  function ask(id,desc,detail,coverage=0) {
     const key=i+'u'+id;
-    checks.push({id:key,desc,detail,state:choices[key]||'',cost:choices[key]==='miss'?.5:0});
+    const code=({sense:'M2',polarity:'M3',han:'M4',tense:'T3',extra:'M5'})[id]||'M1';
+    const tag=({polarity:'contrast',han:'strategy',tense:'perfect',extra:'form'})[id]||item.lesson.id;
+    checks.push({id:key,code,tag,desc,detail,coverage,state:choices[key]||'',cost:choices[key]==='miss'?.5:0});
   }
   if(text) {
     item.parts.forEach((part,k)=>{
@@ -195,7 +222,7 @@ function analyze(item,answer,i,choices,seen) {
       const matching=important.filter(has);
       const label=item.chunks[k].replace(/[，。]$/,'');
       if(same || (important.length && matching.length>=Math.ceil(important.length*.65)))found.push(label);
-      else ask(k,label,part);
+      else ask(k,label,part,matching.length/Math.max(1,important.length));
     });
     if(!same){
       const neg=t=>/\b(?:not|never|no|without|neither|nor|nothing|nobody)\b/.test(t);
@@ -203,6 +230,12 @@ function analyze(item,answer,i,choices,seen) {
         ask('polarity','肯定與否定','請核對原句的語氣。若用反義詞表達相同意思，可以保留。');
       }
       if(/[\u3400-\u9fff]/.test(text))ask('han','英文作答','句中仍有中文，請確認是否漏譯。');
+      if(!checks.length && item.year===115 && i===0 && !/\b(?:have|has)\b/.test(stable)){
+        ask('tense','「已經增加」的時態','本題看的是到目前為止的改變，檢查 have increased 或相等的現在完成式。');
+      }
+      if(!checks.length && /[^a-zA-Z0-9\s.,!'’‘"“”()?:;\-–—]/.test(minimal.normalize('NFKC'))){
+        ask('extra','額外符號','確認句子裡沒有誤植的符號或其他文字。');
+      }
       if(!checks.length){
         const contrast=closeVariant(stable,[['穩健版',base],['進階版',adv]]);
         ask('sense',contrast?.desc||'整句語意、時態與語序',contrast?.detail||'關鍵字相符，請核對主詞、動作和時間。字詞相符無法保證整句正確。');
@@ -211,10 +244,27 @@ function analyze(item,answer,i,choices,seen) {
   }
   const zero=!!text && !same && choices[i+'z']==='miss';
   const missing=zero?0:checks.filter(c=>!c.state).length;
-  const deduction=[...marks,...checks].reduce((n,e)=>n+e.cost,0);
+  // Deduplicate only deductions actually applied. A zeroed sentence must
+  // not consume the other sentence's allowance for the same error.
+  let deduction=0;
+  for(const e of [...marks,...checks]){
+    if(e.key)e.repeat=seen.has(e.key);
+    if(e.repeat||e.waived||zero)e.cost=0;
+    if(!e.cost)continue;
+    if(deduction===4){e.cost=0;e.capped=true;continue}
+    if(e.key)seen.add(e.key);
+    deduction+=e.cost;
+  }
   const score=zero ? 0 : (!text || missing) ? null : Math.max(0,4-deduction);
   const used=marks.filter(m=>!m.waived);
-  return {text,found,checks,zero,marks,minimal,score,missing,same, tags:[...used.map(e=>e.tag),item.lesson.id]};
+  return {text,found,checks,zero,marks,minimal,score,missing,same,deduction:zero?4:deduction, tags:[...used.map(e=>e.tag),item.lesson.id]};
+}
+
+// Do not diagnose missing punctuation or the word still being typed.
+export function liveIssue(item,input){
+  const s=input.trimStart().slice(0,700);
+  if(!s||s===item.basic||s===item.advanced)return null;
+  return edits(s,false,item).find(e=>e.code!=='P2'&&e.pos+e.orig.length<s.length)||null;
 }
 
 export function grade(q,answers,choices={}) {
@@ -224,7 +274,12 @@ export function grade(q,answers,choices={}) {
   const full=active.length===2;
   const missing=active.reduce((n,p)=>n+p.missing,0);
   const score=missing||!active.length?null:active.reduce((n,p)=>n+p.score,0);
-  const tags=Array.from(new Set([...active.flatMap(p=>p.marks.filter(m=>!m.waived).map(m=>m.tag)),
-    ...active.filter(p=>p.checks.some(c=>c.state!=='ok')).map(p=>p.tags[p.tags.length-1]),...active.map(p=>p.tags[p.tags.length-1])]));
-  return {parts,missing,score,full,tags,max:active.length*4};
+  const counts=new Map();
+  for(const p of active){
+    if(p.zero)counts.set('strategy',(counts.get('strategy')||0)+1);
+    for(const m of [...p.marks,...p.checks])if(m.cost)counts.set(m.tag,(counts.get(m.tag)||0)+1);
+  }
+  const errors=[...counts].sort((a,b)=>b[1]-a[1]);
+  const tags=[...new Set([...errors.map(([tag])=>tag),...active.flatMap(p=>p.checks.filter(c=>!c.state).map(c=>c.tag)),...active.map(p=>p.tags.at(-1))])];
+  return {parts,missing,score,full,tags,errors,max:active.length*4};
 }

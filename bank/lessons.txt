@@ -1,6 +1,6 @@
 past|過去式|last month、yesterday 指已結束的時間。找出每個敘述當時事件的動詞，並改成過去式。|We [met/meet] at the library yesterday.|Our club [held/holds] its first meeting last Friday.
 present|現在簡單式|敘述習慣或現況用現在簡單式。主詞是第三人稱單數時，留意動詞字尾。|The store [opens/open] at six every day.|My sister usually [rides/ride] her bike to school.
-perfect|現在完成式|從過去延續到現在用 have 或 has＋過去分詞。since 後若接表示起點的事件，通常用過去式。|She [has lived/lives] here since 2022.|The city has [built/build] two parks since May.
+perfect|現在完成式|過去延續至今或強調目前結果時，可用 have 或 has＋過去分詞。since 後若接表示起點的事件，通常用過去式。|She [has lived/lives] here since 2022.|The city has [built/build] two parks since May.
 pastPerfect|過去完成式|回顧兩個過去事件時，可用 had＋過去分詞標出更早發生的事。|When we arrived, the train had already [left/leave].|The show had already [begun/began] when we took our seats.
 passive|被動語態|主詞承受動作時用 be＋過去分詞。先依時間與主詞改變 be，再選分詞。|These photos were [taken/took] last year.|These signs were [put/putting] up by local students.
 part|分詞構句|省略時間子句的主詞前，確認動作跟主句是同一人做的。主動用 V-ing，被動用過去分詞。|While [waiting/waited] for the bus, I read a book.|[Seeing/Seen] the dark clouds, we decided to stay home.
@@ -80,7 +80,15 @@ by|藉由做某事|表達方式用 by＋V-ing，後面主句通常交代誰藉�
 there|存在句|there is 或 are 後面接存在的人或物。正式寫作中依後面的名詞決定單複數。|There [are/is] several seats left.|There [is/are] still some milk in the fridge.
 lie|價值在於|lie in 表示原因或價值在於，第三人稱單數用 lies in。及物動詞 lay 意為放置。|Its value [lies/lays] in its history.|The problem [lies/lays] in the way we use it.
 imperative|祈使句接結果|祈使句以原形動詞開頭，後接 and 表達照做的結果，or 可表達不做的後果。|Take a seat, [and/because] I will be right back.|Hurry up, [or/because] you will miss the train.
-form|大小寫與標點|句首第一個字母要大寫，I 作為人稱代名詞時也要大寫。完整直述句記得加句點。|My friend and [I/i] study together.|My friend asked, “Can [I/i] join you?”
+form|大小寫與標點|句首、專有名詞和代名詞 I 要大寫。完整直述句記得加句點。|My friend and [I/i] study together.|My friend asked, “Can [I/i] join you?”
 article|冠詞與發音|a 和 an 取決於後面第一個音。a university 的開頭像 you，an hour 的 h 則不發音。|I waited for [an/a] hour.|She hopes to attend [a/an] university in Taiwan.
 spell|拼字與重複|先檢查漏寫或重複的字母，再檢查每個單字是否誤打了兩次。遇到長字可以分音節記。|We should protect the [environment/enviroment].|They offered us a great [opportunity/oppertunity].
 strategy|先找主幹再修飾|每一個完整子句都要有主幹。先定誰做什麼，再補時間、原因或目的，最後檢查否定和單複數。|The students [need/needing] more time.|The students in the front row [are/is] ready.
+mixed|混合假設語氣|假想過去的事件影響現在，用 If＋主詞＋had＋過去分詞，主句用 would＋原形動詞，留意 today 和 now。|If I had gone to bed earlier, I [would feel/would felt] better now.|If we [had saved/have saved] the file yesterday, we would have it now.
+divide|分組與依據|把人分成幾組用 divide people into groups。依能力分組可以用 according to 或 based on 加名詞。|We divided the class [into/to] three teams.|Readers are grouped [according to/according with] their interests.
+respect|尊重的搭配|respect 當動詞可直接接對象。當名詞，可用 show respect for 或 have respect for。|We should [respect/respect for] local customs.|They showed respect [for/of] our traditions.
+progress|進步與發展|progress 指進步時不可數，常用 make progress。形容科技上的進步可用 technological progress。|We have made [progress/a progress] this term.|Technological [progress/progresses] can change how we work.
+sight|看見某人做某事|用 see＋人＋原形動詞或 V-ing，前者著重整體動作，後者著重動作正在進行。改被動可用 be seen to V 或 be seen V-ing。|We saw two children [cross/to cross] the road.|The visitors were seen [leaving/leave] the temple.
+cause|導致與造成|cause 直接接受詞，lead to 的 to 是介系詞，後面可接名詞。勿把兩個片語混寫。|Delays can [cause/cause to] trouble.|Small mistakes may lead [to/in] bigger problems.
+unless|除非與否則|unless 已有「如果不」的意思，表達未來條件時子句用現在式。避免把同一個否定重複寫兩次。|Unless it [rains/will rain] tomorrow, we will go hiking.|We will miss the bus [unless/unless if] we hurry.
+progressive|現在進行式|說明正在發生的變化，用 am、is 或 are 加 V-ing。become 去掉字尾 e 再加 ing。|The days are [getting/get] longer.|Her dream is finally [becoming/become] a reality.

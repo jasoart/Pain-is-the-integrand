@@ -6,10 +6,10 @@
 今天，/我決定早點起床/幫他洗碗。|Today, /I decided to get up early /to help him wash the dishes.|I decided to get up early today so that I could help him do the dishes.|help
 球場上的意外
 昨天下午，/我不小心/把球踢進了鄰居的院子。|Yesterday afternoon, /I accidentally /kicked the ball into my neighbor's yard.|I kicked the ball into my neighbor's garden by accident yesterday afternoon.|past
-在進去撿球之前，/我先敲了門，/並徵求鄰居的同意。|Before going in to get the ball, /I knocked on the door /and asked my neighbor for permission.|I knocked and got my neighbor's permission before entering the yard to retrieve the ball.|part
+在進去撿球之前，/我先敲了門，/並徵求鄰居的同意。|Before going in to get the ball, /I knocked on the door /and asked my neighbor for permission.|Before going in to retrieve the ball, I knocked and asked my neighbor for permission.|part
 公車上的背包
 公車上人很多時，/你的背包可能會/撞到別人。|When the bus is crowded, /your backpack may /bump into other people.|Your backpack might hit someone when you are on a packed bus.|modal
-把背包拿在手上/可以讓其他乘客/有更多空間。|Holding your backpack in your hand /can give other passengers /more room.|You can leave more space for other passengers by carrying your backpack in your hand.|gerund
+把背包拿在手上/可以讓其他乘客/有更多空間。|Holding your backpack in your hand /can give other passengers /more room.|Holding your backpack in your hand gives the other passengers more room.|gerund
 新來的同學
 我注意到/新來的同學/總是一個人吃午餐。|I noticed /that the new student /always ate lunch alone.|It came to my attention that the new student always had lunch by herself.|notice
 於是我問她/是否願意/和我們坐在一起。|So I asked her /if she would like /to sit with us.|I therefore invited her to join us at our table.|whether
@@ -41,10 +41,10 @@
 我生日時收到的那條圍巾/是妹妹/親手織的。|The scarf I got for my birthday /was knitted /by my younger sister herself.|My little sister knitted the scarf she gave me for my birthday with her own hands.|passive
 雖然它有點短，/卻是我收過/最珍貴的禮物之一。|Although it is a little short, /it is one of the most precious gifts /I have ever received.|Short as it is, the scarf is among the most valuable presents I have ever been given.|one
 尊重不同的選擇
-爸媽一直希望/我將來能成為一名醫生。|My parents have always hoped /that I will become a doctor someday.|It has always been my parents' hope that I will go into medicine one day.|perfect
+爸媽一直希望/我將來能成為一名醫生。|My parents have always hoped /that I will become a doctor someday.|My parents have always hoped that I would become a doctor one day.|perfect
 在聽完我的想法後，/他們同意尊重/我學習音樂的決定。|After listening to my views, /they agreed to respect /my decision to study music.|Having heard what I had to say, they agreed to honor my choice to pursue music.|part
 誠實的代價
-店員多找了我一百元，/但我直到回家/才發現。|The clerk gave me a hundred dollars too much in change, /but I did not notice /until I got home.|I only realized after I got home that the cashier had given me an extra hundred dollars in change.|until
+店員多找了我一百元，/但我直到回家才發現。|The clerk gave me a hundred dollars too much in change, /but I did not notice until I got home.|I only realized after I got home that the cashier had given me an extra hundred dollars in change.|until
 儘管外面正下著大雨，/我還是決定/回去把錢還給他。|Although it was raining heavily outside, /I still decided /to go back and return the money to him.|Despite the downpour, I decided to go back and give him the money he had overpaid me.|although
 真正的勇氣
 承認自己犯錯/往往比/為自己找藉口更需要勇氣。|Admitting that we have made a mistake /often takes more courage /than making excuses for ourselves.|It often takes more courage to admit a mistake than to come up with excuses.|compare
@@ -70,3 +70,75 @@
 留給未來的自己
 即使沒有人知道/我們是否遵守了對自己的承諾，/這些承諾仍然重要。|Even if no one knows /whether we have kept our promises to ourselves, /those promises still matter.|The promises we make to ourselves matter even when no one knows if we have honored them.|whether
 每當我想放棄時，/我就提醒自己/當初為什麼要開始。|Whenever I feel like giving up, /I remind myself /why I started in the first place.|Each time I am tempted to quit, I think back to the reason I began.|remind
+一份留給爸爸的晚餐
+爸爸昨晚工作到很晚，/錯過了晚餐。|Dad worked late last night/and missed dinner.|My father worked so late last night that he missed the evening meal.|past
+我留了一碗熱湯給他，/讓他一回家就能喝。|I saved a bowl of hot soup for him/so that he could have it as soon as he got home.|I kept a bowl of soup warm for him to enjoy the moment he came home.|purpose
+排隊的十分鐘
+昨天我在麵包店排隊時，/一位男子走到了我前面。|While I was waiting in line at the bakery yesterday,/a man stepped in front of me.|A man cut in front of me as I was queuing at the bakery yesterday.|time
+我有禮貌地告訴他/大家都已經等了十分鐘。|I politely told him/that everyone had been waiting for ten minutes.|I let him know politely that we had all waited ten minutes already.|pastPerfect
+早起的室友
+我的室友每天早上六點/起床練習跑步。|At six every morning, my roommate/gets up to go running.|My roommate gets out of bed at six each morning for a training run.|present
+為了不吵醒我，/他總是在前一天晚上就準備好衣服。|To avoid waking me up,/he always gets his clothes ready the night before.|He always lays out his clothes the previous evening so that he will not disturb my sleep.|avoid
+生日當天的電話
+今年我沒有買禮物給阿姨，/而是打電話祝她生日快樂。|This year I did not buy my aunt a gift/but called to wish her a happy birthday instead.|Instead of buying my aunt a present this year, I wished her a happy birthday over the phone.|instead
+她說這是/她那天收到最好的禮物。|She said it was/the best gift she had received that day.|She told me she had received no better present that day.|super
+等待電梯的人
+今天早上，/我看到一位提著兩個大袋子的鄰居。|This morning,/I saw a neighbor carrying two large bags.|I noticed one of my neighbors with two big bags this morning.|sight
+我幫她按住電梯的開門鈕，/直到她走進來。|I held the door-open button in the elevator for her/until she stepped inside.|I kept the elevator doors open for her by pressing the button until she got in.|time
+餐桌上的約定
+我們家有一條規定，/吃飯時不能用手機。|Our family has a rule/that we cannot use our phones during meals.|In our family, using phones at the dinner table is against the rules.|modal
+這條規定讓我們有更多時間/談談彼此的一天。|This rule gives us more time/to talk about how our day went.|Thanks to this rule, we can spend more time telling one another about our day.|question
+借來的相機
+上個週末，/朋友借我一台相機去拍鳥。|Last weekend,/a friend lent me a camera to take pictures of birds.|I borrowed a friend's camera last weekend to photograph birds.|borrow
+歸還相機前，/我先把電池充飽了。|Before returning the camera,/I fully charged the battery.|I made sure the battery was fully charged before I gave the camera back.|part
+第五次嘗試
+我弟弟學騎腳踏車時，/跌倒了四次。|While learning to ride a bike,/my little brother fell four times.|My younger brother fell off his bicycle four times while he was learning to ride it.|part
+第五次嘗試時，/他終於可以自己騎到巷口了。|On his fifth try,/he was finally able to ride to the end of the lane on his own.|It was on his fifth attempt that he finally managed to cycle to the end of the alley without help.|able
+遺失的音樂票
+音樂會開始前一小時，/我才發現自己把票忘在家裡。|An hour before the concert began,/I realized I had left my ticket at home.|It was only an hour before the concert that I noticed I had forgotten to bring my ticket from home.|pastPerfect
+多虧了姐姐特地把票送來，/我才沒有錯過第一首歌。|Thanks to my sister's special trip to bring me the ticket,/I did not miss the first song.|My sister went out of her way to bring me the ticket, so I was there in time for the first song.|thanks
+訊息已讀之後
+朋友看了訊息卻沒有馬上回覆，/並不表示他在生你的氣。|The fact that a friend reads your message without replying right away/does not mean he is angry with you.|Just because a friend has seen your message and has yet to reply does not mean he is upset with you.|mean
+與其花時間猜測原因，/不如等他有空再談。|Instead of spending time guessing why,/it is better to wait until he is free to talk.|You would do better to wait for him to have time to talk than to try to guess the reason.|instead
+泳池裡的約定
+自從我答應教妹妹游泳以來，/我們每週都一起去游泳池兩次。|Since I promised to teach my sister to swim,/we have gone to the pool together twice a week.|My younger sister and I have been visiting the pool twice a week since I made a promise to teach her how to swim.|perfect
+每當她想放棄時，/我就鼓勵她再試一次。|Whenever she wants to give up,/I encourage her to try one more time.|Each time she feels like quitting, I urge her to give it another try.|ask
+捨不得丟的舊鑰匙
+去年搬家時，/我發現自己還留著舊家的鑰匙。|When I moved last year,/I discovered that I still had the key to my old home.|While moving last year, I realized I had kept the key to my former home.|past
+雖然它已經沒有用處了，/我仍然捨不得把它丟掉。|Although it was no longer useful,/I still could not bring myself to throw it away.|Even though I had no further use for it, I could not bear to part with it.|noLonger
+誰該洗碗
+每次家裡有客人來吃飯，/弟弟和我都會為了誰該洗碗而爭吵。|Whenever we have guests over for dinner,/my brother and I argue about who should do the dishes.|Every time someone comes to our home for dinner, my younger brother and I disagree over whose turn it is to wash up.|question
+後來我們決定/一個人洗碗，另一個人負責把碗擦乾。|Later we decided/that one of us would wash the dishes and the other would dry them.|Eventually we agreed to split the work, with one of us washing the dishes and the other drying them.|parallel
+關掉相機的時候
+我花了整個下午/想拍一張完美的夕陽照片。|I spent the whole afternoon/trying to take a perfect picture of the sunset.|I devoted an entire afternoon to getting the perfect shot of the setting sun.|spend
+直到放下相機，/我才注意到身旁的天空已經變成紫色了。|It was not until I put down my camera/that I noticed the sky around me had turned purple.|Only after lowering the camera did I realize that the sky had already turned purple all around me.|until
+善意的提醒
+有時候，/我們很難分辨對方是想聽建議，還是只需要有人傾聽。|Sometimes/we find it hard to tell whether someone wants advice or just needs a listener.|At times, it is difficult for us to know if others are looking for suggestions or simply want to be heard.|find
+先問對方需要什麼，/往往比立刻提出解決方法更有幫助。|Asking people what they need first/is often more helpful than offering an immediate solution.|It often helps more to find out what someone needs than to suggest a solution right away.|compare
+看完電影之前
+並不是每個人都想事先知道/一部電影如何結束。|Not everyone wants to know in advance/how a movie ends.|Some people would rather not find out the ending of a film ahead of time.|partial
+因此，在討論結局之前，/最好先確認在場的人都看過這部電影。|So before discussing the ending,/it is best to check that everyone present has seen the movie.|Before talking about the ending, we should therefore make sure that everyone there has watched the film.|best
+說到做到的隊長
+身為隊長，/我答應過隊員會準時結束每一次練習。|As team captain,/I promised my teammates that I would end every practice on time.|In my role as captain, I gave my teammates my word that each practice would finish on time.|promise
+要遵守這個承諾，/我就得學會更仔細地安排每項活動的時間。|To keep this promise,/I have to learn to plan the time for each activity more carefully.|Keeping my word requires me to learn how to schedule each activity with greater care.|purpose
+計畫之外的雨天
+原本預計參加野餐的人當中，/有一半因為大雨而決定留在家裡。|Of those who had planned to join the picnic,/half decided to stay home because of the heavy rain.|Heavy rain led half the people who had intended to attend the picnic to stay at home.|because
+我們其餘的人/則把食物帶到朋友家，/在客廳裡野餐。|The rest of us/took the food to a friend's house/and had our picnic in the living room.|Those of us who went ahead with the picnic brought the food to a friend's place and ate together in the living room.|parallel
+說真話的時機
+好朋友之間的信任/往往取決於雙方是否願意說實話。|Trust between close friends/often depends on whether both are willing to tell the truth.|Whether two close friends can trust each other often depends on their willingness to be honest with one another.|whether
+然而，誠實並不代表/我們可以不顧別人的感受。|However, being honest does not mean/that we can ignore other people's feelings.|Honesty, however, does not give us the right to disregard how others feel.|mean
+一個沒有觀眾的決定
+如果不是那位陌生人提醒我，/我可能還不知道店員多找了我一百元。|If that stranger had not reminded me,/I might still be unaware that the clerk had given me a hundred dollars too much in change.|Had it not been for that stranger's reminder, I might still not know that I had received an extra hundred dollars in change from the clerk.|mixed
+即使沒有人看見，/把多拿的錢還回去/仍然是正確的做法。|Even when no one is watching,/returning the extra money/is still the right thing to do.|Giving back the extra change is the right thing to do even if nobody sees you do it.|gerund
+搬家那天的紙箱
+直到我必須把所有物品裝進紙箱時，/我才發現自己累積了多少不需要的東西。|Not until I had to pack everything into boxes/did I realize how many things I had collected but did not need.|It was only when I had to box up all my belongings that I noticed how much unnecessary stuff I had accumulated.|until
+現在每次購物前，/我都會先想想自己是否真的會用到那件東西。|Now, before every purchase,/I ask myself whether I will actually use the item.|These days I consider whether I will really use something before I buy it.|whether
+寫了一半的道歉信
+我越努力解釋自己當時的行為，/這封信讀起來就越像是在找藉口。|The harder I tried to explain my actions at the time,/the more the letter sounded like an excuse.|The more effort I put into explaining what I had done, the more it seemed as if I were making excuses in the letter.|more
+最後，我刪掉了大部分的解釋，/只留下道歉和我打算如何彌補的說明。|In the end, I deleted most of the explanations,/leaving only an apology and a description of how I planned to make up for my mistake.|I finally cut out most of my explanations, keeping just my apology and my plan for making amends.|part
+抵達終點以前
+對第一次參加馬拉松的人而言，/跑完全程本身就是一項值得驕傲的成就。|For first-time marathon runners,/finishing the race is itself an achievement worth being proud of.|For those running their first marathon, completing the course is in itself a source of pride.|worth
+真正讓我難忘的，/是沿途那些素不相識卻為我加油的人。|What made the race unforgettable for me/was the way strangers cheered me on along the route.|It was the strangers who encouraged me along the way that made the experience unforgettable.|cleft
+改變心意的自由
+我過去一直以為/堅持自己的決定就是有勇氣的表現。|I used to believe/that sticking to my decisions was a sign of courage.|I once thought it took courage to stand by the choices I had made.|used
+後來我才明白，/承認自己判斷錯誤/有時需要更大的勇氣。|Only later did I realize/that admitting I had made a mistake in judgment/sometimes took even more courage.|It was only later that I understood how much more courage it can sometimes take to admit an error in judgment.|only

@@ -48,7 +48,7 @@
 這讓不懂台語的觀眾/也能跟上劇情。|This allowed viewers who did not understand Taiwanese /to follow the plot as well.|As a result, even audience members unfamiliar with Taiwanese could follow the story.|allow
 老屋的去留
 對居民而言，/這棟老屋的價值/在於它承載的共同回憶。|For local residents, /the value of this old house /lies in the memories they share of it.|What makes this old house valuable to the residents is the collection of memories they share of it.|lie
-一旦這棟房子被拆掉，/那些回憶就會失去/一個可以依附的地方。|Once the house is torn down, /those memories will lose /a place to call home.|If the house is demolished, there will no longer be a physical home for those memories.|time
+一旦這棟房子被拆掉，/那些回憶就會失去/一個可以依附的地方。|Once the house is torn down, /those memories will lose /a place to call home.|Once the house is torn down, those memories will lose the place that anchors them.|time
 觀光熱潮
 這座小島越來越受歡迎，/當地人卻越來越難/找到租得起的房子。|As the island grows more popular, /local people find it harder and harder /to find a home they can afford to rent.|The more popular the island becomes, the harder it is for residents to find affordable housing to rent.|more
 如何在吸引遊客的同時/照顧居民的需求，/是政府面臨的一大挑戰。|How to attract tourists /while meeting residents' needs /is a major challenge for the government.|One of the biggest challenges facing the government is meeting local needs while drawing visitors to the island.|gerund
@@ -65,8 +65,80 @@
 很少有遊客知道/這座小鎮的名字/是怎麼來的。|Few visitors know /how this town /got its name.|Very few tourists are familiar with the origin of the town's name.|few
 為了讓更多人了解這段歷史，/學生們採訪了長者，/並將故事翻譯成三種語言。|To help more people learn about this history, /students interviewed older residents /and translated their stories into three languages.|Students interviewed local elders and put their stories into three languages to make this history more widely known.|parallel
 留住一片星空
-隨著民宿數量增加，/夜裡能看見的星星/反而變少了。|As the number of guesthouses has grown, /the stars visible at night /have become fewer.|With more guesthouses opening, fewer stars can now be seen at night.|as
+隨著民宿數量增加，/夜裡能看見的星星/反而變少了。|As the number of guesthouses has grown, /fewer stars /have been visible at night.|With more guesthouses opening, fewer stars can now be seen at night.|as
 直到業者同意提早關燈，/遊客才又能/欣賞滿天星斗。|It was not until the owners agreed to turn off the lights earlier /that visitors could once again /enjoy a sky full of stars.|Only when the owners agreed to switch off their lights earlier were visitors able to admire the starry sky again.|until
 家鄉的味道
 在國外住得越久，/我就越想念/家鄉那碗簡單的麵。|The longer I lived abroad, /the more I missed /that simple bowl of noodles from my hometown.|As my time overseas grew longer, so did my longing for a simple bowl of noodles from home.|more
-直到自己動手做，/我才明白/為什麼同樣的食材做不出同樣的味道。|It was not until I made the dish myself /that I understood /why the same ingredients did not produce the same taste.|Only after making the noodles myself did I realize why using identical ingredients failed to recreate the flavor.|until
+直到自己動手做，/我才明白/為什麼同樣的食材做不出同樣的味道。|It was not until I made the dish myself /that I understood /why the same ingredients did not produce the same taste.|Only after making the dish myself did I realize why the same ingredients did not yield the same flavor.|until
+三星的蔥田
+上週日，/舅舅帶我去宜蘭三星拔蔥。|Last Sunday,/my uncle took me to Sanxing in Yilan to pick green onions.|Last Sunday my uncle took me on a trip to Sanxing, Yilan, to harvest scallions.|past
+回家後，/我們用剛拔的蔥做了蔥油餅。|After we got home,/we made green onion pancakes with the onions we had just picked.|Back home, we used the freshly picked green onions to make scallion pancakes.|pastPerfect
+湖邊的腳踏車
+天氣好的時候，/我喜歡和家人一起騎腳踏車繞梅花湖。|When the weather is nice,/I like to ride around Meihua Lake with my family.|On fine days, I enjoy cycling around Meihua Lake with my family.|time
+我們總會停下來/看看湖面上的鴨子。|We always stop/to watch the ducks on the lake.|We never ride past the ducks on the lake without stopping to watch them.|stop
+清晨的魚市場
+這座漁港的魚市場/在太陽升起之前就開門了。|The fish market at this fishing port/opens before the sun rises.|Even before sunrise, the fish market at this port opens for business.|present
+如果你想買到最新鮮的魚，/最好早點到。|If you want to buy the freshest fish,/it is best to arrive early.|You had better get there early if you want the freshest catch.|best
+老街上的理髮店
+這家理髮店/在同一條街上已經營業五十年了。|This barbershop/has been in business on the same street for fifty years.|For half a century, this barbershop has operated on the same street.|perfect
+許多客人來這裡/不只為了理髮，也為了和老闆聊天。|Many customers come here/not only to get a haircut but also to talk to the owner.|Many people visit the shop as much for a chat with the owner as for a haircut.|both
+社區裡的彩繪牆
+去年夏天，/鄰居們一起在一面白牆上畫了一列火車。|Last summer,/the neighbors worked together to paint a train on a white wall.|A train was painted on a white wall by the neighbors working together last summer.|past
+現在，很多孩子/喜歡站在牆前拍照。|Now many children/like to have their pictures taken in front of the wall.|Many children now enjoy posing for photographs in front of the wall.|present
+雨天的戲院
+小時候，每逢下雨，/外公就帶我到鎮上的戲院看電影。|Whenever it rained when I was little,/Grandpa took me to the movie theater in town.|As a child, I used to go to the town cinema with my grandfather every time it rained.|used
+雖然戲院已經關門了，/我仍然記得那裡爆米花的味道。|Although the theater has closed,/I still remember the smell of the popcorn there.|I can still recall the smell of popcorn at the cinema even though it is no longer open.|although
+端午節的香包
+端午節快到了，/媽媽正在教我做香包。|The Dragon Boat Festival is coming,/and Mom is teaching me how to make scented bags.|With the Dragon Boat Festival approaching, my mother is showing me how to make scented sachets.|with
+我打算把第一個香包/送給住在臺南的奶奶。|I plan to give my first scented bag/to my grandmother who lives in Tainan.|The first sachet I make will be a gift for my grandmother in Tainan.|relative
+巷口的修鞋攤
+我家附近有一位/專門修鞋的老人。|There is an old man near my home/who specializes in repairing shoes.|An elderly man who specializes in shoe repair lives in my neighborhood.|there
+他只花了十分鐘/就把我最喜歡的鞋子修好了。|It took him only ten minutes/to fix my favorite pair of shoes.|He repaired the shoes I like best in just ten minutes.|take
+夜市裡的空位
+自從夜市增設座位以來，/帶小孩的家長就更容易找到地方休息。|Since more seats were added to the night market,/it has been easier for parents with children to find a place to rest.|The extra seating at the night market has made it easier for parents with children to take a break.|perfect
+離開座位之前，/別忘了把自己的垃圾帶走。|Before leaving your seat,/remember to take your trash with you.|Do not forget to take your rubbish with you when you leave your seat.|remember
+河岸邊的老照片
+為了了解河岸過去的樣子，/我們向附近的居民借了幾張老照片。|To find out what the riverbank used to look like,/we borrowed some old photos from local residents.|We asked residents to lend us a few old photographs so we could see how the riverbank once looked.|borrow
+令我們驚訝的是，/現在的停車場曾經是孩子們游泳的池塘。|To our surprise,/what is now a parking lot used to be a pond where children swam.|We were surprised to learn that the site of today's parking lot was once a pond in which children went swimming.|where
+廣播裡的家鄉話
+在這個小鎮，/公車上的站名會用三種語言播報。|In this small town,/bus stops are announced in three languages.|Passengers on buses in this town hear the names of the stops in three languages.|passive
+每次聽到熟悉的家鄉話，/我就想起外婆說故事的聲音。|Every time I hear the familiar language of my hometown,/I am reminded of my grandmother's voice as she told stories.|Hearing the familiar speech of my hometown always brings back the sound of Grandma telling stories.|remind
+收割後的稻田
+稻米收割後，/許多農夫會在田裡種花。|After the rice is harvested,/many farmers grow flowers in their fields.|Once the rice harvest is over, many farmers plant their fields with flowers.|passive
+這些花不但吸引遊客，/也為蜜蜂提供食物。|These flowers not only attract visitors/but also provide food for bees.|Besides drawing tourists, the flowers serve as a source of food for bees.|both
+一張手繪的菜單
+這家小吃店的老闆發現，/有些旅客看不懂中文菜單。|The owner of this small restaurant noticed/that some travelers could not read the Chinese menu.|Some visitors, the owner of this little eatery realized, had trouble understanding the menu in Chinese.|notice
+於是，他在每道菜名旁邊畫了一張圖，/讓客人知道自己點的是什麼。|So he drew a picture next to the name of each dish/to let customers know what they were ordering.|He therefore illustrated every item on the menu so that customers would know what they were ordering.|purpose
+窗外的鼓聲
+每逢廟會，/我們總能在住家附近看到年輕人練習打鼓。|Whenever there is a temple festival,/we always see young people practicing the drums near our home.|Young people can always be seen practicing drumming near our home during temple festivals.|sight
+除了學習傳統音樂，/他們也藉此認識社區裡的長輩。|In addition to learning traditional music,/they also get to know older people in the community this way.|Besides learning to play traditional music, they use the opportunity to meet the older generation in their neighborhood.|besides
+通往海邊的階梯
+以前從村子走到海邊/要花將近半小時。|The walk from the village to the sea/used to take almost half an hour.|The walk from the village to the shore once took nearly thirty minutes.|take
+自從新階梯完工後，/這段路程所需的時間已經減少了一半。|Since the new steps were completed,/the time needed for the walk has been cut in half.|It has taken only half as long to walk there since the new steps were finished.|perfect
+候鳥來訪的季節
+每年冬天，/這片濕地都會吸引許多來自北方的候鳥。|Every winter,/this wetland attracts many birds migrating from the north.|Large numbers of migratory birds arrive at this wetland from the north each winter.|reduced
+為了避免打擾牠們，/導遊提醒我們和牠們保持距離。|To avoid disturbing them,/the guide reminded us to keep our distance from them.|Our guide reminded us to stay far enough away to avoid disturbing the birds.|avoid
+以物易物的週末
+在村裡每月舉辦一次的市集上，/人們用自己種的蔬菜交換需要的物品。|At the market held once a month in the village,/people trade vegetables they grow for things they need.|At the village's monthly market, people exchange homegrown vegetables for what they need.|relative
+對許多人來說，/這個市集最吸引人的地方/在於有機會和鄰居聊天。|For many people,/the greatest appeal of this market/lies in the chance to chat with neighbors.|What attracts many people most to the market is the opportunity to talk with their neighbors.|lie
+記憶中的渡船
+在連接兩岸的橋樑建好以前，/居民只能搭船過河。|Before the bridge connecting the two banks was built,/residents could cross the river only by boat.|Until a bridge linked the two banks, taking a boat was the only way for residents to get across the river.|passive
+即使現在開車只要幾分鐘，/有些人仍懷念等船的日子。|Even though the drive now takes only a few minutes,/some people still miss the days when they waited for the boat.|It takes just minutes to drive across now, yet some residents look back fondly on the days of waiting for the ferry.|even
+受歡迎的拍照角度
+這條窄巷在網路上越受歡迎，/當地居民進出家門就越困難。|The more popular this narrow lane becomes online,/the harder it is for local residents to get in and out of their homes.|As this narrow alley gains popularity online, residents find it increasingly difficult to enter and leave their homes.|more
+遊客應該記得，/自己拍照的地方/也可能是別人家的門口。|Visitors should remember/that the place where they take photos/may also be someone's doorstep.|Tourists should keep in mind that they may be standing on someone's doorstep when they pose for pictures.|where
+一把傳了三代的茶壺
+這把茶壺之所以珍貴，/是因為我們家已經用了三代。|What makes this teapot precious/is that three generations of our family have used it.|This teapot is dear to us because it has been in use in our family for three generations.|what
+直到搬家的那一天，/我才知道它是曾祖母親手做的。|It was not until the day we moved/that I learned my great-grandmother had made it by hand.|Only on moving day did I discover that my great-grandmother had made the teapot herself.|until
+保留舊市場的理由
+關於是否應該拆掉舊市場，/居民的意見並不一致。|On the question of whether the old market should be torn down,/residents have different views.|Residents disagree over whether to pull down the old market.|whether
+如果當初沒有攤商出面說明，/市政府可能不會了解/這個地方對居民的意義。|If the vendors had not spoken up,/the city government might not have understood/what this place meant to the residents.|Had the vendors remained silent, city officials might never have realized how much the market meant to the people living there.|would
+陌生人眼中的節慶
+我們習以為常的節慶活動/對初次來訪的人而言可能相當陌生。|The festival activities we are used to/may be quite unfamiliar to first-time visitors.|Visitors attending for the first time may find our familiar festival traditions quite strange.|used
+在邀請他們參與之前，/先解釋這些習俗背後的意義/是表達尊重的一種方式。|Before we invite visitors to join in,/explaining what these customs mean/is one way to show respect.|One way to show respect is to explain what these customs mean before we invite visitors to join in.|respect
+回到山村的公車
+過去十年來，/往返這個山村的公車班次/已經減少了將近一半。|Over the past ten years,/the number of bus trips to and from this mountain village/has fallen by almost half.|Nearly half of the bus services to and from this mountain village have been cut over the last decade.|number
+對不會開車的居民而言，/能否在當天回家/往往取決於最後一班車幾點開。|For residents who cannot drive,/whether they can get home the same day/often depends on when the last bus leaves.|The departure time of the last bus often determines whether residents who cannot drive can return home that day.|question
+跟著師傅學做紙傘
+剛開始學做紙傘時，/我以為最困難的部分是畫出美麗的圖案。|When I first learned to make paper umbrellas,/I thought the hardest part was painting beautiful designs.|As a beginner at making paper umbrellas, I assumed that painting attractive patterns would be the greatest challenge.|super
+練習了幾個月之後，/我才明白真正需要耐心的/是把每一根傘骨排整齊。|Only after months of practice/did I realize that what really required patience/was lining up all the ribs of the umbrella evenly.|It took me months of practice to discover that arranging each umbrella rib evenly was the real test of patience.|only

@@ -15,16 +15,16 @@ const resolve=(a,v='ok')=>{
   const c=Object.fromEntries(grade(q,a).parts.flatMap(p=>p.checks.map(m=>[m.id,v])));
   return grade(q,a,c);
 };
-test('122 distinct pairs, balanced by topic and level, plus source examples',()=>{
-  assert.equal(sets.length,122);assert.equal(db.byId.size,122);
-  assert.equal(new Set(sets.map(q=>q.title)).size,122);
-  assert.equal(new Set(sets.flatMap(q=>q.items.map(x=>x.zh))).size,244);
+test('240 balanced mocks, 4 past exams and 2 source examples',()=>{
+  assert.equal(sets.length,246);assert.equal(db.byId.size,246);
+  assert.equal(new Set(sets.map(q=>q.title)).size,246);
+  assert.equal(new Set(sets.flatMap(q=>q.items.map(x=>x.zh))).size,492);
   for(const topic of Object.keys(topics)) for(const level of levels)
-    assert.equal(sets.filter(q=>!q.source&&q.topic===topic&&q.level===level).length,8);
+    assert.equal(sets.filter(q=>q.kind==='mock'&&q.topic===topic&&q.level===level).length,16);
   assert.equal(sets.filter(q=>q.source).length,2);
 });
-test('86 lesson cards have two distinct drills each, 172 unique examples in total',()=>{
-  assert.equal(lessons.size,86);
+test('94 lesson cards have two distinct drills each, 188 unique examples in total',()=>{
+  assert.equal(lessons.size,94);
   const examples=new Set();
   for(const l of lessons.values()){
     assert.equal(l.quizzes.length,2);assert.ok(l.rule&&l.title);
@@ -33,9 +33,9 @@ test('86 lesson cards have two distinct drills each, 172 unique examples in tota
       examples.add(x.example);
     }
   }
-  assert.equal(examples.size,172);
+  assert.equal(examples.size,188);
 });
-test('all 488 translations and 244 mixed pairs pass, with valid aligned segments',()=>{
+test('all 984 translations and 492 mixed pairs pass, with valid aligned segments',()=>{
   for (const s of sets) {
     for(const x of s.items){
       assert.match(x.zh,/。$/);assert.ok(x.parts.length>=2);assert.equal(x.parts.length,x.chunks.length);
@@ -102,7 +102,7 @@ test('deduction cannot cross the sentence floor',()=>{
 test('question text, topics, tags, and saved states are searchable',()=>{
   assert.ok(filterSets(sets,'關係子句','','','',{}).length>1);
   assert.equal(filterSets(sets,'','','','saved',{school0:{saved:true}})[0].id,'school0');
-  assert.equal(filterSets(sets,'','tech','基礎','',{}).length,8);
+  assert.equal(filterSets(sets,'','tech','基礎','',{}).length,16);
   assert.equal(filterSets(sets,'羅東','','','',{})[0].id,'local0');
   const search=indexSearch(sets.flatMap(q=>q.items.map(x=>({title:x.zh,text:x.basic}))));
   assert.match(search('同儕壓力')[0].text,/peer pressure/);
@@ -132,7 +132,11 @@ test('offline cache covers every dependency and is under the size budget',()=>{
     const b=readFileSync(file(f));bytes+=b.length;compressed+=gzipSync(b).length;
   }
   for(const f of files)assert.ok(assets.includes('bank/'+f+'.txt'));
-  assert.ok(bytes<210000);
+  // Keep a separate bound on the application shell as the authored corpus grows.
+  const materials=files.map(f=>readFileSync(file('bank/'+f+'.txt')).length).reduce((a,b)=>a+b,0);
+  assert.ok(bytes-materials<135000);
+  assert.ok(bytes<310000);
+  assert.ok(compressed<128000);
   console.log({files:new Set(assets).size,bytes,compressed});
 });
 test('targeted constructions are corrected without rewriting acceptable alternatives',()=>{

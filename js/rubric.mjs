@@ -1,0 +1,71 @@
+// Only flag a narrow, correctable construction. A missing keyword by itself
+// is never sufficient evidence for a deduction.
+export function constructions(item, scan, add){
+  function rule(pattern, fix, code, tag, why) {
+    scan(new RegExp(pattern.source,pattern.flags+'d'),m=>{
+      const original=m[1],pos=m.indices[1][0];
+      const replacement=typeof fix==='function'?fix(m):fix;
+      add(pos,original,replacement,code,tag,why);
+    });
+  }
+  rule(/^(?:[Tt]he number of|[Ii]n recent years, the number of) (?:students|people|teachers|visitors|cars|books|tourists|residents) (are|have)\b/gi,
+    m=>m[1].toLowerCase()==='are'?'is':'has','V3','number','數量作主詞時，動詞和 number 一致。');
+  rule(/^(?:nowadays,? |today,? |now,? )?(?:more and more )?(?:(?:senior )?high school )?(?:english teachers|teachers|visitors|tourists|residents|politicians) (has|is) (?:already )?(?:increased|made|seen|become|taken|learned|found|changed|started)\b/gi,
+    m=>m[1].toLowerCase()==='has'?'have':'are','V3','agreement','主詞為複數，請檢查助動詞的單複數。');
+  const participle={went:'gone',saw:'seen',wrote:'written',took:'taken',chose:'chosen',gave:'given',grew:'grown',knew:'known',broke:'broken',began:'begun',did:'done'};
+  rule(/\b(?:have|has|had) (?:already )?(went|saw|wrote|took|chose|gave|grew|knew|broke|began|did)\b/gi,
+    m=>participle[m[1].toLowerCase()],'T2','perfect','完成式用 have、has 或 had 加過去分詞。');
+  rule(/\b(?:in addition to|besides|by|without|instead of) (pray|divide|use|make|take|share|write|give|save|protect|reduce|keep|show|avoid|listen|speak|practice|improve)\b(?= (?:for|to|english|the|a|an|this|that|money|time|people|students|our|their|your|his|her|more|less|them|it|respect|conflict)\b)/gi,
+    m=>m[1].replace(/e$/i,'')+'ing','V7','by','介系詞後若接動作，動詞需改成 V-ing。');
+  rule(/\b(?:enjoy|enjoys|enjoyed|avoid|avoids|avoided|finish|finished) (to (?:use|make|take|write|give|share|save|drive|swim|run|shop|dance|ride))\b/gi,
+    m=>m[1].slice(3).replace(/^(?:swim|run|shop)$/i,v=>v+v.at(-1)).replace(/e$/i,'')+'ing','V4','avoid','這個動詞的受詞要用動名詞。');
+  rule(/\b(?:many|several|various|into different) (activity|group|student|teacher|classmate|politician|visitor|temple|country|custom|disaster|object|movie)\b(?=[.!?,]|$)/gi,
+    m=>m[1].replace(/y$/i,'ie')+'s','N4','few','這裡指多個可數的人或事物，請用複數名詞。');
+  rule(/\b(?:make|makes|made|making|much|great|technological) (progresses)\b/gi,'progress','N2','progress','表示進步的 progress 是不可數名詞。');
+  rule(/\b(?:spend|spent|spends) (?:more time|less time|time|an hour|two hours) (to (?:read|help|play|learn|study|watch|practice|write|make|use))\b/gi,
+    m=>m[1].slice(3).replace(/e$/i,'')+'ing','V8','spend','花時間做某事用 spend time V-ing。');
+  rule(/\b(?:should|could|can|would|will|must|may) (causes|leads|reduces|increases|improves|creates|provides|changes|saves|shows|visits|protects|ensures|divides)\b/gi,
+    m=>m[1].slice(0,-1),'V2','modal','助動詞後用原形動詞，去掉第三人稱單數字尾。');
+  rule(/\b(?:I am|we are|they are|he is|she is|I was|we were|they were|he was|she was|I got|we got) used to (use|work|live|read|study|speak|play|eat|walk|ride|take|write)\b(?= (?:in|at|on|a|the|my|our|their|every|english|alone)\b)/gi,
+    m=>m[1].replace(/e$/i,'')+'ing','V7','used','人習慣做某事用 be used to V-ing，過去習慣則用 used to V。');
+  rule(/\b(?:depend|depends|rely|relies) (of|in) (?=whether|the weather|the number|one another|each other)/gi,
+    'on','P4','whether','表示「取決於、依賴」用 depend on 或 rely on。');
+  rule(/\b(?:look forward to|in addition to|besides) (see|visit|meet) (?=you|her|him|my|us|them|old)\b/gi,
+    m=>m[1]+'ing','V7','besides','這裡後接名詞或動名詞。');
+  if(item.year===115 && item.index===0){
+    rule(/\b(?:high school )?english teachers (increase|increased|have increase) the (?:percentage|proportion)\b/gi,
+      'have increased','T3','perfect','本題的「已經增加」要表達到現在的改變，複數 teachers 用 have increased。');
+  }
+  if(item.year===115 && item.index===1){
+    rule(/\b(?:divide|divides|dividing|divided) (?:the |their )?students (to|in) (?:different |several )?groups\b/gi,
+      'into','P5','divide','把學生分成不同組別，用 divide students into groups。');
+    rule(/\b(?:according|based) (with|by) (?:the |their )?(?:english|level)\b/gi,
+      m=>/^according/i.test(m[0])?'to':'on','P6','divide','依據能力分組可用 according to 或 based on。');
+    rule(/\b(listen and speak) activities\b/gi,'listening and speaking','V9','parallel','修飾 activities 的兩個活動名稱用 listening 和 speaking。');
+  }
+  if(item.year===114 && item.index===0){
+    rule(/\bthe (most (?:biggest|strongest|greatest)) driving\b/gi,m=>m[1].split(' ')[1],
+      'A1','super','最高級字尾 -est 前面不再加 most。');
+  }
+  if(item.year===114 && item.index===1){
+    rule(/\b(?:that|which) (appear) in (?:science[- ]fiction|sci-fi) (?:movies|films) in the past\b/gi,
+      'appeared','T1','past','in the past 指過去，描述當時出現的物件用 appeared。');
+    rule(/\b(?:are now|are gradually|are) (become) (?:a reality|reality|real)\b/gi,
+      'becoming','T4','progressive','正逐一成真要表達進行中的變化，are 後用 becoming。');
+  }
+  if(item.year===113 && item.index===0){
+    rule(/\bsee politicians (to visit)\b/gi,'visit','V5','sight','see＋人後可用 visit 或 visiting，中間不加 to。');
+  }
+  if(item.year===113 && item.index===1){
+    rule(/\b(?:show|demonstrate) (?:their )?respect (of|on) (?:the )?local culture\b/gi,
+      'for','P7','respect','展現對文化的尊重可用 show respect for local culture。');
+  }
+  if(item.year===112 && item.index===0){
+    rule(/\b(?:can |will )?(cause to|lead)(?= (?:very |extremely |truly )?(?:terrible|horrible|horrific) disasters)\b/gi,
+      m=>m[1].toLowerCase()==='lead'?'lead to':'cause','P8','cause','cause 接名詞，lead 則需加 to 才能表示造成。');
+  }
+  if(item.year===112 && item.index===1){
+    rule(/\bavoiding conflicts? and (ensure) world peace\b/gi,
+      'ensuring','V9','parallel','and 連接兩個動名詞片語，用 avoiding 與 ensuring。');
+  }
+}

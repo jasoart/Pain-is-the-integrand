@@ -1,6 +1,6 @@
 自備水瓶
 為了減少塑膠垃圾，/我們學校/增設了三臺飲水機。|To reduce plastic waste, /our school /has installed three more drinking fountains.|Three additional drinking fountains have been set up at our school to cut down on plastic waste.|purpose
-現在，學生可以/隨時為自己的水瓶裝水，/不用再買瓶裝水了。|Now students can /fill their own bottles at any time /and no longer need to buy bottled water.|With water available to refill their bottles anytime, students no longer have to buy bottled water.|noLonger
+現在，學生可以/隨時為自己的水瓶裝水，/不用再買瓶裝水了。|Now students can /fill their own bottles at any time /and no longer need to buy bottled water.|Now that students can refill their bottles at any time, they no longer need to buy bottled water.|noLonger
 不同的節日
 世界各地的人們/用不同的方式慶祝新年。|People around the world /celebrate the New Year in different ways.|New Year celebrations vary from one part of the world to another.|present
 對許多家庭而言，/最重要的事/就是能聚在一起。|For many families, /the most important thing /is being able to get together.|What matters most to many families is the chance to be together.|super
@@ -38,7 +38,7 @@
 每年都有許多城市/鼓勵居民/關燈一小時。|Every year, many cities /encourage residents /to turn off their lights for an hour.|Residents in many cities are urged each year to switch off the lights for one hour.|ask
 這項活動的目的/是提醒大家/節約能源的重要性。|The purpose of this event /is to remind everyone /of the importance of saving energy.|This event is intended to remind us all how important it is to conserve energy.|remind
 二手市集
-與其把不再使用的物品丟掉，/我們可以/在二手市集出售它們。|Instead of throwing away things we no longer use, /we can /sell them at a secondhand market.|Things we no longer use can be sold at a flea market rather than thrown away.|instead
+與其把不再使用的物品丟掉，/我們可以/在二手市集出售它們。|Instead of throwing away things we no longer use, /we can /sell them at a secondhand market.|Rather than throw away things we no longer use, we can sell them at a flea market.|instead
 這樣做/不僅能減少浪費，/也能讓別人以較低的價格買到需要的東西。|Doing this /not only reduces waste /but also allows others to buy what they need at lower prices.|By doing so, we both cut down on waste and help others get what they need for less money.|both
 雨水的用途
 這棟大樓的屋頂/被設計成/可以收集雨水。|The roof of this building /was designed /to collect rainwater.|The building has a roof specially designed to collect rainwater.|passive
@@ -70,3 +70,75 @@
 在地語言的未來
 一種語言一旦不再有孩子使用，/它就有/消失的危險。|Once children stop speaking a language, /it is in danger /of disappearing.|A language is at risk of dying out once it is no longer spoken by children.|time
 要讓它延續下去，/在日常生活中使用它/和在學校教它一樣重要。|To keep it alive, /using it in daily life /is as important as teaching it in school.|For a language to survive, it is just as important to use it in everyday life as to teach it at school.|equal
+走路上學日
+每個月的第一個星期一，/我們全家都走路到學校。|On the first Monday of each month,/my whole family walks to school.|My family and I walk to school together on the first Monday of every month.|present
+我們想用這個簡單的方法/減少路上的汽車數量。|We want to use this simple method/to reduce the number of cars on the road.|In this simple way, we hope to get fewer cars on the road.|purpose
+一張可以再用的紙
+辦公室裡有個盒子，/專門用來放只用過一面的紙。|There is a box in the office/for paper that has been used on only one side.|A box in the office is set aside for sheets of paper with one blank side.|there
+需要做筆記時，/我們就從裡面拿一張。|When we need to take notes,/we take a sheet from the box.|Whenever we have something to write down, we pick up a sheet of paper from it.|time
+屋頂上的太陽能板
+去年，/學校在屋頂裝了太陽能板。|Last year,/the school put solar panels on the roof.|Solar panels were installed on the school roof last year.|past
+現在我們可以在教室裡看到/它們每天產生多少電。|Now we can see in our classroom/how much electricity they produce each day.|From our classroom, we can now check how much power the panels generate daily.|question
+海龜的家
+每年夏天，/海龜都會回到這片沙灘產卵。|Every summer,/sea turtles return to this beach to lay their eggs.|Sea turtles come back to this stretch of sand each summer to lay eggs.|purpose
+為了保護牠們，/村民請遊客晚上不要開燈。|To protect them,/the villagers ask visitors not to turn on lights at night.|The villagers ask tourists to keep lights off at night so that the turtles are protected.|ask
+孩子們的冬衣
+寒冬來臨前，/我們為山區的孩子募集了五十件外套。|Before the cold winter arrived,/we collected fifty coats for children in the mountains.|We gathered fifty coats for children living in the mountains before the winter cold set in.|past
+雖然這些外套不是新的，/但每一件都很乾淨，也很保暖。|Although these coats were not new,/each one was clean and warm.|Every one of the coats was clean and warm despite being secondhand.|although
+一條乾淨的小溪
+以前/這條小溪裡有很多塑膠袋。|In the past,/there were a lot of plastic bags in this stream.|This stream was once full of plastic bags.|used
+多虧了附近的居民，/我們現在又能看見魚在水裡游泳了。|Thanks to the people who live nearby,/we can now see fish swimming in the water again.|The efforts of local residents have made it possible for us to watch fish swim in the stream once more.|thanks
+教室裡的世界地圖
+老師在牆上掛了一張世界地圖，/請我們找出自己衣服的產地。|Our teacher put a world map on the wall/and asked us to find where our clothes were made.|After hanging a map of the world on the wall, our teacher asked us to locate the places where our clothes had been made.|ask
+我很驚訝/我的鞋子竟然來自這麼遠的地方。|I was surprised/that my shoes came from so far away.|It amazed me how far my shoes had traveled.|surprise
+自備餐具的午餐
+這個月，/我們班決定午餐時自備餐具。|This month,/our class decided to bring our own eating utensils for lunch.|This month, everyone in our class agreed to bring their own cutlery to lunch.|past
+這樣一來，/我們每天就能少用三十雙免洗筷。|This way,/we can use thirty fewer pairs of disposable chopsticks each day.|By doing so, we can cut our daily use of disposable chopsticks by thirty pairs.|few
+留在樹上的水果
+有些農夫把部分水果留在樹上，/讓鳥兒在冬天也有東西吃。|Some farmers leave some fruit on the trees/so that birds have something to eat even in winter.|By leaving part of their crop on the trees, some farmers provide food for birds through the winter.|purpose
+對這些農夫來說，/照顧野生動物和賺錢一樣重要。|For these farmers,/caring for wildlife is as important as making money.|These farmers attach as much importance to looking after wildlife as they do to earning a living.|equal
+一段較慢的綠燈
+對走路速度較慢的人而言，/過馬路的時間往往不夠。|For people who walk more slowly,/there is often not enough time to cross the street.|People who walk at a slower pace often have too little time to get across the road.|enough
+因此，居民建議市政府/延長學校附近的行人綠燈時間。|For this reason, residents suggested that the city government/keep the pedestrian lights near the school green for longer.|Residents therefore urged the city to extend the time the walk signals stay on near the school.|suggest
+為動物留一條路
+這條新公路/穿過許多野生動物生活的森林。|This new road/runs through a forest where many wild animals live.|The forest through which the new road passes is home to many wild animals.|where
+為了讓動物安全穿越公路，/工人在路面下方修建了隧道。|To allow animals to cross the road safely,/workers built a tunnel beneath it.|Workers built a tunnel under the highway so that wildlife could get across safely.|allow
+不用電的下午
+上週五停電時，/我們才發現日常生活有多依賴電力。|Only when the power went out last Friday/did we realize how much we depend on electricity in our daily lives.|It was not until last Friday's power cut that we recognized how much we rely on electricity every day.|only
+從那天起，/我就養成了離開房間時關燈的習慣。|Since that day,/I have made it a habit to turn off the lights when I leave a room.|Ever since then, I have been in the habit of switching off the lights on my way out of a room.|perfect
+距離最近的飲水機
+近幾年來，/市區供人免費使用的飲水機數量已增加了一倍。|In recent years,/the number of free drinking fountains in the city has doubled.|There are now twice as many free drinking fountains in the city as there were a few years ago.|number
+然而，許多遊客仍然不知道/去哪裡才能裝到飲用水。|However, many visitors still do not know/where to fill their bottles with drinking water.|Yet many tourists remain unsure of where they can get drinking water to refill their bottles.|question
+屋頂上的小農場
+隨著城市中可用的土地越來越少，/越來越多居民開始在屋頂種菜。|As less land becomes available in cities,/more and more residents are starting to grow vegetables on rooftops.|With land becoming scarce in cities, a growing number of people are turning their roofs into vegetable gardens.|as
+這些小農場/不但提供新鮮食物，也讓鄰居有機會合作。|These small farms/not only provide fresh food but also give neighbors a chance to work together.|Besides supplying fresh produce, these little farms bring neighbors together to work as a team.|both
+海平面與家園
+對這座島上的居民來說，/海平面上升已不再是遙遠的問題。|For the people living on this island,/rising sea levels are no longer a distant problem.|The islanders no longer see the rise in sea level as a problem for the distant future.|noLonger
+每次暴風雨過後，/他們都得決定是否要重建受損的房屋。|After every storm,/they have to decide whether to rebuild the damaged houses.|Each time a storm passes, they must decide if the homes it damaged should be rebuilt.|whether
+聽懂彼此的語言
+同一句話在不同文化中/可能有完全不同的意思。|The same words in different cultures/can have entirely different meanings.|What a sentence means can vary greatly from one culture to another.|modal
+當你不確定對方的意思時，/最好先請對方舉個例子。|When you are not sure what someone means,/it is best to ask them for an example first.|If you are unsure of a person's meaning, you had better start by asking them to give an example.|best
+消失的花田
+曾經長滿野花的空地/最近被改建成停車場。|The lot that was once covered in wildflowers/was recently turned into a parking lot.|A parking lot has recently replaced the open space where wildflowers once grew.|passive
+直到蜜蜂不再出現，/我們才注意到這個改變造成的影響。|Not until the bees stopped coming/did we notice the effects of this change.|It was only when the bees disappeared that we became aware of the impact of the change.|until
+衣服上的標籤
+買衣服時，/我們通常比較在意價格，/而不太在意衣服是誰做的。|When buying clothes,/we usually pay more attention to the price/than to who made them.|When we shop for clothes, the price often matters more to us than the people who made them.|compare
+然而，知道商品是如何生產的/能幫助我們做出更負責任的選擇。|However, knowing how goods are produced/can help us make more responsible choices.|Yet an understanding of how products are made enables us to choose more responsibly.|gerund
+等待一封回信
+儘管兩所學校相隔數千公里，/學生們已經通信五年了。|Although the two schools are thousands of kilometers apart,/their students have been exchanging letters for five years.|Despite the thousands of kilometers separating the schools, their students have kept in touch by mail for five years.|perfect
+在信中，他們談到的往往是/彼此的生活有多相似，/而非有多不同。|In their letters, they often talk about/how similar their lives are/rather than how different they are.|What they often discuss in their letters is how much their lives have in common rather than how they differ.|parallel
+給城市一點黑暗
+城市夜裡越明亮，/就越難在天空中看見星星。|The brighter a city is at night,/the harder it is to see stars in the sky.|As a city grows brighter at night, the stars above it become harder to see.|more
+要減少光害，/改變路燈照射的方向/可能和減少路燈的數量一樣有效。|To reduce light pollution,/changing the direction of streetlights/may be as effective as reducing their number.|Directing streetlights differently may do as much to reduce light pollution as cutting the number of lights.|equal
+被遺忘的使用者
+一座圖書館即使擁有上萬本書，/也不見得能滿足每位讀者的需求。|Even if a library has more than ten thousand books,/it does not necessarily meet every reader's needs.|A collection of over ten thousand books is no guarantee that a library can serve all its readers well.|necessarily
+直到一位視障讀者寫信給館長後，/館方才開始增加有聲書的數量。|It was not until a reader with a visual impairment wrote to the director/that the library began to increase the number of audiobooks.|Only after a visually impaired reader wrote to the library director did the library start expanding its audiobook collection.|until
+跨越國界的河流
+這條流經三個國家的河川/是數百萬人最重要的水源。|This river, which flows through three countries,/is the most important source of water for millions of people.|For millions of people, no source of water is more important than this river running through three countries.|relative
+除非這些國家願意分享資料，/否則就很難找出污染來自哪裡。|Unless these countries are willing to share data,/it will be difficult to find out where the pollution comes from.|Identifying the source of the pollution will be hard unless the countries agree to exchange information.|unless
+不是每個人都能在家工作
+即使工作可以在家完成，/也並非每個人都有安靜的工作空間。|Even when a job can be done at home,/not everyone has a quiet place to work.|Not all people whose work can be done from home have a quiet space in which to do it.|partial
+制定相關規定時，/雇主應考慮員工的居住條件/可能有多麼不同。|When making these rules,/employers should consider/how different their employees' living conditions may be.|In setting such policies, employers should take into account how widely living conditions can vary among employees.|part
+留下不同的意見
+如果當年沒有人記錄反對者的聲音，/我們今天看到的歷史可能完全不同。|If no one had recorded the views of those who disagreed,/the history we read today might be completely different.|Had the opposing views gone unrecorded, our picture of history today might be entirely different.|mixed
+保存這些紀錄的目的/是讓後人有機會自己判斷當時發生了什麼事。|The purpose of keeping these records/is to give future generations a chance to judge for themselves what happened at the time.|These records are preserved so that generations to come can form their own views of what took place.|purpose

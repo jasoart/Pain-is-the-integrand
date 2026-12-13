@@ -18,7 +18,7 @@
 這項發明/讓我們能夠/在牆上看影片。|This invention /allows us /to watch videos on the wall.|Thanks to this invention, we can watch videos projected onto a wall.|allow
 空中的照片
 以前，/我們拍攝學校的照片時/只能從地面拍。|In the past, /we could photograph our school /only from the ground.|We used to be able to photograph our school only from ground level.|used
-現在，藉由無人機，/我們可以/從空中拍下整座校園。|Now, with a drone, /we can /photograph the entire campus from the air.|A drone now enables us to take aerial photos of the whole campus.|with
+現在，藉由無人機，/我們可以/從空中拍下整座校園。|Now, with a drone, /we can /photograph the entire campus from the air.|With a drone, we can now photograph the entire campus from above.|with
 數位明信片
 去年暑假，/我每到一座城市/就寄一張數位明信片給妹妹。|Last summer, /in every city I visited, /I sent my younger sister a digital postcard.|I sent my little sister an electronic postcard from each city I visited last summer.|past
 她把這些明信片印了出來，/並把它們貼在/房間的牆上。|She printed out the postcards /and put them /on her bedroom wall.|After printing out the postcards, she stuck them on the wall of her room.|parallel
@@ -70,3 +70,75 @@
 機器與創作
 隨著機器開始創作音樂，/人們對創意的定義/也正在改變。|As machines begin to compose music, /people's definition of creativity /is changing too.|With machines starting to write music, the way people define creativity is also changing.|as
 比起找出一首歌是誰寫的，/我更想知道/它為何能打動我。|Rather than finding out who wrote a song, /I am more interested in knowing /why it moves me.|I am more curious about why a song touches me than about who composed it.|question
+不會遲到的鬧鐘
+爸爸買了一個/會在早上慢慢變亮的鬧鐘。|Dad bought an alarm clock/that slowly lights up in the morning.|My father bought an alarm clock designed to grow brighter gradually each morning.|relative
+現在他可以/不用吵醒媽媽就起床。|Now he can/get up without waking Mom.|He is now able to get out of bed without disturbing my mother's sleep.|without
+不怕雨的筆記本
+我哥哥設計了一種/可以在雨中使用的筆記本。|My brother designed a notebook/that can be used in the rain.|My older brother came up with a notebook suitable for use in wet weather.|passive
+即使紙濕了，/上面的字仍然很容易看清楚。|Even if the paper gets wet,/the words on it are still easy to read.|The writing remains clear even when the pages get wet.|even
+錄下奶奶的故事
+昨晚我用手機/錄下奶奶童年的故事。|Last night I used my phone/to record Grandma's stories about her childhood.|I recorded my grandmother's childhood stories on my phone last night.|past
+我想把這些錄音/分享給住在國外的表兄弟姊妹。|I want to share these recordings/with my cousins who live abroad.|I would like my cousins living overseas to hear these recordings too.|relative
+公車還有多久
+以前我每天早上/都得在車站等很久。|Every morning, I used to/have to wait a long time at the bus stop.|In the past, I had a long wait at the bus stop each morning.|used
+現在這個程式會告訴我/下一班公車什麼時候到。|Now this app tells me/when the next bus will arrive.|With this app, I can now find out what time the next bus is due.|question
+自動澆水的花盆
+旅行時，/我常忘記請人幫我澆花。|When I travel,/I often forget to ask someone to water my flowers.|I often go on trips without remembering to have someone water my flowers.|ask
+因此，我做了一個/能自己澆水的花盆。|So I made a flowerpot/that can water the plant on its own.|That is why I built a self-watering flowerpot.|why
+印出我的第一個模型
+昨天我花了三個小時/用電腦設計一座小橋。|Yesterday I spent three hours/designing a small bridge on a computer.|It took me three hours yesterday to design a little bridge on a computer.|spend
+在老師的幫助下，/我用立體印表機印出了它的模型。|With my teacher's help,/I printed a model of it on a 3D printer.|My teacher helped me use a 3D printer to make a model of the bridge.|with
+廚房裡的計時器
+每次我在廚房做蛋糕時，/我都會設定兩個計時器。|Whenever I bake a cake in the kitchen,/I set two timers.|I set a pair of timers every time I make a cake in the kitchen.|time
+第一個提醒我檢查蛋糕，/第二個則提醒我關掉烤箱。|The first reminds me to check the cake,/while the second reminds me to turn off the oven.|One timer tells me when to check the cake and the other when to switch off the oven.|remind
+會發光的鞋子
+妹妹有一雙/每走一步就會發光的鞋子。|My little sister has a pair of shoes/that light up with every step.|Each time my younger sister takes a step, her shoes light up.|relative
+她非常喜歡這雙鞋，/甚至在家裡也穿著它們。|She loves these shoes so much/that she even wears them at home.|She is so fond of the shoes that she keeps them on even in the house.|so
+替照片加上文字
+許多人在網路上分享照片時，/很少描述照片裡有什麼。|When people share photos online, many of them/rarely describe what is in the pictures.|Many people seldom describe what their photos show when posting them online.|what
+加上一小段文字/就能幫助看不見圖片的人/了解照片的內容。|Adding a short description/can help people who cannot see the image/understand what the photo shows.|A few words of description can make a photograph meaningful to those who cannot see it.|gerund
+網路上的修復課
+近年來，越來越多人/已經學會透過網路影片修理家電。|In recent years, more and more people/have learned to repair home appliances by watching videos online.|A growing number of people have taught themselves to fix household appliances with the help of online videos in recent years.|perfect
+學會這些技巧/不但可以省錢，/還能減少垃圾。|Learning these skills/can not only save money/but also reduce waste.|By acquiring these skills, we can both cut costs and produce less waste.|both
+被打斷的閱讀
+我發現自己/每隔幾分鐘就會停下來/查看手機上的新聞。|I found myself/stopping every few minutes/to check the news on my phone.|I noticed that every few minutes I would pause to read the news on my phone.|find
+自從我把手機放在另一個房間後，/我就比較容易專心讀書了。|Since I started leaving my phone in another room,/I have found it easier to concentrate on my reading.|I have been able to focus better on what I read since I began keeping my phone in a different room.|perfect
+博物館裡的耳機
+站在這幅畫前的遊客/可以選擇用哪種語言聽導覽。|Visitors standing in front of this painting/can choose the language of their audio guide.|People viewing this painting can select the language of their audio tour.|reduced
+如果他們想仔細看某個細節，/隨時都可以暫停錄音。|If they want to take a closer look at a detail,/they can pause the recording at any time.|They can stop the audio whenever they wish to examine a particular detail more closely.|if
+看得見的聲音
+在這場音樂會上，/舞台上的燈光/會隨著音樂的節奏改變。|At this concert,/the lights on stage/change with the rhythm of the music.|The stage lighting at this concert shifts in time with the music.|with
+這項設計讓聽不見音樂的觀眾/也能感受到節奏的變化。|This design allows audience members who cannot hear the music/to feel the changes in rhythm too.|Thanks to this design, even those in the audience who cannot hear the music can sense its changing rhythm.|allow
+只剩一格電
+手機快沒電時，/我才發現自己連家裡的電話號碼都不記得。|Only when my phone was almost out of power/did I realize that I could not even remember my home phone number.|It was not until my phone battery was nearly dead that I realized I had forgotten even my home number.|only
+從那天起，/我就把幾個重要的號碼寫在紙上，/隨身攜帶。|Since that day,/I have kept a few important numbers on a piece of paper/that I carry with me.|Ever since then, I have carried a slip of paper with several important phone numbers written on it.|perfect
+新功能的試用期
+這款軟體提供一個月的免費試用，/讓使用者有足夠的時間測試新功能。|This software comes with a free one-month trial,/giving users enough time to test the new features.|Users have a month to try this software for free, which gives them plenty of time to explore its new features.|part
+試用期結束前，/他們必須決定/是否願意付費繼續使用。|Before the trial ends,/they must decide/whether they are willing to pay to keep using it.|They have to decide whether to pay for continued use before the free trial is over.|whether
+會說話的點字書
+這本書的每一頁/都配有一個按了就會播放故事的按鈕。|Each page of this book/has a button that plays the story when pressed.|Every page of the book features a button that readers can press to hear the story.|relative
+孩子們一邊摸著點字，/一邊聽故事，/逐漸學會自己閱讀。|As children feel the raised dots/and listen to the story,/they gradually learn to read on their own.|By listening to the story while running their fingers over the braille, children gradually learn to read independently.|by
+預測下一個字
+手機建議的下一個字/未必是你原本想用的字。|The next word your phone suggests/is not necessarily the one you meant to use.|The word your phone predicts may differ from the one you intended to type.|necessarily
+你越依賴這個功能，/就越可能在送出訊息前忽略錯字。|The more you rely on this feature,/the more likely you are to overlook a typo before sending a message.|The more you depend on this function, the greater the chance that a spelling mistake will escape your notice before you press send.|more
+虛擬試衣間
+在網路上買衣服時，/我最難判斷的/就是衣服穿在身上是否合適。|When I buy clothes online,/what I find hardest to judge/is whether they will fit me.|Whether a garment will fit is the hardest thing for me to tell when shopping online.|what
+即使虛擬試衣間能顯示衣服的樣子，/它也無法讓我感受到布料的質地。|Even if a virtual fitting room can show me how the clothes look,/it cannot let me feel the fabric.|Although I can see how an outfit looks in a virtual fitting room, I have no way to feel its texture there.|even
+沒有被記錄的路
+導航系統所推薦的最快路線/不一定是行人最容易走的路。|The fastest route recommended by a navigation system/is not always the easiest one for pedestrians to follow.|A route that a navigation app identifies as the quickest may not be the easiest to walk.|reduced
+要是當初設計地圖時有考慮到樓梯，/我們就不必推著嬰兒車繞那麼遠的路了。|If the map designers had taken stairs into account,/we would not have had to take such a long detour with the stroller.|Had the map designers considered the stairs, we could have avoided pushing the stroller so far out of our way.|would
+把回憶還給家人
+照片中的人物辨識得再準確，/電腦也無法知道/這張照片為什麼對我重要。|No matter how accurately it identifies the people in a photo,/a computer cannot know/why the picture matters to me.|However well a computer recognizes the faces in a photograph, it cannot tell why I treasure it.|however
+只有聽過父親的故事後，/我才明白他為何一直保存著這張褪色的照片。|Only after hearing my father's story/did I understand why he had kept this faded photo all along.|It was not until I heard my father's story that I understood why he had held on to this faded picture for so long.|only
+免費服務的代價
+一項網路服務沒有收費，/並不表示使用者不必付出任何代價。|The fact that an online service is free/does not mean that it costs users nothing.|Even when users are charged no fee for an online service, they may still pay a price for it.|mean
+註冊之前，/我們應該弄清楚/自己同意分享哪些個人資料。|Before signing up,/we should find out/what personal information we are agreeing to share.|We should be clear about which personal details we consent to share before we register.|question
+改變顏色的屋頂
+這群學生設計了一種/會隨著氣溫升高而變白的屋頂。|These students have designed a roof/that turns white as the temperature rises.|The roof this group of students has designed grows whiter as the air gets warmer.|as
+他們還需要更多時間/才能確定這項發明到底能節省多少能源。|They still need more time/to find out exactly how much energy this invention can save.|It will take them more time to determine precisely how much energy can be saved by their invention.|question
+誰替機器選擇範例
+一個程式能辨識多少種口音，/部分取決於它在訓練時聽過哪些聲音。|How many accents a program can recognize/depends partly on which voices it heard during training.|The range of accents a program can identify depends in part on the voices used to train it.|question
+如果只使用少數人的錄音，/就很難確保每個人都能被正確理解。|If recordings from only a few people are used,/it is difficult to make sure that everyone is understood correctly.|Using the voices of just a few people makes it hard to ensure that the program understands everyone accurately.|passive
+刪除鍵消失了
+直到無法復原檔案時，/我才意識到保留備份有多重要。|It was not until I failed to recover the file/that I realized how important it was to keep a backup.|Not until I found I could no longer restore the file did I appreciate the importance of keeping a backup.|until
+要是我昨天多花一分鐘存一份副本，/今天就不必從頭開始了。|If I had spent one more minute saving a copy yesterday,/I would not have to start over today.|Had I taken an extra minute to save a copy yesterday, I would be spared the trouble of starting from scratch today.|mixed

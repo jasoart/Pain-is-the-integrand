@@ -1,10 +1,11 @@
+import {examInfo} from './exams.mjs';
 export const topics = { school:'校園教育', tech:'科技創意', local:'在地文化', world:'全球議題', life:'生活與承諾' };
 export const levels = ['基礎','進階','挑戰'];
-export const files = [...Object.keys(topics), 'source', 'lessons'];
+export const files = [...Object.keys(topics), 'source', 'exams', 'lessons'];
 const lines = t => t.trim().split(/\r?\n/);
 const norm = t => t.toLowerCase().replace(/[\s，。！？、'’\-]/g, '');
 const searchTerms={
-  would:'假設語氣 與過去事實相反 第三類條件句',if:'假設語氣 條件句',modal:'助動詞',
+  mixed:'假設語氣 混合條件句',would:'假設語氣 與過去事實相反 第三類條件句',if:'假設語氣 條件句',modal:'助動詞',
   question:'名詞子句 間接問句',where:'關係子句 關係副詞',what:'間接問句 名詞子句',
   both:'not only but also 不僅而且 平行',part:'分詞構句',reduced:'分詞構句 簡化關係子句',
   until:'否定倒裝 not until',agreement:'主動詞一致',more:'雙重比較級',perfect:'現在完成式',
@@ -21,6 +22,7 @@ export function compile(raw) {
     return [id,{id,title,rule,example:quizzes[1].example,quizzes}];
   }));
   const sets = [];
+  const examCount=lines(raw.exams).length/3;
   function parse(s) {
     const [zh, en, advanced, id] = s.split('|');
     const parts = en.split('/').map(c=>c.trim());
@@ -28,27 +30,38 @@ export function compile(raw) {
     if(!lessons.has(id) || chunks.length !== parts.length) throw new Error('教材格式錯誤 '+zh);
     return {zh:chunks.join(''), basic:parts.join(' '), parts, chunks, advanced, lesson:lessons.get(id)};
   }
-  for (const topic of files.slice(0,-1)) {
-    const data = lines(raw[topic]);
+  for (const key of files.filter(k=>k!=='lessons')) {
+    const data = lines(raw[key]);
+    if(data.length%3)throw new Error('題組缺行 '+key);
     for (let i=0; i<data.length; i+=3) {
-      const source = topic==='source', n=i/3;
-      const q={id:topic+n,title:data[i],source,topic:source?'life':topic,
-        level:levels[source?1:Math.floor(n/8)],items:[parse(data[i+1]),parse(data[i+2])]};
-      q.search = norm([q.title,topics[q.topic],q.level,source?'原檔示例':'仿擬題',
-        ...q.items.flatMap(x=>[x.zh,x.basic,x.advanced,x.lesson.title,x.lesson.rule,searchTerms[x.lesson.id]||''])].join(' '));
+      const source=key==='source', actual=key==='exams', n=i/3;
+      const [year,topic,title]=actual?data[i].split('|'):[0,source?'life':key,data[i]];
+      const q={id:actual?'exam'+year:key+n,title,source,topic,year:Number(year),
+        level:actual?'歷屆':levels[source?1:Math.floor(n%24/8)],
+        items:[parse(data[i+1]),parse(data[i+2])]};
+      if(actual){
+        q.exam=examInfo(q.year);
+        q.items.forEach((item,index)=>Object.assign(item,{year:q.year,index,note:q.exam.notes[index]}));
+      }
+      q.kind=source?'source':actual?'exam':'mock';
+      q.label=source?'原檔示例':actual?year+' 學測原題':'仿擬題';
+      q.search = norm([q.title,topics[q.topic],q.level,q.label,actual?'歷屆原題 '+year+'學年度':'',
+        ...q.items.flatMap(x=>[x.zh,x.basic,x.advanced,x.lesson.title,x.lesson.rule,x.note||'',searchTerms[x.lesson.id]||''])].join(' '));
+      // Keep the original 120 mock pairs and two source examples at #001–122.
+      const order=n*5+Object.keys(topics).indexOf(topic);
+      q.no=1+(source?120+n:actual?122+n:order<120?order:order+2+examCount);
       sets.push(q);
     }
   }
-  // Interleave contexts without changing IDs when the order changes.
-  const rank=q=>q.source?10000+Number(q.id.slice(6)):Number(q.id.slice(q.topic.length))*5+Object.keys(topics).indexOf(q.topic);
-  sets.sort((a,b)=>rank(a)-rank(b)).forEach((q,i)=>{q.no=i+1});
+  sets.sort((a,b)=>a.no-b.no);
   return {sets, lessons, byId:new Map(sets.map(q=>[q.id,q]))};
 }
-export function filterSets(sets, query, topic, level, state, records) {
+export function filterSets(sets, query, topic, level, state, records, kind='') {
   const terms = query.toLowerCase().trim().split(/\s+/).map(norm);
   const no=/^#?\d{1,3}$/.test(query.trim())?Number(query.trim().replace('#','')):0;
-  return sets.filter(q=> (!topic||topic===q.topic) && (!level||level===q.level) &&
-    (!state || (state==='new'?!records[q.id]?.done:!!records[q.id]?.[state])) && (no?q.no===no:terms.every(w=>q.search.includes(w))));
+  const year=no && !query.trim().startsWith('#') && kind!=='mock' && sets.some(x=>x.year===no);
+  return sets.filter(q=> (!kind||kind===q.kind) && (!topic||topic===q.topic) && (!level||level===q.level) &&
+    (!state || (state==='new'?!records[q.id]?.done:!!records[q.id]?.[state])) && (no?(year?q.year===no:q.no===no):terms.every(w=>q.search.includes(w))));
 }
 
 // Sparse, local BM25 index. Build only on first use or after a note edit.

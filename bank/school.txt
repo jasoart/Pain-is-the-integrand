@@ -8,20 +8,20 @@
 為了減少廚餘，/學校讓學生/自己決定要吃多少飯。|To reduce food waste, /the school lets students /decide how much rice they want.|Our school allows students to choose their own portions of rice so that less food goes to waste.|let
 如果他們還餓，/可以回去/再添一些飯。|If they are still hungry, /they can go back /for more rice.|Students who are still hungry can always go back for another helping of rice.|if
 雨天借傘
-每逢下雨，/學生都可以/向校門口的志工借傘。|Whenever it rains, /students can /borrow umbrellas from the volunteers at the school gate.|On rainy days, the volunteers at the school gate lend umbrellas to students.|borrow
+每逢下雨，/學生都可以/向校門口的志工借傘。|Whenever it rains, /students can /borrow umbrellas from the volunteers at the school gate.|Whenever it rains, umbrellas are available for students to borrow from the volunteers at the school gate.|borrow
 只要記得/隔天把傘還回來，/這項服務就能持續下去。|As long as students remember /to return the umbrellas the next day, /the service can continue.|This service can keep going provided that students remember to bring the umbrellas back the following day.|remember
 第一次上台
 我第一次上台時，/緊張得/忘了自己的名字。|The first time I went on stage, /I was so nervous /that I forgot my own name.|When I first stepped onto the stage, I was nervous enough to forget my own name.|so
 幸好，/同學們的掌聲/讓我冷靜下來。|Luckily, /my classmates' applause /helped me calm down.|Fortunately, I calmed down with the help of the applause from my classmates.|help
 交換學生
 今年，/兩位來自日本的交換學生/加入了我們的籃球隊。|This year, /two exchange students from Japan /joined our basketball team.|Our basketball team welcomed two Japanese exchange students this year.|past
-雖然我們說不同的語言，/我們很快就/成了好朋友。|Although we speak different languages, /we soon /became good friends.|Despite the language barrier, it did not take long for us to become close friends.|although
+雖然我們說不同的語言，/我們很快就/成了好朋友。|Although we spoke different languages, /we soon /became good friends.|Despite speaking different languages, we soon became good friends.|although
 失物招領
 有人在操場上/撿到一串鑰匙，/並把它交給了老師。|Someone on the sports field /found a set of keys /and gave it to a teacher.|A set of keys was found on the sports field and handed in to a teacher.|parallel
 如果你遺失了鑰匙，/請到辦公室/描述一下它們的外觀。|If you have lost your keys, /please go to the office /and describe what they look like.|If your keys are missing, please visit the office and tell us what they look like.|question
 午休音樂
 我們學校的廣播社/每週五/在午休時播放音樂。|Our school radio club /plays music every Friday /during the lunch break.|Each Friday, music is played by our school radio club at lunchtime.|present
-學生可以/點一首歌/來感謝幫助過他們的人。|Students can /request a song /to thank someone who has helped them.|To express their gratitude to someone who has helped them, students may put in a song request.|purpose
+學生可以/點一首歌/來感謝幫助過他們的人。|Students can /request a song /to thank someone who has helped them.|To express their gratitude to someone who has helped them, students can request a song.|purpose
 沒有標準答案的課
 這學期以來，/我們的老師經常鼓勵我們/提出沒有標準答案的問題。|Since the start of this semester, /our teacher has often encouraged us /to ask questions that have no single right answer.|Our teacher has frequently urged us to raise questions without a single correct answer since this semester began.|perfect
 透過討論這些問題，/我們學會了/從不同的角度看事情。|By discussing these questions, /we have learned /to see things from different angles.|Discussing these questions has taught us to look at things from various perspectives.|by
@@ -70,3 +70,75 @@
 選課的代價
 要不是學姊提醒我，/我就會錯過/申請這門課的最後期限。|If a female student in a higher grade had not reminded me, /I would have missed /the deadline for applying for this course.|Had it not been for a reminder from a female student in a higher grade, I would have missed the application deadline for this course.|would
 這次經驗讓我明白，/選課時留意日期/和了解課程內容一樣重要。|This experience taught me that /paying attention to dates when choosing courses /is as important as knowing what the courses cover.|I learned from this experience that when selecting courses, keeping track of dates matters just as much as understanding the course content.|equal
+黑板上的日期
+每天第一節課前，/值日生會在黑板上寫下日期。|Before the first class each day,/the student on duty writes the date on the board.|The date is written on the board by the student on duty before classes begin each morning.|present
+這個小習慣/提醒我們/今天該交哪些作業。|This little habit/reminds us/which assignments are due today.|Thanks to this simple routine, we remember what homework we have to hand in today.|question
+操場上的新朋友
+上星期，/我在操場上遇到一位來自加拿大的新同學。|Last week,/I met a new classmate from Canada on the school field.|While I was on the school field last week, I met a new classmate who came from Canada.|past
+雖然我的英文不太好，/我還是邀請他和我們一起打球。|Although my English was not very good,/I invited him to play ball with us.|Despite my limited English, I asked him to join us for a ball game.|although
+美術課的鏡子
+今天美術老師/要我們看著鏡子畫自己。|Today our art teacher/asked us to look in a mirror and draw ourselves.|In art class today, our teacher asked us to draw self-portraits by looking in a mirror.|ask
+我第一次注意到/自己的左耳比右耳高。|For the first time, I noticed/that my left ear was higher than my right one.|It was the first time I had noticed that my right ear was lower than my left.|compare
+球隊的練習時間
+我們的球隊/以前每天放學後都練習兩個小時。|Our team/used to practice for two hours after school every day.|In the past, our team spent two hours practicing after school each day.|used
+現在教練讓我們/每週選一天休息。|Now our coach lets us/choose one day a week to rest.|Our coach now allows us to choose a weekly rest day.|let
+下課後的問題
+有些同學/害怕在全班面前發問。|Some students/are afraid to ask questions in front of the whole class.|Asking questions in front of the entire class frightens some students.|present
+因此，老師每次下課後都會/在教室多留五分鐘。|So after each class, our teacher/stays in the classroom for five more minutes.|That is why our teacher spends an extra five minutes in the classroom after every lesson.|why
+合作社的零錢盒
+合作社的櫃檯上/有一個裝滿硬幣的小盒子。|There is a small box full of coins/on the counter in the school store.|A little box filled with coins sits on the counter at the school store.|there
+如果你少了幾塊錢，/可以先從盒子裡借。|If you are a few dollars short,/you can borrow some money from the box for now.|You can borrow a little money from the box if you do not quite have enough to pay.|borrow
+分組整理教室
+每週五，我們班/分成四組打掃教室。|Every Friday, our class/splits into four groups to clean the classroom.|Our class divides up into four groups each Friday to get the classroom clean.|purpose
+大家一起動手，/只要十五分鐘就能完成工作。|When we all work together,/it takes us only fifteen minutes to finish the job.|Working together, we can get the job done in just fifteen minutes.|take
+藏在書裡的紙條
+昨天我在一本舊課本裡/發現一張小紙條。|Yesterday I found a small note/in an old textbook.|While looking through an old textbook yesterday, I came across a little note.|past
+寫這張紙條的學生/祝下一位讀者好運。|The student who wrote the note/wished the next reader good luck.|The student who left the note wished whoever read the book next good luck.|relative
+不用橡皮擦的數學課
+這學期，數學老師/鼓勵我們把算錯的步驟圈起來，/不要擦掉。|This semester, our math teacher/encourages us to circle the steps we get wrong/instead of erasing them.|Our math teacher has encouraged us this term to mark our mistakes with circles rather than rub them out.|instead
+藉由比較不同的解法，/我們更容易找出/自己在哪一步出了錯。|By comparing different solutions,/we can more easily identify/the step where we went wrong.|Comparing different ways of solving a problem makes it easier for us to see exactly where we made a mistake.|by
+一張匿名選票
+自從班上開始用不記名投票決定校外活動以來，/更多同學願意表達意見。|Since our class started voting in secret on off-campus activities,/more students have been willing to express their views.|More classmates have been willing to speak their minds since we began choosing outings by secret ballot.|perfect
+即使結果和我的期待不同，/我也會尊重大家的決定。|Even if the result is different from what I expect,/I will respect the group's decision.|I will respect the decision we reach even if the outcome is not what I had hoped for.|even
+自己設計的考題
+讀完故事後，/老師請我們各自設計一個/沒有標準答案的問題。|After we read the story,/our teacher asked each of us to write a question/that had no single correct answer.|Having finished the story, we were each asked by our teacher to come up with an open-ended question.|relative
+想出一個好問題/比我原先想的還難。|Coming up with a good question/was harder than I had expected.|I found it much more difficult to frame a good question than I had imagined.|compare
+候補名單上的名字
+雖然報名烹飪課的學生人數已經增加，/廚房的空間卻沒有變大。|Although the number of students signing up for cooking classes has grown,/the kitchen has not gotten any bigger.|The kitchen is no larger than before, even though more students have enrolled in cooking classes.|number
+為了讓每個人都有機會動手做，/老師建議把班級分成兩組。|To give everyone a chance to cook,/the teacher suggested dividing the class into two groups.|The teacher suggested that the class be split into two groups so that everyone could try cooking.|suggest
+先聽再寫
+有些學生上課時忙著抄筆記，/以致於錯過老師的解釋。|Some students are so busy taking notes in class/that they miss the teacher's explanations.|So absorbed are some students in taking notes that they miss what the teacher explains in class.|so
+與其把每個字都寫下來，/不如先聽懂重點。|Instead of writing down every word,/it is better to understand the main points first.|We would do better to listen for the main ideas before trying to put every word on paper.|instead
+修補校服的午休
+每逢星期三中午，/一群家長就到學校/幫學生修補制服。|Every Wednesday at noon,/a group of parents comes to school/to help students mend their uniforms.|A group of parents visits the school at noon on Wednesdays to help repair students' uniforms.|agreement
+除了學習縫鈕扣以外，/學生也開始珍惜自己擁有的衣服。|Besides learning to sew on buttons,/students are also beginning to value the clothes they own.|In addition to learning how to sew buttons back on, students are starting to appreciate the clothes they have.|besides
+改寫校規
+有些校規/是三十多年前訂的，/至今仍在使用。|Some school rules/were made over thirty years ago/and are still in use today.|Some of the rules still in effect at school date back more than three decades.|passive
+學生希望有機會討論/這些規定是否仍符合他們的需要。|Students hope to have a chance to discuss/whether these rules still meet their needs.|Students would like an opportunity to debate whether the rules still serve their needs.|whether
+在走廊練習口說
+為了善用等待上課的時間，/我們兩人一組，/輪流用英文描述一張照片。|To make good use of the time before class,/we work in pairs/and take turns describing a photo in English.|While waiting for class to begin, we make good use of the time by pairing up and taking turns describing a photograph in English.|purpose
+同伴描述得越仔細，/我就越容易猜出那是哪一張照片。|The more carefully my partner describes the photo,/the easier it is for me to guess which one it is.|The more detail my partner gives, the more easily I can identify the picture.|more
+一張沒有分數的考卷
+直到老師發回考卷，/我們才發現上面只有評語，沒有分數。|It was not until the teacher handed back our papers/that we realized they had comments but no grades.|Not until our teacher returned the papers did we discover that they contained comments alone, with no marks.|until
+令我驚訝的是，/這次我反而花了更多時間/思考如何改進。|To my surprise,/this time I spent longer than usual/thinking about how to improve.|What surprised me was that I gave more thought than usual to ways I could improve.|surprise
+誰能用練團室
+由於能供社團使用的教室有限，/並非每個樂團都能在放學後練習。|Because there are few rooms available to clubs,/not every band can practice after school.|With only a limited number of rooms for clubs, some bands have no place to rehearse after school.|partial
+只有事先協調好時間，/我們才能確保每個樂團都有使用場地的機會。|Only by arranging the schedule in advance/can we make sure that every band gets a chance to use the space.|We can ensure that each band gets a turn in the room only if we coordinate our schedules ahead of time.|only
+寫給缺席同學的摘要
+自從有位同學生病住院以來，/我們就輪流為她整理上課的重點。|Since one of our classmates was hospitalized,/we have taken turns summarizing the main points of each lesson for her.|We have been taking turns preparing class summaries for a classmate since she was admitted to the hospital.|perfect
+如果當時沒有人提議這麼做，/我們可能永遠不會發現/把事情說清楚有多難。|If no one had suggested doing this,/we might never have realized/how hard it is to explain things clearly.|Had nobody made that suggestion, we might never have discovered how difficult it is to make ourselves understood.|would
+舞台背後的名字
+觀眾往往只記得/站在舞台中央的人。|The audience often remembers only/the people standing in the middle of the stage.|Those who stand at center stage are often the only ones the audience remembers.|reduced
+然而，讓演出得以順利進行的，/正是那些在幕後默默工作的同學。|However, it is the students working quietly behind the scenes/who make it possible for the show to run smoothly.|Yet the show runs smoothly precisely because of the quiet efforts of the students backstage.|cleft
+一篇報導的兩個標題
+同一篇報導配上不同的標題，/可能讓讀者留下截然不同的印象。|With different headlines, the same news story/may leave readers with completely different impressions.|The impression a news report makes on readers can vary greatly depending on its headline.|with
+正因如此，老師要求我們/在下結論之前先讀完整篇文章。|That is exactly why our teacher asks us/to read the entire article before drawing a conclusion.|For this very reason, our teacher insists that we finish reading the article before we reach any conclusions.|why
+選擇報告的語言
+一門課用英語授課，/並不代表所有學生都能用英語清楚表達想法。|The fact that a course is taught in English/does not mean that every student can express ideas clearly in English.|Teaching a course in English does not necessarily enable all students to communicate their thoughts clearly in that language.|mean
+評量報告時，/老師能否把內容和語言能力分開考量，/對學生相當重要。|When reports are graded,/whether teachers can consider content separately from language skills/matters a great deal to students.|It matters greatly to students whether teachers can assess the content of a report independently of their language ability.|whether
+一張遲來的回條
+在我發現報名表還留在書包裡之前，/申請獎學金的期限就已經過了。|Before I discovered that the application form was still in my schoolbag,/the deadline for applying for the scholarship had already passed.|By the time I found the form still in my bag, it was already too late to apply for the scholarship.|pastPerfect
+如果我早一天整理書包，/就不會錯過這個機會了。|If I had packed my bag a day earlier,/I would not have missed this opportunity.|Had I sorted through my schoolbag a day sooner, I would not have let this chance slip away.|would
+校刊上的不同聲音
+校刊的價值/在於讓意見不同的學生/有機會了解彼此。|The value of the school magazine/lies in giving students with different views/a chance to understand one another.|What makes a school magazine valuable is the opportunity it offers students who disagree to understand each other.|lie
+無論我們多麼不同意某篇文章的觀點，/都應該先弄清楚作者想表達什麼。|However strongly we disagree with the views in an article,/we should first find out what the writer means.|No matter how much we disagree with an article, we should first make sure we understand what its author is trying to say.|however

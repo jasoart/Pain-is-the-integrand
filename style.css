@@ -310,3 +310,37 @@ dialog .between:first-child{margin-bottom:12px}
 @media print{header,aside,button,.controls,#notice{display:none!important}.columns{display:block}.panel{box-shadow:none}.wrap{width:100%}}
 
 .follow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+
+.examStrip,.years,.official,.priorities{display:flex;align-items:center}
+.examStrip{gap:14px;margin:-11px 0 17px}
+.years{gap:4px}
+.years a{position:relative;font-size:.91rem;font-variant-numeric:tabular-nums;border-radius:9px;min-height:36px;min-width:49px;padding:4px 10px;color:var(--sub);background:var(--paper);border:1px solid var(--line)}
+.years a:hover,.years a:focus-visible{border-color:var(--ac)}
+.years a[aria-current]{background:var(--button);color:white;border-color:var(--button)}
+.years i{position:absolute;right:3px;top:4px;width:5px;height:5px;border-radius:50%;background:currentColor}
+.official{gap:15px;flex-wrap:wrap;margin-top:17px;padding-top:12px;border-top:1px solid var(--line);font-size:.835rem;color:var(--sub)}
+.official b{margin-right:auto;font-weight:500}
+.official a{color:var(--ac);min-height:34px}
+.official a:hover{text-decoration:underline}
+.categories .tabs{margin:0 0 14px}
+.aiHint:not(:empty){background:var(--paper);color:var(--ac);padding:9px 11px;border-radius:9px;margin:6px 0 12px}
+.guidance{margin:10px 0}
+.uncertain .between small,.issue small{color:inherit}
+.priorities{justify-content:space-between;margin-top:14px;padding:15px 22px;gap:12px;flex-wrap:wrap}
+.priorities small{display:block}
+@media(max-width:660px){
+ .examStrip{gap:9px;margin:-3px 0 12px}
+ .years{flex:1}
+ .years a{min-width:0;flex:1;max-width:58px;font-size:.84rem;padding-inline:6px}
+ .official{gap:10px;row-gap:0;margin-top:12px;font-size:.8rem}
+ .priorities{padding:13px 15px}
+ .categories .tabs{gap:5px}
+ .categories .pick{font-size:.83rem;padding:6px 8px}
+ .compare:after{content:"";display:block;clear:both}
+}
+@media(max-width:385px){
+ .official b{width:100%}
+ .categories .pick{font-size:.78rem;padding:6px}
+}
+@media print{.examStrip,.official{display:none}}
+.live:not(:empty){margin:9px 3px 0;font-size:.88rem;color:var(--amber);overflow-wrap:anywhere}

@@ -36,12 +36,13 @@ export function cleanRecords(obj,db) {
       if(!entry||!Array.isArray(entry.a))continue;
       const choices={};
       for(const [key,v] of Object.entries(entry.choices||{})){
-        if(/^[01](z|e\d{1,3}|u(\d|sense|han|polarity))$/.test(key)&&['ok','miss'].includes(v))choices[key]=v;
+        if(/^[01](z|e\d{1,3}|u(\d|sense|han|polarity|extra|tense))$/.test(key)&&['ok','miss'].includes(v))choices[key]=v;
       }
       const a=answers(entry.a);
       if(!a.some(t=>t.trim()))continue;
       record[name]={a,choices,when:Number.isSafeInteger(entry.when)&&entry.when>0&&entry.when<=Date.now()+86400000?entry.when:0,
         tags:Array.isArray(entry.tags)?entry.tags.filter(t=>db.lessons.has(t)).slice(0,8):[],
+        errors:Array.isArray(entry.errors)?entry.errors.filter(row=>Array.isArray(row)&&db.lessons.has(row[0])&&Number.isInteger(row[1])&&row[1]>0&&row[1]<=16).slice(0,16).map(([tag,n])=>[tag,n]):[],
         score:Number.isFinite(entry.score)&&entry.score>=0&&entry.score<=8?entry.score:null,help:!!entry.help};
     }
     if(!record.last)record.done=false;

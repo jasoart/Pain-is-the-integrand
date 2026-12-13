@@ -1,8 +1,8 @@
 const PREFIX='yixi-'+new URL(self.registration.scope).pathname+'-';
-const VERSION=PREFIX+'12';
+const VERSION=PREFIX+'16';
 const ASSETS=[
   'index.html','mark.svg','style.css','hills.svg',
-  'js/app.mjs','js/feedback.mjs','js/exams.mjs','js/rubric.mjs','js/teacher-rules.mjs','js/vocab-levels.mjs','js/learning.mjs','js/icons.mjs','js/data.mjs','js/grade.mjs','js/store.mjs','js/insights.mjs',
+  'js/app.mjs','js/feedback.mjs','js/exams.mjs','js/rubric.mjs','js/teacher-rules.mjs','js/precision.mjs','js/remediation.mjs','js/vocab-levels.mjs','js/learning.mjs','js/icons.mjs','js/data.mjs','js/grade.mjs','js/store.mjs','js/insights.mjs',
   'bank/exams.txt','bank/school.txt','bank/local.txt','bank/life.txt','bank/world.txt','bank/tech.txt','bank/source.txt','bank/lessons.txt','bank/guides.txt','bank/teaching.txt'
 ];
 const base=self.registration.scope;

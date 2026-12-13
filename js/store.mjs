@@ -75,7 +75,7 @@ export function cleanRecords(obj,db) {
       if(!entry||!Array.isArray(entry.a))continue;
       const choices={};
       for(const [key,v] of Object.entries(entry.choices||{})){
-        if(/^[01](z|e\d{1,3}|u(\d(?:x[1-9])?|sense|han|polarity|extra|tense))$/.test(key)&&(['ok','miss'].includes(v)||(v==='major'&&/^[01]u\d$/.test(key))||(v==='severe'&&/^[01]z$/.test(key))))choices[key]=v;
+        if(/^[01](z|e\d{1,3}|u(\d(?:x[1-9])?|sense|han|polarity|extra|tense|qual\d{1,2}))$/.test(key)&&(['ok','miss'].includes(v)||(v==='major'&&/^[01]u\d$/.test(key))||(v==='severe'&&/^[01]z$/.test(key))))choices[key]=v;
       }
       const a=answers(entry.a);
       if(!a.some(t=>t.trim()))continue;

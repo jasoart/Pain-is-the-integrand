@@ -1,0 +1,227 @@
+// KB01-03: bounded, deterministic matching against an individual prompt.
+// Never infer a grammar penalty from a word overlap or a missing keyword.
+const authored={
+ 'life0:1':[
+ 'Last week, I promised to keep my friend company on his morning runs every day.',
+ 'Last week, I promised my friend that I would run with him every morning.',
+ 'Last week, I promised to go jogging with my friend every morning.',
+ 'I promised my friend last week that I would accompany him on his daily morning runs.',
+ 'Last week, I promised to join my friend for a run every morning.',
+ 'Last week, I promised my friend I would jog with him every morning.',
+ 'I promised last week to keep my friend company on his daily morning runs.',
+ 'Last week, I promised to run with my friend each morning.',
+ 'I made a promise last week to go running with my friend every morning.',
+ ],
+ 'life0:2':[
+ 'Even though I really wanted to sleep a little longer today, I still arrived at the park on time.',
+ 'Though I wanted to get a little more sleep today, I made it to the park on time.',
+ 'Despite really wanting to sleep a little longer today, I still reached the park on time.',
+ 'I really wanted to sleep a little longer today, but I still got to the park on time.'
+ ],
+ 'exam115:1':['More and more high school English teachers have already increased the proportion of English they use in the classroom.','Currently, an increasing number of senior high school English teachers have raised the percentage of English they use in class.','Nowadays, a growing number of high school English teachers have increased the proportion of their classroom instruction conducted in English.'],
+ 'exam115:2':['They group students according to their English proficiency and organize a wide range of listening and speaking activities.','They split students into different groups according to their English ability and carry out a variety of listening and speaking activities.','They organize students into different groups according to their level of English and hold diverse listening and speaking activities.'],
+ 'exam114:1':['Human imagination and creativity are the most powerful forces driving technological advancement.','The greatest driving force behind advances in technology is human imagination and creativity.','No other force drives technological progress more than human imagination and creativity.'],
+ 'exam114:2':['Wonderful objects once featured in science fiction films are now turning into reality one after another.','Amazing things that used to appear in science fiction films are now becoming real one by one.','The magical objects once depicted in science fiction movies are now becoming real one at a time.'],
+ 'exam113:1':['Every election season, politicians can always be seen visiting well-known temples in various places.','Whenever elections come around, we always see politicians visiting famous temples across the country.','Politicians are always seen to visit famous temples in different places during each election season.'],
+ 'exam113:2':['Apart from praying for favorable election results, they also wish to show respect for local culture and traditions.','Besides praying for good election results, they also hope to express their respect for local culture and customs.'],
+ 'exam112:1':['History has repeatedly demonstrated that wars can bring about utterly devastating disasters.','History proves again and again that wars can result in extremely terrible disasters.','History has shown repeatedly that war can cause truly dreadful disasters.'],
+ 'exam112:2':['All human beings ought to pursue the goals of avoiding conflicts and ensuring world peace.','The prevention of conflicts and the maintenance of world peace should be goals pursued by all people.','Avoiding conflicts and securing world peace should be goals for everyone to pursue.'],
+ 'source0:1':['To keep a pet is not a brief experience in life but a lifelong commitment to an animal.','Owning a pet is not a temporary life experience but a lifetime commitment to an animal.'],
+ 'source0:2':['While we enjoy the pleasure our pets bring us, we should not neglect our duty to take good care of them.','As we enjoy the joy our pets bring us, we should remember our responsibility to care for them well.'],
+ 'source1:1':['Sometimes we do things against our wishes simply to please our friends.','At times, we do certain things against our will just to make our friends happy.'],
+ 'source1:2':['In fact, we should learn to uphold our principles when facing peer pressure.','Actually, when faced with peer pressure, we should learn to stick to our principles.']
+};
+// Each replacement preserves construction and meaning in this specific full sentence.
+// Do not replace isolated words such as "can", "must", "only" or "all".
+const equivalents=[
+ [/^Although /,'Even though '],
+ [/^Even though /,'Although '],
+ [/\bevery morning\b/g,'each morning'],
+ [/\beach morning\b/g,'every morning'],
+ [/\bevery day\b/g,'each day'],
+ [/\beach day\b/g,'every day'],
+ [/\bgo running with\b/g,'go jogging with'],
+ [/\bgot to the park on time\b/g,'arrived at the park on time'],
+ [/\barrived at the park on time\b/g,'reached the park on time'],
+ [/\b(to|will|would|can|could|should|must) make use of\b/g,'$1 use'],
+ [/\b(to|will|would|can|could|should|must) take part in\b/g,'$1 participate in'],
+ [/\b(to|will|would|can|could|should|must) participate in\b/g,'$1 take part in'],
+ [/\b(to|will|would|can|could|should|must) put off\b/g,'$1 postpone'],
+ [/\b(to|will|would|can|could|should|must) look for\b/g,'$1 search for'],
+ [/\b(to|will|would|can|could|should|must) help (us|them|him|her|students|people) to\b/g,'$1 help $2'],
+
+ [/^In order to /,'To '],
+ [/\b in order to (?=[a-z])/g,' to '],
+ [/^For example,/,'For instance,'],
+ [/^For instance,/,'For example,'],
+ [/^In fact,/,'Actually,'],
+ [/^Actually,/,'In fact,'],
+ [/\baccording to their English proficiency\b/g,'based on their English proficiency'],
+ [/\ba variety of (?=[a-z])/g,'a range of '],
+ [/\bcarry out (research|activities|experiments|a plan|the plan)\b/g,'conduct $1'],
+ [/\bconduct (research|experiments|activities)\b/g,'carry out $1'],
+ [/\bmake sure that\b/g,'ensure that'],
+ [/\bso as to (?=[a-z])/g,'in order to '],
+ [/\btime and again\b/g,'again and again'],
+ [/\bmore and more (?=people|students|teachers|schools|families|visitors|countries|children|residents)\b/g,'an increasing number of '],
+ [/\bin different parts of the world\b/g,'in various parts of the world'],
+ [/\baround the world\b/g,'throughout the world'],
+ [/\bone by one\b/g,'one after another'],
+ [/\bnowadays\b/g,'currently'],
+ [/\bNowadays\b/g,'Currently'],
+ [/\bwell-known\b/g,'famous'],
+ [/\bin the classroom\b/g,'in class']
+];
+export function acceptedFor(item,id){
+ const base=[item.basic,item.advanced,item.alternative?.sentence].filter(Boolean);
+ const extra=authored[id]||[];
+ const out=new Set([...base,...extra]);
+ // Generate one scoped swap at a time; no cross-prompt substitutions.
+ for(const s of [...out])for(const [re,repl] of equivalents){
+   const t=s.replace(re,repl);
+   if(t!==s)out.add(t);
+ }
+ return [...out];
+}
+// Additional context-bound mistakes. Each rule is generated only when its
+// correct pattern occurs in this prompt's reference. A match is not a guess.
+const expansions=[
+
+ [/\b(?:a|an|the) (information|advice|equipment|furniture|homework|traffic|knowledge|progress|evidence|luggage|weather)\b/gi,m=>m[1]+'s','N','uncount','這裡是不可數名詞，不加複數字尾。'],
+ [/\b(much) (?:information|advice|homework|equipment|traffic|knowledge|progress|evidence)\b/gi,()=> 'many','N','uncount','不可數名詞用 much，不用 many。'],
+ [/\b(?:a piece of|some|useful|valuable|enough|more|the) (information|advice|equipment|homework|furniture|luggage)\b/gi,m=>m[1]+'s','N','uncount','這裡是不可數名詞，不加 s。'],
+ [/\b(?:the|a|an) (most [a-z]+) (?=[a-z])/gi,m=>m[1]+'est','F','super','most 與最高級字尾不能疊用。'],
+ [/\b(?:It|it) (is|was) (?:important|necessary|essential|difficult|easy|possible|impossible) for (?:us|them|me|him|her|you|students|people|children)\b/g,m=>m[1]==='is'?'are':'were','SV','agreement','虛主詞 it 配單數動詞。'],
+ [/\b(?:is|was|are|were) (?:important|necessary|essential|difficult|easy|possible|impossible) (for) (?:us|them|me|him|her|you|students|people|children) to\b/gi,()=> 'of','P','purpose','描述做某事的難易或必要性用 for + 人 + to V。'],
+ [/\b(?:is|was|are|were) (said|reported|believed|considered|expected) to\b/gi,m=>({said:'say',reported:'report',believed:'believe',considered:'consider',expected:'expect'})[m[1].toLowerCase()],'V','passive','此處被動結構須用過去分詞。'],
+ [/\b(?:is|are|was|were) (required|allowed|encouraged|invited|asked|forced|expected) to\b/gi,m=>({required:'require',allowed:'allow',encouraged:'encourage',invited:'invite',asked:'ask',forced:'force',expected:'expect'})[m[1].toLowerCase()],'V','passive','被動語態 be 後接過去分詞。'],
+ [/\b(?:is|are|was|were) (built|made|used|given|taken|written|chosen|seen|known|held|sold|taught|found) (?:by|in|for|to|as|at)\b/gi,m=>({built:'build',made:'make',used:'use',given:'give',taken:'take',written:'write',chosen:'choose',seen:'see',known:'know',held:'hold',sold:'sell',taught:'teach',found:'find'})[m[1].toLowerCase()],'V','passive','被動語態 be 後接過去分詞。'],
+ [/\b(?:be|is|are|was|were) good (at) (?=[a-z]+)/gi,()=> 'in','P','strategy','擅長某項活動用 be good at。'],
+ [/\b(?:be|is|are|was|were) satisfied (with) (?=[a-z]+)/gi,()=> 'of','P','strategy','對某事滿意使用 satisfied with。'],
+ [/\b(?:suffer|suffers|suffered|benefit|benefits|benefited) (from) (?=[a-z]+)/gi,()=> 'of','P','strategy','此處固定搭配使用 from。'],
+ [/\b(?:contribute|contributes|contributed|contributing) (to) (?=[a-z]+)/gi,()=> 'for','P','strategy','貢獻或促成某事用 contribute to。'],
+ [/\b(?:pay|pays|paid|paying) attention (to) (?=[a-z]+)/gi,()=> 'on','P','strategy','注意某事用 pay attention to。'],
+ [/\b(?:apologize|apologizes|apologized|apologizing) (to) (?:him|her|them|us|you|me)\b/gi,()=> 'for','P','strategy','向某人道歉用 apologize to 人。'],
+ [/\b(?:look|looks|looked|looking) forward (to) (?=[a-z]+)/gi,()=> 'for','P','strategy','期待某事用 look forward to。'],
+ [/\b(?:in addition to|besides) (learning|reading|working|studying|helping|doing|using|visiting|praying|taking|playing|sharing)\b/gi,m=>({learning:'learn',reading:'read',working:'work',studying:'study',helping:'help',doing:'do',using:'use',visiting:'visit',praying:'pray',taking:'take',playing:'play',sharing:'share'})[m[1].toLowerCase()],'F','besides','介系詞後接動作時用 V-ing。'],
+ [/\b(?:had better|would rather) (go|do|study|stay|leave|work|help|read|write|take|choose|wait|try|make|use)\b/gi,m=>'to '+m[1],'F','best','had better / would rather 後接原形動詞。'],
+ [/\b(?:worth) (reading|watching|visiting|learning|trying|doing|seeing|considering|exploring|solving|saving|sharing)\b/gi,m=>'to '+({reading:'read',watching:'watch',visiting:'visit',learning:'learn',trying:'try',doing:'do',seeing:'see',considering:'consider',exploring:'explore',solving:'solve',saving:'save',sharing:'share'})[m[1].toLowerCase()],'F','worth','worth 後接動名詞。'],
+ [/\b(?:look forward to|be used to|is used to|are used to|was used to|were used to) (getting|going|taking|working|living|studying|speaking|reading|writing|doing)\b/gi,m=>({getting:'get',going:'go',taking:'take',working:'work',living:'live',studying:'study',speaking:'speak',reading:'read',writing:'write',doing:'do'})[m[1].toLowerCase()],'F','used','這裡的 to 是介系詞，後接 V-ing。'],
+ [/\b(?:the reason) (?:is|was) (that) (?=[a-z]+)/gi,()=> 'because','STR','why','the reason is that 後接說明原因的子句。'],
+ [/\b(?:the place|the city|the town|the village) (where) (?=[a-z]+)/gi,()=> 'which','STR','where','這個關係子句缺地點副詞，使用 where。'],
+ [/\b(?:the more|the less|the better|the harder|the longer|the earlier) [^,.!?]+,\s*(the) (?=more|less|better|worse|harder|longer|earlier|higher|lower)/gi,()=> 'a','STR','more','雙重比較級兩邊都用 the。'],
+ [/\b(?:not only) [^,.!?]+ (but also) (?=[a-z]+)/gi,()=> 'and also','STR','both','此處對等連接使用 not only ... but also。']
+];
+// Remove constructions whose grammaticality can legitimately depend on
+// broader context: "and also", reason is because, adjective choice, etc.
+const safeExpansions=expansions.filter((_,i)=>![0,3,19,20,21,23].includes(i)).concat([
+ [/\b(a) (?=book|student|teacher|school|group|friend|problem|decision|good|great|new|small|large|long|short|big|different|beautiful|useful|university|unique|young|wonderful|safe|simple|difficult|clear|strong|public|local|special|common|personal|healthy|real|single|whole|world|day|year|week|month|place|plan|chance|choice|way|reason|goal|lesson|language|picture|photo)\b/gi,()=> 'an','A','article','冠詞依後方單字的發音選擇，此處使用 a。'],
+ [/\b(an) (?=apple|idea|animal|activity|event|example|experience|opportunity|important|interesting|excellent|easy|old|ordinary|unusual|umbrella|honest|hour|English|effort|environment|answer|article|adult|exercise|accident|advantage|effect|issue|organization)\b/gi,()=> 'a','A','article','冠詞依後方單字的發音選擇，此處使用 an。'],
+ [/\b(?:have|has|had) (been) (?:working|learning|studying|waiting|living|using|trying|doing|taking|helping|making)\b/gi,()=> 'be','T','perfect','完成進行式使用 have/has/had been + V-ing。'],
+ [/\b(?:be|is|are|was|were) (able) to\b/gi,()=> 'ability','F','able','be able to 後接原形動詞，able 是形容詞。'],
+ [/\b(?:be|is|are|was|were) (willing) to\b/gi,()=> 'will','F','willing','be willing to 表示意願，使用 willing。'],
+ [/\b(?:the) (first|second|third) (?=time|day|week|year|step|place|thing|person|student)\b/gi,m=>({first:'one',second:'two',third:'three'})[m[1].toLowerCase()],'F','strategy','此處需要序數，而不是基數。'],
+]);
+export function additionalErrors(accepted){
+ const out=[];
+ for(const reference of accepted)for(const [re,make,code,tag,why] of safeExpansions){
+  for(const m of reference.matchAll(new RegExp(re.source,re.flags+'d'))){
+   const pos=m.indices[1][0],fix=m[1];let original=make(m);
+   if(!original||original===fix)continue;
+   if(/^[A-Z]/.test(fix))original=original[0].toUpperCase()+original.slice(1);
+   const wrong=reference.slice(0,pos)+original+reference.slice(pos+fix.length);
+   if(!accepted.includes(wrong))out.push({wrong,pos,original,fix,code,tag,why});
+  }
+ }
+ return out;
+}
+// A reference lattice: match unchanged text exactly, or a known wrong span.
+// This handles 2-4 independent errors without expanding all combinations.
+export function compileLattice(accepted,scoped){
+ const by=new Map(accepted.map(s=>[s,[]]));
+ for(const rule of scoped){
+   if(!rule.original||!rule.fix)continue;
+   const reference=rule.wrong.slice(0,rule.pos)+rule.fix+rule.wrong.slice(rule.pos+rule.original.length);
+   if(by.has(reference))by.get(reference).push(rule);
+ }
+ return [...by].map(([reference,rules])=>({reference,rules}));
+}
+export function matchLattice(text,lattice,max=4){
+ if(!text||text.length>700)return null;
+ const candidates=[];
+ // Strip only the terminal period to allow the existing punctuation checker.
+ const input=text.endsWith('.')?text.slice(0,-1):text;
+ for(const {reference,rules} of lattice){
+   const ref=reference.endsWith('.')?reference.slice(0,-1):reference;
+   if(input===ref)continue;
+   const at=new Map();
+   for(const r of rules){
+     if(r.pos+r.fix.length>ref.length)continue;
+     if(!at.has(r.pos))at.set(r.pos,[]);
+     at.get(r.pos).push(r);
+   }
+   const stack=[{p:0,q:0,edits:[]}],seen=new Set();
+   let visited=0;
+   while(stack.length&&visited++<2500){
+     const {p,q,edits}=stack.pop();
+     const key=p+':'+q+':'+edits.map(e=>e.pos+':'+e.orig+':'+e.fix).join('|');
+     if(seen.has(key))continue;seen.add(key);
+     if(p===ref.length&&q===input.length){if(edits.length)candidates.push(edits);continue}
+     if(p>=ref.length||q>=input.length)continue;
+     if(edits.length<max)for(const r of at.get(p)||[]){
+       if(input.startsWith(r.original,q))stack.push({p:p+r.fix.length,q:q+r.original.length,edits:[...edits,{pos:q,orig:r.original,fix:r.fix,code:r.code,tag:r.tag,why:r.why}]});
+     }
+     if(ref[p]===input[q])stack.push({p:p+1,q:q+1,edits});
+   }
+ }
+ if(!candidates.length)return null;
+ candidates.sort((a,b)=>a.length-b.length);
+ const best=candidates[0];
+ const corrected=es=>[...es].sort((a,b)=>b.pos-a.pos).reduce((s,e)=>s.slice(0,e.pos)+e.fix+s.slice(e.pos+e.orig.length),input);
+ const target=corrected(best);
+ const equallyGood=candidates.filter(es=>es.length===best.length);
+ // Different corrected sentences are ambiguous. When spans differ but the
+ // correction is identical, prefer smaller, more specific spans.
+ if(equallyGood.some(es=>corrected(es)!==target))return null;
+ return equallyGood.sort((a,b)=>a.reduce((n,e)=>n+e.orig.length+e.fix.length,0)-b.reduce((n,e)=>n+e.orig.length+e.fix.length,0))[0];
+}
+const qualifierSpecs=[
+ ['每次／每逢',/每次|每逢|每當|每一回/,/\b(?:every time|whenever|each time)\b/i,'頻率','sequence'],
+ ['每天',/每天|每日/,/\b(?:every day|each day|daily)\b/i,'頻率','present'],
+ ['一再',/一再|反覆|一次又一次/,/\b(?:repeatedly|time and again|again and again|over and over)\b/i,'頻率','sequence'],
+ ['逐一',/逐一|一個接一個/,/\b(?:one by one|one after another|one at a time)\b/i,'順序','sequence'],
+ ['已經',/已經|早已/,/\balready\b/i,'時間','perfect'],
+ ['仍然',/仍然|依然|還是/,/\bstill\b/i,'時間','noLonger'],
+ ['甚至',/甚至/,/\beven\b/i,'程度','degree'],
+ ['只有／僅',/只有|僅僅|只要|只需|只為|只是/,/\b(?:only|merely|simply|just)\b/i,'範圍','degree'],
+ ['至少',/至少/,/\bat least\b/i,'範圍','degree'],
+ ['至多',/至多|最多/,/\bat most\b/i,'範圍','degree'],
+ ['幾乎',/幾乎/,/\b(?:almost|nearly)\b/i,'程度','degree'],
+ ['總是',/總是|總會|永遠/,/\balways\b/i,'頻率','present'],
+ ['經常',/常常|時常|經常|往往/,/\b(?:often|frequently)\b/i,'頻率','present'],
+ ['有時',/有時|偶爾/,/\b(?:sometimes|occasionally|at times)\b/i,'頻率','present'],
+ ['非常／極為',/非常|極為|十分|相當/,/\b(?:very|extremely|quite|truly|especially|particularly)\b/i,'程度','degree'],
+ ['兩者皆',/兩者|兩個都|兩者都|兩種都/,/\bboth\b/i,'範圍','parallel'],
+ ['所有',/所有|每個人|每一個/,/\b(?:all|everyone|everybody|every)\b/i,'範圍','few'],
+ ['首先',/首先|先要|先應|應先/,/\bfirst\b/i,'順序','sequence'],
+ ['再次',/再次|再度|重新/,/\bagain\b/i,'頻率','sequence'],
+ ['更多',/更多|更少/,/\b(?:more|less|fewer)\b/i,'數量','compare']
+];
+export function qualifierPlans(item){
+ const out=[];
+ item.chunks.forEach((zh,chunk)=>{
+   const ref=item.parts[chunk];
+   for(const [label,zhRe,enRe,kind,tag] of qualifierSpecs){
+     if(!zhRe.test(zh))continue;
+     const m=ref.match(enRe);
+     if(!m)continue;
+     const pos=item.basic.indexOf(ref);
+     if(pos<0)continue;
+     const start=pos+m.index;
+     const without=(item.basic.slice(0,start)+item.basic.slice(start+m[0].length)).replace(/\s{2,}/g,' ').replace(/\s+([,.!?])/g,'$1').trim();
+     if(without===item.basic)continue;
+     out.push({id:out.length,chunk,label,kind,tag,source:zh,phrase:m[0],without});
+   }
+ });
+ return out;
+}

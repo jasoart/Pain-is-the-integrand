@@ -130,10 +130,11 @@ test('offline cache covers every dependency and is under the size budget',()=>{
   const materials=files.map(f=>readFileSync(file('bank/'+f+'.txt')).length).reduce((a,b)=>a+b,0);
   // 492 explanations and scoped substitutions, plus 96 writing drills.
   assert.ok(materials<235000);
-  // Includes the local profile dashboard and browser model adapter, no runtime CDN.
-  assert.ok(bytes-materials<180000);
-  assert.ok(bytes<415000);
-  assert.ok(compressed<185000);
+  // Includes the offline profile, per-prompt lattice, vocabulary lookup and
+  // four-stage remedial exercises. Keep a hard sub-500 KB uncompressed budget.
+  assert.ok(bytes-materials<245000);
+  assert.ok(bytes<480000);
+  assert.ok(compressed<205000);
   console.log({files:new Set(assets).size,bytes,compressed});
 });
 test('targeted constructions are corrected without rewriting acceptable alternatives',()=>{

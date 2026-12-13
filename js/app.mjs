@@ -1,3 +1,4 @@
+import {tasksFor,cleanProgress,updateProgress,correctionMatches,contextQuiz,diagnosis} from './remediation.mjs';
 import {topics,levels,files,compile,filterSets,createIndex} from './data.mjs';
 import {grade,words,liveIssue} from './grade.mjs';
 import {read,save,warnStorage,answers,cleanNotes,cleanRecords,stats,profile,profiles,nameProfile,switchProfile} from './store.mjs';
@@ -21,7 +22,7 @@ const emptyFilter=()=>({query:'',topic:'',level:'',state:'',kind:''});
 let samples=cleanSamples(read('samples',[])),learn=read('learn',true)!==false;
 let filters=emptyFilter(),noteQuery='',noteTab='all';
 let queue=[],quickAnswers={},quizPage={},reviewList=false;
-let drill,attempts=[];
+let drill,attempts=[],repairProgress={},repairSession=null;
 const font=()=>document.documentElement.dataset.size=read('large',false)?'large':'normal';
 const theme=()=>document.documentElement.dataset.theme=read('theme','auto');
 font();theme();
@@ -78,6 +79,7 @@ function progress(s) {
 }
 function loadProfile(){
   records=cleanRecords(read('records',{}),db);notes=cleanNotes(read('notes',[]));
+  repairProgress=cleanProgress(read('repairProgress',{}));repairSession=null;
   attempts=timeline(read('attempts',[]),records,db);
   samples=cleanSamples(read('samples',[]));learn=read('learn',true)!==false;
   live=read('live',false)===true;
@@ -273,11 +275,114 @@ function nextPractice(lesson){
   if(!next)return '';
   return `<div class="follow"><small>同考點再練 · ${lesson.title}</small><button class="link" data-do="jump" data-id="${next.id}">#${pad(next.no)} ${next.title} ${I('arrow',16)}</button></div>`;
 }
+
+function repairPanel(){
+ const tasks=tasksFor(q,report);
+ if(!tasks.length)return '';
+ const done=tasks.filter(t=>repairProgress[t.key]?.stage===4).length;
+ return '<section class="assist"><h3>錯誤學習閉環 · '+done+' / '+tasks.length+' 已完成</h3><p>先修正錯處，再做語境選擇、同考點新句翻譯，最後重譯原句。所有階段通過才記錄完成，不改原考卷分數。</p>'+tasks.map(t=>'<div class="between"><small>'+esc((db.lessons.get(t.tag)?.title||t.code)+' · '+(t.orig||t.desc))+'</small><button class="link" data-do="repairStart" data-i="'+t.i+'" data-key="'+esc(t.issueId)+'">'+(repairProgress[t.key]?.stage===4?'已完成／重練':'繼續 '+(repairProgress[t.key]?.stage||0)+'/4')+'</button></div>').join('')+'</section>';
+}
+function savedRepairTasks(){
+ const list=[];
+ for(const [id,rec] of Object.entries(records)){
+   const question=db.byId.get(id),entry=rec.wrong;
+   if(!question||!entry?.a)continue;
+   const result=grade(question,entry.a,entry.choices||{});
+   for(const task of tasksFor(question,result))list.push({question,task,when:entry.when||0});
+ }
+ return list.sort((a,b)=>(repairProgress[a.task.key]?.stage===4)-(repairProgress[b.task.key]?.stage===4)||b.when-a.when);
+}
+function repairOverview(){
+ const entries=Object.values(repairProgress),tasks=savedRepairTasks();
+ if(!entries.length&&!tasks.length)return '';
+ const active=tasks.filter(x=>repairProgress[x.task.key]?.stage!==4);
+ return '<section class="panel block"><h3>錯誤閉環紀錄</h3><p>'+entries.filter(v=>v.stage===4).length+' 個已通過四階段；'+active.length+' 個待補強。</p>'+active.slice(0,12).map(({question,task})=>'<div class="between"><small>#'+pad(question.no)+' '+esc(question.title)+' · '+esc(task.orig||task.desc||task.code)+'</small><button class="link" data-do="repairSaved" data-id="'+esc(question.id)+'" data-i="'+task.i+'" data-key="'+esc(task.issueId)+'">繼續 '+(repairProgress[task.key]?.stage||0)+'/4</button></div>').join('')+(active.length>12?'<small>先列最近 12 項，其他可回原題補強。</small>':'')+'</section>';
+}
+function openRepair(question,task){
+ const lesson=db.lessons.get(task.tag)||question.items[task.i].lesson;
+ repairSession={task,lesson,item:question.items[task.i],quiz:contextQuiz(task,lesson),feedback:'',answer:'',selected:null};
+ renderRepair();
+}
+function repairStart({i,key}){
+ if(!report)return;
+ const tasks=tasksFor(q,report);
+ let task=tasks.find(t=>t.i===Number(i)&&t.issueId===key);
+ if(!task){
+   const issue=report.parts[Number(i)]?.marks.find(m=>m.id===key);
+   if(issue)task=tasks.find(t=>t.i===Number(i)&&t.orig===issue.orig&&t.fix===issue.fix&&t.code===(issue.teacherCode||issue.code));
+ }
+ if(task)openRepair(q,task);
+}
+function repairSaved({id,i,key}){
+ const question=db.byId.get(id),entry=records[id]?.wrong;
+ if(!question||!entry)return;
+ const result=grade(question,entry.a,entry.choices||{});
+ const task=tasksFor(question,result).find(t=>t.i===Number(i)&&t.issueId===key);
+ if(task)openRepair(question,task);
+}
+function repairState(){return repairProgress[repairSession.task.key]||{stage:0,tries:0}}
+function renderRepair(){
+ if(!repairSession)return;
+ const {task,lesson,quiz,feedback,answer,selected}=repairSession,s=repairState(),d=diagnosis({teacherCode:task.code,why:task.why},lesson);
+ const stageNames=['錯處修正','語境辨析','新句遷移','原句重測'];
+ let body='<p class="muted">中譯英名師 × 英文名師 · 仿擬補強，不計入原題均分</p><progress max="4" value="'+s.stage+'"></progress><p>'+s.stage+' / 4 階段完成 · 作答 '+s.tries+' 次</p>';
+ if(s.stage===4){body+='<div class="assist"><h3>已完成學習閉環</h3><p>你已通過錯處修正、語境辨析、新句遷移和原句重測。原考卷成績不會被覆寫。</p></div><button class="btn primary" data-do="close">完成</button><button class="link" data-do="repairReset">重新練習</button>';openDialog('錯誤補強',body);return}
+ body+='<h3>第 '+(s.stage+1)+' 階段 · '+stageNames[s.stage]+'</h3>';
+ if(s.stage===0){
+   body+='<div class="assist"><b>'+esc(d.title)+'</b><p>'+esc(d.rule)+'</p><p>'+esc(d.reason)+'</p></div>';
+   if(task.semantic)body+='<p>'+esc(task.zh)+'</p><p>重新翻譯整句，尤其注意：'+esc(task.desc||'中文語意完整性')+'</p>';
+   else body+='<p>原句：'+esc(task.sentence.slice(0,task.pos))+'<strong>['+esc(task.orig||'缺漏')+']</strong>'+esc(task.sentence.slice(task.pos+task.orig.length))+'</p><p>請只填入括號內的正確替換文字。若應刪除，留空提交。</p>';
+ }else if(s.stage===1){
+   body+='<p class="muted">'+esc(quiz.source)+'</p><p class="en" lang="en">'+esc(quiz.prompt)+'</p><p>'+esc(quiz.zh)+'</p><div class="row">'+quiz.options.map((o,j)=>'<button class="pick" data-do="repairQuiz" data-i="'+j+'" aria-pressed="'+(selected===j)+'">'+esc(o)+'</button>').join('')+'</div>';
+ }else{
+   const target=s.stage===2?lesson.drill:repairSession.item;
+   body+='<p>'+esc(target.zh)+'</p><p class="muted">'+(s.stage===2?'用同一考點翻譯新的句子。':'不看參考答案，重新翻譯原句。')+'</p>';
+ }
+ if(s.stage!==1)body+='<textarea id="repairAnswer" rows="3" lang="en" maxlength="700" aria-label="補強作答" autocorrect="off" spellcheck="false">'+esc(answer||'')+'</textarea><button class="btn primary" data-do="repairSubmit">送出檢查</button>';
+ if(feedback)body+='<div class="assist" role="status"><p>'+esc(feedback)+'</p></div>';
+ if(s.stage!==1)body+='<details><summary>卡住了？看考點提示</summary><p>'+esc(lesson.rule)+'</p></details>';
+ openDialog('錯誤補強',body);
+}
+function finishRepair(success,message){
+ const key=repairSession.task.key;
+ repairProgress=updateProgress(repairProgress,key,success);save('repairProgress',repairProgress);
+ repairSession.feedback=message;repairSession.selected=null;
+ if(success)repairSession.answer='';
+ renderRepair();if(report&&screen==='practice')renderResults();else if(screen==='review')review();
+}
+function repairSubmit(){
+ if(!repairSession||repairState().stage===1||repairState().stage===4)return;
+ const s=repairState().stage,t=repairSession.task,input=$('repairAnswer').value;
+ repairSession.answer=input;
+ if(s===0&&!t.semantic){
+   const ok=correctionMatches(t,input);
+   finishRepair(ok,ok?'修正正確。下一步用不同語境確認觀念。':'尚未符合指定修正。請看規則及原句；這是局部修正練習，不代表其他自由譯法錯誤。');return;
+ }
+ const item=s===2?repairSession.lesson.drill:repairSession.item;
+ if(!/[a-z]/i.test(input)){repairSession.feedback='請先輸入英文譯文。';renderRepair();return}
+ const p=grade({items:[item]},[input]).parts[0],ok=p.score===4&&!p.missing;
+ const errors=p.marks.filter(m=>m.cost).map(m=>m.orig+' → '+m.fix+'：'+m.why);
+ const message=ok?'此句 4/4，進入下一階段。':errors.length?errors.join('；')+'。請重新作答。':p.missing?'這個譯法尚未被離線規則辨識，不判錯；可再用其他譯法或請名師複核。尚不標記精熟。':'目前 '+p.score+'/4，請依原句語意重新翻譯。';
+ finishRepair(ok,message);
+}
+function repairQuiz({i}){
+ if(!repairSession||repairState().stage!==1)return;
+ const quiz=repairSession.quiz,j=Number(i);if(!Number.isInteger(j)||!quiz.options[j])return;
+ const ok=j===quiz.correct;
+ const reason=quiz.why[j];
+ finishRepair(ok,(ok?'答對。':'再試一次。')+reason+(ok?' 選項辨析：'+quiz.options.map((o,k)=>o+'：'+quiz.why[k]).join('；'):''));
+}
+function repairReset(){
+ if(!repairSession)return;
+ delete repairProgress[repairSession.task.key];save('repairProgress',repairProgress);repairSession.answer='';repairSession.feedback='';renderRepair();if(report&&screen==='practice')renderResults();else if(screen==='review')review();
+}
+
 function coachPanel() {
   const lesson=db.lessons.get(report.tags[0]);
   const counts=new Map(report.errors);
   const tags=[...new Set([lesson.id,...report.tags])].slice(0,2);
   return `<div class="between"><h2>${I('sparkle')} 本機教練</h2><small id="aiNote">依本次作答</small></div>
+   ${repairPanel()}
    ${counts.size?`<p>${[...counts].map(([t,n])=>db.lessons.get(t).title+' × '+n).join('　')}</p>`:''}
    <div class="assist"><b>${counts.size?'先練 · ':''}${lesson.title}</b><p>${lesson.rule}</p></div>
    ${personalTip(attempts,report,lesson)}
@@ -319,6 +424,7 @@ function saveResult(recheck=false){
   }
   if(r.full) rec.done=true;
   const error=r.parts.some(p=>p.zero||p.marks.some(m=>m.cost)||p.checks.some(c=>c.cost));
+  if(!recheck&&error){let changed=false;for(const task of tasksFor(q,r)){const old=repairProgress[task.key];if(old?.stage===4&&r.when>old.when){delete repairProgress[task.key];changed=true;}}if(changed)save('repairProgress',repairProgress);}
   if(error){
     if(!rec.review)report.autoAdded=true;
     rec.review=true;rec.wrong=entry;
@@ -395,6 +501,7 @@ function review(){
   <div class="panel counters">${[[s.today,'今天完成'],[s.done,'累計完成'],[s.average,'每題最近均分 / 8'],[s.review,'待複習']].map(([v,t])=>`<div><b>${v}</b><small>${t}</small></div>`).join('')}</div>
   <a class="link statsLink" href="#profile">${I('chart',16)}檢視個人錯誤與主題表現 ${I('next',15)}</a>
   ${priorities()}
+  ${repairOverview()}
   ${tabs({review:'錯題本',saved:'我的收藏',last:'作答紀錄'},reviewTab,'reviewTab')}<div id="list"></div>`;
   list();
 }
@@ -625,7 +732,7 @@ const actions={
   timer:timeMenu, start:({i})=>{closeDialog();flush();restoreDraft();endTime=Date.now()+i*60000;practice();tick()},
   tip:({i})=>toggleHint(+i,false),fold:({i})=>toggleHint(+i,true),
   reveal:()=>{if(!showRefs)refs();else $('refs')?.scrollIntoView({block:'start'})},
-  externalReview,copyReview,
+  externalReview,copyReview,repairStart,repairSaved,repairSubmit,repairQuiz,repairReset,
   drill:({tag})=>{
     const lesson=db.lessons.get(tag);
     if(!lesson)return;
@@ -696,6 +803,7 @@ document.addEventListener('change',e=>{
   if(el.id==='file')importFile(el.files[0]);
 });
 document.addEventListener('keydown',e=>{
+  if(dialog.open&&e.target.id==='repairAnswer'&&!e.isComposing&&(e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();repairSubmit();return}
   if(dialog.open&&e.target.id==='drillAnswer'&&!e.isComposing&&(e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();gradeDrill();return}
   if(!dialog.open && screen==='practice'&& !e.isComposing && (e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();submit()}
 });

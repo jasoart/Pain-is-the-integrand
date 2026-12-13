@@ -1,20 +1,21 @@
 import {topics,levels,files,compile,filterSets,createIndex} from './data.mjs';
 import {grade,words,liveIssue} from './grade.mjs';
-import {read,save,warnStorage,answers,cleanNotes,cleanRecords,stats} from './store.mjs';
+import {read,save,warnStorage,answers,cleanNotes,cleanRecords,stats,profile,profiles,nameProfile,switchProfile} from './store.mjs';
+import {timeline,dashboard,personalTip} from './insights.mjs';
 import {icon as I} from './icons.mjs';
 import {ai} from './coach.mjs';
-import {esc,examStrip,sourceLinks,references,analysis} from './feedback.mjs';
+import {esc,examStrip,sourceLinks,references,analysis,versions,contrast,points,drillView,reviewText} from './feedback.mjs';
 import {cleanSamples,feedback,fit,prioritize} from './learning.mjs';
-import {reviewInput,advice} from './inference.mjs';
+import {reviewInput,reviewHint,transfer,importedHints} from './inference.mjs';
 
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(3,'0');
 const date=t=>t?new Date(t).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'}):'';
 const frame=()=>window.scrollTo(0,0);
-const pages=['practice','bank','review','notes'];
+const pages=['practice','bank','review','notes','profile'];
 const main=$('main'), dialog=$('dialog');
 let db,q,records,notes,draft,screen,report,choices={},showRefs=false,steps=[0,0],reviewTab='review',searchNotes,offline=false;
-let toastTimer,writeTimer,filterTimer,storageWarned=false,aiTicket=0,coachTag='';
+let toastTimer,writeTimer,filterTimer,storageWarned=false,aiTicket=0;
 const liveTimers=[];
 let live=read('live',false)===true;
 let timer=0,endTime=0,page=0;
@@ -22,6 +23,7 @@ const emptyFilter=()=>({query:'',topic:'',level:'',state:'',kind:''});
 let samples=cleanSamples(read('samples',[])),learn=read('learn',true)!==false;
 let filters=emptyFilter(),noteQuery='',noteTab='all';
 let queue=[],quickAnswers={},quizPage={},reviewList=false;
+let drill,attempts=[];
 const font=()=>document.documentElement.dataset.size=read('large',false)?'large':'normal';
 const theme=()=>document.documentElement.dataset.theme=read('theme','auto');
 font();theme();
@@ -73,13 +75,52 @@ function progress(s) {
   return `<div class="between"><h2>練習進度</h2><span class="today">今日 ${s.today} 組</span></div>
     <div class="amount"><b>${s.done}</b> / ${db.sets.length} 組</div>
     <progress value="${s.done}" max="${db.sets.length}" aria-label="練習進度"></progress>
+    <a class="link statsLink" href="#profile">${I('chart',16)}我的學習統計 ${I('next',15)}</a>
     <img width="360" height="140" src="hills.svg" alt="">`;
+}
+function loadProfile(){
+  records=cleanRecords(read('records',{}),db);notes=cleanNotes(read('notes',[]));
+  attempts=timeline(read('attempts',[]),records,db);
+  samples=cleanSamples(read('samples',[]));learn=read('learn',true)!==false;
+  live=read('live',false)===true;
+  searchNotes=null;noteQuery='';noteTab='all';reviewTab='review';filters=emptyFilter();
+  incoming=null;queue=[];reviewList=false;drill=null;
+  q=db.byId.get(read('current',''))||db.sets[0];restoreDraft();
+  theme();font();
+  if($('avatar')){
+    $('avatar').textContent=Array.from(profile().name)[0];
+    $('avatar').title=profile().name+' · 切換本機帳號';
+  }
+}
+function accounts(){
+  openDialog('本機帳號',`<p>每個帳號分開保存作答、草稿、筆記和學習紀錄。這是本機分身，沒有密碼保護，也不會跨裝置同步。</p>
+    <div class="accountList">${profiles().map(p=>`<button class="account" data-do="switchUser" data-id="${p.id}" aria-pressed="${p.id===profile().id}"><span class="avatar">${esc(Array.from(p.name)[0])}</span>${esc(p.name)}${I(p.id===profile().id?'checkring':'next',18)}</button>`).join('')}</div>
+    <label class="field">暱稱<input id="nickname" maxlength="24" placeholder="輸入新的暱稱" autocomplete="off"></label>
+    <p id="accountError" role="alert"></p>
+    <div class="row"><button class="btn primary" data-do="createUser">${I('plus',16)}建立帳號</button>
+    <button class="btn outline" data-do="renameUser">修改目前暱稱</button></div>`);
+}
+function changeUser(id,create){
+  flush();
+  if(id){
+    if(id===profile().id){closeDialog();return}
+    if(!switchProfile(id))return;
+  }else{
+    const message=nameProfile($('nickname').value,create);
+    if(message){$('accountError').textContent=message;return}
+    if(!create){
+      if($('avatar')){$('avatar').textContent=Array.from(profile().name)[0];$('avatar').title=profile().name}
+      closeDialog();if(screen==='profile')route();return;
+    }
+  }
+  stopTimer();ai.stop();closeDialog();loadProfile();setupAI();go('profile');
 }
 function flush() {
   clearTimeout(writeTimer);
   if(q&&draft)save('draft.'+q.id,draft);
 }
 function restoreDraft() {
+  exchange=null;
   const data=read('draft.'+q.id,{});
   draft={a:answers(data?.a),help:!!data?.help};
   choices={};report=null;steps=[0,0];showRefs=false;quickAnswers={};quizPage={};aiTicket++;
@@ -124,6 +165,7 @@ function route() {
   if(screen==='bank')bank();
   if(screen==='review')review();
   if(screen==='notes')notebook();
+  if(screen==='profile')main.innerHTML=dashboard(profile().name,attempts,records,db);
   status();frame();
 }
 function question(item,i){
@@ -154,7 +196,7 @@ function hint(i) {
   if(!steps[i]||endTime)return '';
   const item=q.items[i];
   return `<div class="callout"><b>${item.lesson.title}</b><p>${item.lesson.rule}</p>
-    ${steps[i]===2?`<p class="en">${esc(item.parts[0])} …</p>`:`<button class="link" data-do="tip" data-i="${i}">看句首提示 ${I('next',15)}</button>`}
+    ${steps[i]===2?`<p class="en">${esc(item.parts[0])} …</p><button class="link" data-do="reveal">對照完整譯文 ${I('book',15)}</button>`:`<button class="link" data-do="tip" data-i="${i}">看句首提示 ${I('next',15)}</button>`}
     <button class="link right" data-do="fold" data-i="${i}">收起</button></div>`;
 }
 function timeControls(){
@@ -180,7 +222,7 @@ function practice() {
     <aside>
       <section class="panel scenic" id="completion">${progress(stats(records))}</section>
       <section class="panel coach"><div class="row"><span class="spark">${I('sparkle',20)}</span><h2>本機教練</h2>
-        <button class="mini connected" data-do="settings" id="aiState">${ai.ready?'AI 就緒':'輕量模式'}</button></div>
+        <button class="mini connected" data-do="aiSettings" id="aiState">${modelLabel()}</button></div>
         ${endTime?'<p>計時中，完成批改後開放提示與解答。</p>':`<p>本題考點</p>${q.items.map((item,i)=>`<button class="topicline" data-do="lesson" data-tag="${item.lesson.id}"><span>${i+1}</span>${item.lesson.title}${I('next',17)}</button>`).join('')}`}
         <div class="assist" id="advice"></div>
       </section>
@@ -224,7 +266,7 @@ function micro(l){
 function refreshQuiz(tag) {
   const l=db.lessons.get(tag);
   if(dialog.open&&$('lessonQuiz'))$('lessonQuiz').innerHTML=micro(l);
-  if($('micro')&&report&&(coachTag||report.tags[0])===tag)$('micro').innerHTML=micro(l);
+  if($('micro')&&report&&report.tags[0]===tag)$('micro').innerHTML=micro(l);
 }
 function nextPractice(lesson){
   const key=lesson.id;
@@ -234,15 +276,17 @@ function nextPractice(lesson){
   return `<div class="follow"><small>同考點再練 · ${lesson.title}</small><button class="link" data-do="jump" data-id="${next.id}">#${pad(next.no)} ${next.title} ${I('arrow',16)}</button></div>`;
 }
 function coachPanel() {
-  const lesson=db.lessons.get(coachTag||report.tags[0]);
+  const lesson=db.lessons.get(report.tags[0]);
   const counts=new Map(report.errors);
-  const tags=report.tags.slice(0,3);
-  return `<div class="between"><h2>${I('sparkle')} 本機教練</h2><small id="aiNote">${coachTag?'AI 選題':'依本次作答'}</small></div>
+  const tags=[...new Set([lesson.id,...report.tags])].slice(0,2);
+  return `<div class="between"><h2>${I('sparkle')} 本機教練</h2><small id="aiNote">依本次作答</small></div>
    ${counts.size?`<p>${[...counts].map(([t,n])=>db.lessons.get(t).title+' × '+n).join('　')}</p>`:''}
    <div class="assist"><b>${counts.size?'先練 · ':''}${lesson.title}</b><p>${lesson.rule}</p></div>
-   <div class="row sources"><small>考點來源</small>${tags.map(t=>`<button class="link" data-do="lesson" data-tag="${t}">${db.lessons.get(t).title}</button>`).join('')}</div>
-   <div id="micro">${micro(lesson)}</div>${nextPractice(lesson)}
-   ${ai.ready&&!report.missing&&tags.length>1?'<button class="link" data-do="choose" id="choose">用本機 AI 再選考點</button>':''}`;
+   ${personalTip(attempts,report,lesson)}
+   <div class="row sources"><small>複習重點</small>${tags.map(t=>`<button class="link" data-do="lesson" data-tag="${t}">${db.lessons.get(t).title}</button>`).join('')}</div>
+   <div class="drillOffer"><small>單句練習 · 仿擬題</small><p>${esc(lesson.drill.zh)}</p>
+     <button class="btn primary" data-do="drill" data-tag="${lesson.id}">${I('pen',16)}試著翻這一句</button></div>
+   <details><summary>再做兩題選擇練習</summary><div id="micro">${micro(lesson)}</div></details>${nextPractice(lesson)}`;
 }
 function renderResults() {
   const out=$('results');if(!out)return;
@@ -254,9 +298,13 @@ function renderResults() {
       <div class="between"><h2>${r.full?'雙句批改':'單句練習'}</h2>
       <button data-do="wrong" class="mini" aria-pressed="${!!review}">${I(review?'check':'plus',15)}${review?'已加入錯題':'加入錯題'}</button></div>
       <div class="score" role="status">${r.missing?`<b>${r.missing}</b> 處待核對`:`<b>${r.score}</b> / ${r.max} 分`}<small>${report.help?'已看解答 · ':''}練習估分</small></div>
+      ${r.full?`<div class="split">${r.parts.map((p,i)=>`<span>第 ${i+1} 句　${p.score==null?'待核對':p.score+' / 4'}</span>`).join('')}</div>`:''}
+      ${r.score!=null&&r.score<=r.max/2?`<div class="callout">先做一件事　找出中文裡「誰做什麼」，用英文寫出主詞和動詞，再補細節。</div>`:''}
       <p class="muted">${r.missing?'未辨識的改寫先不扣分。核對原意與文法，每處確認的錯誤扣 0.5，同一處只標一次。':'本機能辨識部分常見錯誤，仍需自行確認整句語意與文法。'}${r.full?'':'單句不計入完成組數。'}</p>
-      ${r.missing?`<div class="row guidance"><button class="link" id="reviewAI" data-do="reviewAI">${I('sparkle',16)}${ai.ready?'用本機 AI 核對':'設定本機 AI'}</button><small id="aiProgress" role="status">${r.aiStatus||''}</small></div>`:''}
+      <div class="row guidance"><button class="link" id="reviewAI" data-do="reviewAI">${I('sparkle',16)}${ai.ready?'重新核對':'本機 AI 設定'}</button>
+      <button class="link" data-do="geminiWeb">Gemini 網頁複核 ${I('next',15)}</button><small id="aiProgress" role="status">${esc(r.aiStatus||aiEstimate(r))}</small></div>
       ${r.parts.map((p,i)=>analysis(p,i,r.hints)).join('')}
+      <button class="link" data-do="externalReview">整理原題與作答，交給學測中譯英名師複核 ${I('next',15)}</button>
       <div class="row"><button class="btn outline" data-do="retry">${I('redo')}重新練習</button><button class="btn primary" data-do="next">下一組 ${I('arrow')}</button></div>
     </section><section id="coachResult" class="panel block">${coachPanel()}</section>`;
   }
@@ -267,8 +315,12 @@ function renderResults() {
 }
 function saveResult(recheck=false){
   const rec=record(),r=report;
-  const entry={a:draft.a.slice(),choices:{...choices},when:Date.now(),score:r.score,tags:r.tags.slice(0,8),errors:r.errors,help:report.help};
+  r.when??=Date.now();
+  const entry={a:draft.a.slice(),choices:{...choices},when:r.when,score:r.score,tags:r.tags.slice(0,8),errors:r.errors,help:report.help};
   if(r.full || !rec.done)rec.last=entry;
+  if(r.full){
+    attempts=timeline(attempts,records,db);save('attempts',attempts);
+  }
   if(r.full) rec.done=true;
   const error=r.parts.some(p=>p.zero||p.marks.some(m=>m.cost)||p.checks.some(c=>c.cost));
   if(error){
@@ -284,17 +336,36 @@ function submit(){
   if(draft.a.some(a=>a.trim()&&!/[a-z]/i.test(a))){toast('請使用英文作答。');return}
   if(endTime){stopTimer();practice()}
   document.activeElement.blur();flush();
-  const help=report?.help??draft.help;
-  report=grade(q,draft.a,choices);report.help=help;coachTag='';aiTicket++;
+  const help=report?.help??draft.help,when=report?.when;
+  report=grade(q,draft.a,choices);Object.assign(report,{help,when});aiTicket++;exchange=null;
   if(learn)prioritize(report,q,fit(samples));
   if(report.full){showRefs=true;draft.help=true;flush()}
   preflight(0);preflight(1);saveResult();renderResults();
   $('grade').focus({preventScroll:true});$('grade').scrollIntoView({block:'start'});
-  if(ai.ready){if(report.missing)reviewAI();else if(!report.errors.length)choose()}
+  if(ai.ready)reviewAI();
+}
+function modelLabel(){
+  return ai.ready?'Gemini Nano':ai.phase==='downloadable'?'首次啟用':ai.running?'檢查中':'教材批改';
+}
+function setupAI(){
+  if(read('autoNano',true)!==false)ai.start();
+  else ai.stop();
+}
+function aiEstimate(r){
+  if(!r.missing||!r.hints)return '';
+  const tentative={...choices};
+  for(const p of r.parts)if(!p.zero)for(const c of p.checks){
+    if(c.state)continue;
+    const code=r.hints[c.id];
+    if(![1,2,3,4].includes(code))return '';
+    tentative[c.id]=code===1?'ok':'miss';
+  }
+  const estimate=grade(q,draft.a,tentative).score;
+  return estimate==null?'':'依建議試算 '+estimate+' / '+r.max+' 分。逐項確認後才列入統計。';
 }
 async function reviewAI(){
   if(!ai.ready){settings(true);return}
-  if(!report?.missing)return;
+  if(!report)return;
   const active=report,ticket=++aiTicket;
   const button=$('reviewAI');
   if(button)button.disabled=true;
@@ -302,37 +373,44 @@ async function reviewAI(){
     active.aiStatus=text;
     if($('aiProgress'))$('aiProgress').textContent=text;
   };
-  active.hints??={};
+  active.hints={};
   let reviewed=0;
   for(const [i,p] of active.parts.entries()){
-    const job=reviewInput(q.items[i],p);
+    const job=reviewInput(q.items[i],p,{previous:q.items[i-1],complete:true});
     if(!job)continue;
-    label('正在核對第 '+(i+1)+' 句…');
+    label('Gemini Nano 正在核對第 '+(i+1)+' 句…');
     const codes=await ai.review(job.payload);
     if(ticket!==aiTicket||report!==active)return;
     if(!codes)continue;
-    job.ids.forEach((key,j)=>{
-      active.hints[key]=codes[j];reviewed++;
+    reviewed++;
+    job.ids.forEach((id,j)=>{
+      const key=id==='whole'?i+'whole':id;
+      active.hints[key]=codes[j];
       const box=$('ai-'+key);
-      if(box)box.textContent='本機 AI · '+advice[codes[j]];
+      if(box)box.textContent='Gemini Nano · '+reviewHint(codes[j],p.checks.find(c=>c.id===key));
     });
   }
-  label(reviewed?'已提供 '+reviewed+' 處建議，請自行確認。':'本次未取得有效建議，仍可手動核對。');
+  label(reviewed?'已核對 '+reviewed+' 句。'+aiEstimate(active):'未取得有效建議，請依照句意與教材核對。');
   if($('reviewAI'))$('reviewAI').disabled=false;
 }
-async function choose(){
-  const ids=report?.tags.slice(0,3);
-  if(!ids || ids.length<2||!ai.ready)return;
-  const ticket=++aiTicket;
-  const candidates=ids.map(t=>db.lessons.get(t));
-  if($('aiNote'))$('aiNote').textContent='AI 選題中…';
-  if($('choose'))$('choose').disabled=true;
-  // Lesson ranking uses authored rules and counts only.
-  const evidence=candidates.map(l=>({title:l.title,rule:l.rule.slice(0,58),errors:new Map(report.errors).get(l.id)||0,topic:q.items.some(x=>x.lesson.id===l.id)}));
-  const index=await ai.rank(evidence);
-  if(ticket!==aiTicket || !$('coachResult'))return;
-  coachTag=index>=0?ids[index]:'';
-  $('coachResult').innerHTML=coachPanel();
+let exchange;
+function geminiWeb(){
+  if(!report)return;
+  if(exchange?.report!==report){
+    exchange={report,job:transfer(q,report,crypto.randomUUID())};
+  }
+  openDialog('用 Gemini 網頁複核',`<p>先複製這份資料，再貼到自己的 Gemini 對話。只有你貼上後，Gemini 才會收到題目與作答。</p>
+    <textarea id="reviewText" aria-label="Gemini 複核內容" rows="5" readonly>${esc(exchange.job.request)}</textarea>
+    <div class="row guidance"><button class="btn primary" data-do="copyReview">複製複核內容</button><a class="link" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">開啟 Gemini ↗</a></div>
+    <small id="copyStatus" role="status"></small>
+    <label class="field">貼回回覆末尾的 JSON 判斷結果<textarea id="returned" autocomplete="off" rows="3" maxlength="640" spellcheck="false"></textarea></label>
+    <button class="btn outline" data-do="importHints">比對本次作答</button><p id="hintError" class="bad" role="status"></p>`);
+}
+function importHints(){
+  const hints=exchange?.report===report&&importedHints($('returned').value,exchange.job);
+  if(!hints){$('hintError').textContent='格式或題號不符，請只貼回這次複核的 JSON 物件。';return}
+  aiTicket++;report.hints=hints;report.aiStatus='已載入 Gemini 網頁建議。'+aiEstimate(report);
+  closeDialog();renderResults();$('grade').scrollIntoView({block:'start'});
 }
 function regrade(el) {
   const top=el.getBoundingClientRect().top,key=el.dataset.key;
@@ -342,15 +420,15 @@ function regrade(el) {
   if(learn&&check&&!report.help){
     samples=feedback(samples,q,i,part,check,el.dataset.v);save('samples',samples);
   }
-  const {help,autoAdded,hints}=report;
+  const {help,autoAdded,hints,when}=report;
   const updated=grade(q,draft.a,choices);
   // Keep positions stable while the learner is working through this report.
   for(const [j,p] of updated.parts.entries()){
     const order=report.parts[j].checks.map(c=>c.id);
     p.checks.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
   }
-  report=Object.assign(updated,{help,autoAdded,hints:check?hints:null});
-  coachTag='';aiTicket++;
+  report=Object.assign(updated,{help,autoAdded,when,hints:check?hints:null});
+  aiTicket++;exchange=null;
   saveResult(true);renderResults();
   const replace=main.querySelector('[data-key="'+key+'"]');
   if(replace)window.scrollBy(0,replace.getBoundingClientRect().top-top);
@@ -387,7 +465,8 @@ function priorities(){
 function review(){
   const s=stats(records);
   main.innerHTML=`<div class="between heading"><h1>複習紀錄</h1><button data-do="help" class="quiet">估分說明 ${I('help',17)}</button></div>
-  <div class="panel counters">${[[s.today,'今天完成'],[s.done,'累計完成'],[s.average,'獨立作答均分 / 8'],[s.review,'待複習']].map(([v,t])=>`<div><b>${v}</b><small>${t}</small></div>`).join('')}</div>
+  <div class="panel counters">${[[s.today,'今天完成'],[s.done,'累計完成'],[s.average,'每題最近均分 / 8'],[s.review,'待複習']].map(([v,t])=>`<div><b>${v}</b><small>${t}</small></div>`).join('')}</div>
+  <a class="link statsLink" href="#profile">${I('chart',16)}檢視個人錯誤與主題表現 ${I('next',15)}</a>
   ${priorities()}
   ${tabs({review:'錯題本',saved:'我的收藏',last:'作答紀錄'},reviewTab,'reviewTab')}<div id="list"></div>`;
   list();
@@ -423,7 +502,7 @@ function past(id){
     ${p.minimal!==p.text?`<div class="version">最小修改</div><p class="en">${esc(p.minimal)}</p>`:''}
     ${p.marks.filter(e=>!e.waived).map(e=>`<p>${e.code} · ${e.why}</p>`).join('')}
     ${p.zero?'<p>整句未達意</p>':p.checks.filter(e=>e.state!=='ok').map(e=>`<p>${e.state?'已標記':'待確認'} · ${esc(e.desc)}</p>`).join('')}
-    <div class="version">穩健版</div><p class="en">${esc(x.basic)}</p><div class="version gold">進階版</div><p class="en">${esc(x.advanced)}</p></div>`;
+    ${versions(x)}${points(x)}</div>`;
   }).join('')}<button class="btn primary" data-do="again" data-id="${id}">重新練習</button>`);
 }
 function notebook(){
@@ -435,8 +514,8 @@ function notebook(){
 function makeIndex(){
   const docs=[
     ...notes.map((n,i)=>({...n,i,kind:'mine'})),
-    ...[...db.lessons.values()].map(l=>({title:l.title,text:l.rule+' '+l.example,kind:'lesson',l})),
-    ...db.sets.flatMap(x=>x.items.map(item=>({title:item.zh,text:item.basic+' '+item.advanced,kind:'phrase',item,q:x})))
+    ...[...db.lessons.values()].map(l=>({title:l.title,text:[l.rule,l.example,l.contrast.bad,l.contrast.fix,l.drill.zh].join(' '),kind:'lesson',l})),
+    ...db.sets.flatMap(x=>x.items.map(item=>({title:item.zh,text:[item.basic,item.advanced,item.alternative.to,item.note].join(' '),kind:'phrase',item,q:x})))
   ];
   const idx=createIndex(docs);
   const entry={docs,search:idx.search,ready:false};
@@ -468,7 +547,7 @@ function noteList() {
     const controls=n.kind==='lesson'?`<button class="link" data-do="lesson" data-tag="${n.l.id}">考點小測 ${I('arrow')}</button>`:
       n.kind==='phrase'?`<button class="link" data-do="jump" data-id="${n.q.id}">前往第 ${pad(n.q.no)} 組 ${I('arrow')}</button>`:`<button class="link" data-do="add" data-i="${n.i}">編輯筆記</button>`;
     return `<details class="note" ${noteQuery.trim()&&i===0?'open':''}><summary><small>${{mine:'我的筆記',lesson:'考點',phrase:'例句'}[n.kind]}</small>${esc(n.title)}</summary>
-      ${n.kind==='phrase'?`<p class="en">${esc(n.item.basic)}</p><p class="en">${esc(n.item.advanced)}</p>`:n.kind==='lesson'?`<p>${n.l.rule}</p><p class="en">${esc(n.l.example)}</p>`:`<p class="preserve">${esc(n.text)}</p>`}
+      ${n.kind==='phrase'?versions(n.item)+points(n.item):n.kind==='lesson'?`<p>${n.l.rule}</p>${contrast(n.l)}<p class="en">${esc(n.l.example)}</p>`:`<p class="preserve">${esc(n.text)}</p>`}
       ${controls}</details>`;
   }).join('');
   $('list').innerHTML=`<div class="listhead" role="status">共 ${results.length} 筆</div><div class="panel">${cards||'<div class="empty">還沒有符合的筆記。</div>'}</div>${paginate(results.length)}`;
@@ -486,23 +565,68 @@ function finishNote(){
 }
 function lesson(tag){
   const l=db.lessons.get(tag);if(!l)return;
-  openDialog(l.title,`<p>${l.rule}</p>
+  openDialog(l.title,`<p>${l.rule}</p>${contrast(l)}<p class="en" lang="en">${esc(l.example)}</p>
+  <button class="btn primary" data-do="drill" data-tag="${tag}">${I('pen',16)}練習單句翻譯</button>
   <div id="lessonQuiz">${micro(l)}</div>
   ${db.sets.some(s=>s.items.some(x=>x.lesson.id===tag))?`<button data-do="related" data-tag="${tag}" class="link">搜尋相關題目 ${I('arrow')}</button>`:''}`);
 }
+function showDrill(revise=false){
+  openDialog(drill.lesson.title,drillView(drill.lesson,drill.part));
+  if(!drill.part){
+    $('drillAnswer').value=revise?drill.text:'';
+    $('drillAnswer').focus({preventScroll:true});
+  }
+}
+function gradeDrill(choice){
+  if(!choice){
+    const text=$('drillAnswer').value.trim();
+    if(!/[a-z]/i.test(text)){
+      $('drillError').textContent='請先寫下你的英文翻譯。';$('drillAnswer').focus();return;
+    }
+    drill.text=text;
+  }else if(choice.v)drill.choices[choice.key]=choice.v;
+  else delete drill.choices[choice.key];
+  drill.part=grade({items:[drill.lesson.drill]},[drill.text],drill.choices).parts[0];
+  showDrill();
+  if(ai.ready&&!choice)reviewDrill(drill,drill.part);
+  if(choice)dialog.querySelector('[data-key="'+choice.key+'"]')?.focus();
+}
+async function reviewDrill(attempt,part){
+  const job=reviewInput(attempt.lesson.drill,part,{complete:true});
+  if(!job)return;
+  const codes=await ai.review(job.payload);
+  if(!codes||drill!==attempt||attempt.part!==part||!dialog.open)return;
+  job.ids.forEach((id,j)=>{
+    const box=$('drillAi-'+(id==='whole'?'0whole':id));
+    if(box)box.textContent='Gemini Nano · '+reviewHint(codes[j],part.checks.find(c=>c.id===id));
+  });
+}
+function externalReview(){
+  openDialog('交給學測中譯英名師複核',`<p>確認內容後複製，貼到 ChatGPT 的「學測中譯英名師」對話。網頁不會自動傳送。</p>
+    <textarea readonly id="reviewText" aria-label="複核內容" rows="10">${esc(reviewText(q,report.parts))}</textarea>
+    <button class="btn primary wide" data-do="copyReview">複製複核內容</button><p role="status" id="copyStatus"></p>`);
+}
+async function copyReview(){
+  const field=$('reviewText'),message=$('copyStatus');
+  try{await navigator.clipboard.writeText(field.value);message.textContent='已複製。'}
+  catch{field.focus();field.select();message.textContent='已選取文字，請使用裝置的複製功能。'}
+}
 function help(){
   openDialog('使用說明',`<h3>先試著寫兩句</h3><p>每組包含兩句相關的中文。可以只批改一句，完成兩句才計入組數。鍵盤可用 Ctrl 或 ⌘ 加 Enter 送出。換題會保留草稿。</p>
-    <h3>怎麼看估分</h3><p>每句 4 分，明確錯誤每處扣 0.5 分，最低 0 分。同組同一拼字或文法錯誤只扣一次，句首小寫與標點不當也各只扣一次。系統比對兩版譯文、常見拼法和部分文法規則，無法完整理解自由翻譯。</p>
+    <h3>怎麼看估分</h3><p>每句 4 分，明確錯誤每處扣 0.5 分，最低 0 分。同組同一拼字或文法錯誤只扣一次，句首小寫與標點不當也各只扣一次。系統比對雙版本譯文、這句可用的替換說法、常見拼法和部分文法規則，無法完整理解自由翻譯。</p>
     <p>遇到未辨識的說法，先核對語意、時態和句型。正確改寫請選「意思相符」，誤判可選「保留原寫法」。重疊的同一處漏譯只需標一次。估分供自我練習，並非正式閱卷結果。</p>
-    <h3>進度與複習</h3><p>每組保留最近一次雙句作答與最近一次錯題。確認扣分會加入錯題本，已掌握時按勾移除。均分只採計已核對且作答前未查看解答的完整組別，各組計一次。查看提示不影響紀錄。</p>
+    <h3>針對錯誤再練</h3><p>本機教練會推薦一道單句翻譯，先自行作答，再看修正和雙版本。也能從學習筆記的 96 個考點開始。單句快練不寫入題組紀錄。</p><h3>進度與複習</h3><p>每組保留最近一次雙句作答與最近一次錯題。確認扣分會加入錯題本，已掌握時按勾移除。均分只採計已核對且作答前未查看解答的完整組別，各組計一次。查看提示不影響紀錄。</p>
     <h3>題目來源</h3><p>收錄 112～115 學測原題、${db.sets.filter(x=>x.kind==='mock').length} 組仿擬題與 2 組原檔示例。輸入 115 找年度，輸入 #115 找題號。題目旁可開啟大考中心的評分原則，本站譯文與考點供練習使用。</p>`);
 }
 function aiStatus() {
-  if($('aiState'))$('aiState').textContent=ai.ready?'AI 就緒':'輕量模式';
+  if($('aiState'))$('aiState').textContent=modelLabel();
   if($('aiStatus'))$('aiStatus').textContent=ai.message;
-  if($('model'))$('model').textContent=ai.running?(ai.ready?'卸載並釋放記憶體':'取消載入'):'載入所選模型';
-  if($('size'))$('size').disabled=ai.running;
-  if($('reviewAI'))$('reviewAI').textContent=ai.ready?'用本機 AI 核對':'設定本機 AI';
+  if($('model')){
+    $('model').hidden=ai.ready||ai.phase==='unsupported'||ai.phase==='off';
+    $('model').textContent=ai.running?'取消準備':'啟用 Gemini Nano';
+  }
+  if($('reviewAI'))$('reviewAI').textContent=ai.ready?'重新核對':'本機 AI 設定';
+  if(ai.ready&&report&&!report.hints&&screen==='practice')reviewAI();
 }
 function settings(openModel=false){
   openDialog('設定',`<div class="between setting"><label for="theme">外觀</label>${selectHtml('theme','跟隨系統',{light:'淺色',dark:'深色'},read('theme','auto'))}</div>
@@ -513,13 +637,11 @@ function settings(openModel=false){
   <label class="between setting">依核對紀錄調整提醒順序<input type="checkbox" id="learn" ${learn?'checked':''}></label>
   <p>獨立作答後，小型排序模型會從你的核對結果即時學習。最多保留 240 筆題號、數值特徵與判斷，僅用來安排核對順序，不影響分數。</p>
   <div class="between"><small id="sampleCount">已記錄 ${samples.length} 筆</small><button class="link" data-do="clearSamples" ${!samples.length?'disabled':''}>重設學習紀錄</button></div>
-  <details ${openModel===true||ai.running?'open':''}><summary>選用本機 AI 語意核對</summary>
-    <p>需支援 WebGPU 與 shader-f16。首次從外部下載模型和執行檔，約數百 MB 至 1 GB 以上。使用行動網路或記憶體有限時，建議維持輕量模式。</p>
-    <p>載入後，會在此裝置核對無法直接辨識的譯文。AI 只能提供固定類型的建議，請自行確認。作答與筆記不會傳給遠端推論服務。閒置五分鐘會停止運作。</p>
-    <label class="field">Qwen2.5 模型大小<select id="size">
-      <option value="0.5">0.5B · 較少記憶體</option><option value="1.5" ${ai.size==='1.5'?'selected':''}>1.5B · 較大模型</option></select></label>
-    <button class="btn outline" id="model" data-do="model">載入所選模型</button>
-    <p id="aiStatus" role="status"></p></details>
+  <details ${openModel===true||ai.running||ai.phase==='downloadable'?'open':''}><summary>本機 AI · Gemini Nano</summary>
+    <label class="between setting">開啟網頁時自動檢查並啟用<input type="checkbox" id="autoNano" ${read('autoNano',true)!==false?'checked':''}></label>
+    <p>支援的電腦版 Chrome 首次可能需要下載。瀏覽器會共用已下載的模型，若裝置清掉模型，才需要重新準備。</p>
+    <p>Gemini Nano 逐句比對英文作答和題目譯法，僅能提供固定類型的建議。中文解釋與計分由本站處理。沒有模型也能練習，或自行複製到 Gemini 網頁複核。</p>
+    <p id="aiStatus" role="status"></p><button class="btn outline" id="model" data-do="model">啟用 Gemini Nano</button></details>
   <h3>學習資料</h3><p>資料僅存於本機。更換裝置前請先匯出，備份含作答、收藏、筆記與草稿。排序模型的學習紀錄僅留在本裝置。</p>
   <div class="row"><button class="btn outline" data-do="export">${I('download')}匯出備份</button>
   <button class="btn outline" data-do="import">匯入備份</button><input type="file" id="file" accept=".json,application/json" hidden></div>
@@ -533,18 +655,20 @@ function backup() {
     const d=read('draft.'+x.id,null);
     if(d?.a?.some?.(a=>a))drafts[x.id]=d;
   }
-  const blob=new Blob([JSON.stringify({app:'yixi/1',records,notes,drafts})],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({app:'yixi/1',records,notes,drafts,attempts})],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yixi-'+new Date().toISOString().slice(0,10)+'.json';
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
 let incoming;
 async function importFile(file){
   if(!file)return;
+  const owner=profile().id;
   try {
     if(file.size>4e6)throw Error();
     const data=JSON.parse(await file.text());
+    if(profile().id!==owner)return;
     if(data?.app!=='yixi/1'||!data.records||!Array.isArray(data.notes))throw Error();
-    incoming={records:cleanRecords(data.records,db),notes:cleanNotes(data.notes),drafts:data.drafts};
+    incoming={records:cleanRecords(data.records,db),notes:cleanNotes(data.notes),drafts:data.drafts,attempts:timeline(data.attempts,{},db)};
     openDialog('合併備份',`<p>讀到 ${Object.keys(incoming.records).length} 組紀錄、${incoming.notes.length} 筆筆記。重複作答保留較新版本，收藏和錯題合併，保留本機已有的草稿。筆記上限 200 筆。</p><button class="btn primary" data-do="merge">確認合併</button>`);
   }catch{if($('importInfo'))$('importInfo').textContent='無法讀取，請選擇從譯習室匯出的 JSON 備份。'}
 }
@@ -564,6 +688,7 @@ function merge() {
     if(d && !answers(read('draft.'+id,{})?.a).some(a=>a.trim()))save('draft.'+id,{a:answers(d.a),help:!!d.help});
   }
   for(const note of incoming.notes)if(notes.length<200&&!notes.some(x=>x.title===note.title&&x.text===note.text))notes.push(note);
+  attempts=timeline([...incoming.attempts,...attempts],records,db);save('attempts',attempts);
   save('notes',notes);searchNotes=null;incoming=null;persist();restoreDraft();closeDialog();route();toast('已合併備份');
 }
 function toggleBookmark(id) {
@@ -593,9 +718,25 @@ function retry(id){
   select(id,true);
 }
 const actions={
+  accounts,createUser:()=>changeUser(null,true),renameUser:()=>changeUser(null,false),switchUser:({id})=>changeUser(id),
+  topicPractice:({id})=>{filters={...emptyFilter(),topic:id};go('bank')},
   close:closeDialog,settings,help,refs,grade:submit,next:()=>advance(),shuffle:()=>advance(true),save:()=>toggleBookmark(q.id),
   timer:timeMenu, start:({i})=>{closeDialog();flush();restoreDraft();endTime=Date.now()+i*60000;practice();tick()},
   tip:({i})=>toggleHint(+i,false),fold:({i})=>toggleHint(+i,true),
+  reveal:()=>{if(!showRefs)refs();else $('refs')?.scrollIntoView({block:'start'})},
+  externalReview,copyReview,geminiWeb,importHints,aiSettings:()=>settings(true),
+  drill:({tag})=>{
+    const lesson=db.lessons.get(tag);
+    if(!lesson)return;
+    drill={lesson,step:0,choices:{}};showDrill();
+  },
+  drillTip:()=>{
+    const l=drill.lesson;
+    $('drillHint').innerHTML=`<div class="callout">${esc(l.rule)}${drill.step?`<p class="en">${esc(l.drill.parts[0])} …</p>`:''}</div>`;
+    if(drill.step++)$('drillTip').hidden=true;else $('drillTip').textContent='看句首提示';
+  },
+  drillGrade:()=>gradeDrill(),drillDecide:data=>gradeDrill(data),
+  drillEdit:()=>{drill.step=0;drill.part=null;drill.choices={};showDrill(true)},
   lesson:({tag})=>lesson(tag),quiz:({tag,v})=>{
     quickAnswers[tag+(quizPage[tag]||0)]=v;
     refreshQuiz(tag);
@@ -625,7 +766,7 @@ const actions={
   clearSamples:()=>openDialog('重設學習紀錄',`<p>將清除 ${samples.length} 筆用於提醒排序的資料，保留作答、錯題與筆記。</p><button class="btn outline" data-do="confirmClear">確認重設</button>`),
   confirmClear:()=>{samples=[];save('samples',samples);settings()},
   export:backup,import:()=>$('file').click(),merge,
-  model:()=>{if(ai.running)ai.stop();else ai.start($('size').value)},choose,reviewAI
+  model:()=>{if(ai.running)ai.stop('已取消準備。下次開啟網頁會重新檢查。');else ai.start(ai.phase==='downloadable')},reviewAI
 };
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-do]');
@@ -649,12 +790,14 @@ document.addEventListener('change',e=>{
   const el=e.target;
   if(['topic','level','state'].includes(el.id)){filters[el.id]=el.value;page=0;list()}
   if(el.id==='live'){live=el.checked;save('live',live);preflight(0);preflight(1)}
+  if(el.id==='autoNano'){save('autoNano',el.checked);aiTicket++;setupAI()}
   if(el.id==='learn'){learn=el.checked;save('learn',learn)}
   if(el.id==='large'){save('large',el.checked);font()}
   if(el.id==='theme'){save('theme',el.value||'auto');theme()}
   if(el.id==='file')importFile(el.files[0]);
 });
 document.addEventListener('keydown',e=>{
+  if(dialog.open&&e.target.id==='drillAnswer'&&!e.isComposing&&(e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();gradeDrill();return}
   if(!dialog.open && screen==='practice'&& !e.isComposing && (e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();submit()}
 });
 async function init() {
@@ -663,11 +806,11 @@ async function init() {
     return [key,await r.text()];
   }));
   db=compile(Object.fromEntries(data));
-  records=cleanRecords(read('records',{}),db);notes=cleanNotes(read('notes',[]));
-  q=db.byId.get(read('current',''))||db.sets[0];restoreDraft();
-  ai.onChange=aiStatus;
+  loadProfile();
+  ai.onChange=aiStatus;setupAI();
   window.addEventListener('hashchange',route);
-  window.addEventListener('pagehide',()=>{flush();if(ai.running)ai.stop()});
+  window.addEventListener('pagehide',()=>{flush();aiTicket++;if(ai.running)ai.stop()});
+  window.addEventListener('pageshow',e=>{if(e.persisted)setupAI()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){flush();clearTimeout(timer)}else tick()});
   route();
   if('serviceWorker' in navigator) {

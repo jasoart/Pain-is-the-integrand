@@ -1,0 +1,96 @@
+past|Yesterday I return|Yesterday I returned|昨天已經結束，交還的動作也在當時完成。|昨天我/把書還給了老師。|Yesterday I/returned the book to my teacher.|I gave the book back to my teacher yesterday.
+present|My younger sister take|My younger sister takes|每天的習慣用現在式。主詞只有一位，動詞加 s。|我妹妹/每天搭公車上學。|My younger sister/takes the bus to school every day.|Every day, my younger sister goes to school by bus.
+perfect|has wrote|has written|so far 指到目前為止，已完成的三封信是累計成果，用 has written。|到目前為止，/她已經寫了三封信。|So far,/she has written three letters.|She has written three letters so far.
+pastPerfect|had already leave|had already left|先開走的是火車。用 had 標出較早的動作，後面搭配 left。|我們抵達車站時，/火車已經開走了。|When we reached the station,/the train had already left.|By the time we arrived at the station, the train had already departed.
+passive|was build|was built|橋是被建造的。was 交代時間，built 交代被動。|這座橋/是十年前蓋的。|This bridge/was built ten years ago.|They built this bridge ten years ago.
+part|Saw the crowd|Seeing the crowd|看到人群和放慢腳步的都是我們，句首可用主動分詞。|看到人群時，/我們放慢了腳步。|Seeing the crowd,/we slowed down.|When we saw the crowd, we slowed our pace.
+reduced|write by students|written by students|文章是被寫出來的，written 前可補回 that were。|學生寫的文章/刊登在校刊上。|The articles written by students/appeared in the school magazine.|The school magazine published the articles that students had written.
+relative|students they live|students who live|live 的主詞是關係代名詞 who，別再另放 they。|住在附近的學生/經常走路上學。|The students who live nearby/often walk to school.|Students living nearby often go to school on foot.
+where|where we met there|where we met|where 已經表示「在那裡」，不必再寫 there。|這就是/我們初次見面的公園。|This is/the park where we met for the first time.|This is the park in which we first met.
+what|forget what did she say|forget what she said|把「她說的話」當一件事，what 子句用直述語序。|我不會忘記/她說的話。|I will never forget/what she said.|What she said will always stay with me.
+whether|on if|on whether|在介系詞 on 後面用 whether 引出兩種可能。|我們的計畫/取決於明天會不會下雨。|Our plan/depends on whether it rains tomorrow.|Whether it rains tomorrow will determine our plan.
+question|know where is the exit|know where the exit is|整句是陳述句，where 後面先放主詞 the exit。|我不知道/出口在哪裡。|I do not know/where the exit is.|I have no idea where the exit is.
+time|As soon as I will arrive|As soon as I arrive|will 放在主句，表示未來時間的子句用 arrive。|我一到飯店，/就會打電話給你。|As soon as I arrive at the hotel,/I will call you.|The moment I get to the hotel, I will give you a call.
+if|If it will rain|If it rains|這裡只提出一個可能條件，用現在式 rains。|如果明天下雨，/我們就會取消野餐。|If it rains tomorrow,/we will cancel the picnic.|We will call off the picnic if it rains tomorrow.
+would|would have catch|would have caught|錯過班車是過去的結果，would have 後接 caught。|如果我早點出門，/就趕上公車了。|If I had left home earlier,/I would have caught the bus.|Had I left home earlier, I would have caught the bus.
+until|did I realized|did I realize|did 已標明過去，後面的動詞回到原形。|我直到回家/才發現自己犯了錯。|Not until I got home/did I realize my mistake.|It was not until I got home that I realized my mistake.
+only|Only by working together we can solve|Only by working together can we solve|Only 強調句首的方式，主句的 can 要移到 we 前面。|只有透過合作，/我們才能解決這個問題。|Only by working together/can we solve this problem.|We can solve this problem only if we work together.
+cleft|that it changed|that changed|把強調框架拿掉後，主詞是那封信，別多放一個 it。|正是那封信/改變了我的決定。|It was that letter/that changed my decision.|What changed my decision was that letter.
+as|As the days gets|As the days get|as 後有自己的主詞，days 是複數。|隨著白天變長，/我們在戶外的時間也變多了。|As the days get longer,/we spend more time outdoors.|With the days growing longer, we spend more time outside.
+while|while my older brother prefer|while my older brother prefers|對照兩人的喜好，while 後的動詞要配合 my older brother。|我喜歡游泳，/而我哥哥比較喜歡跑步。|I like swimming,/while my older brother prefers running.|I enjoy swimming, whereas my older brother prefers to run.
+although|but we kept|we kept|although 已經連接兩個子句，主句直接接 we。|雖然很累，/我們還是繼續走。|Although we were tired,/we kept walking.|Despite our fatigue, we continued walking.
+even|Even if it snow|Even if it snows|即使下雪也會去，假設的天氣用 it snows。|即使明天下雪，/我們還是會去。|Even if it snows tomorrow,/we will still go.|We will go tomorrow even if it snows.
+however|how busy are you|how busy you are|不論有多忙用 how busy 加直述語序。|不管你多忙，/都要記得吃早餐。|No matter how busy you are,/remember to eat breakfast.|However busy you are, do not forget to have breakfast.
+because|because of it was|because it was|it was raining 有主詞和動詞，前面用 because。|我們待在室內，/因為外面正在下雨。|We stayed indoors/because it was raining outside.|The rain outside kept us indoors.
+thanks|Thanks for your help|Thanks to your help|這裡要交代成功的原因。Thanks for 是直接向人道謝。|多虧你的幫忙，/我們準時完成了工作。|Thanks to your help,/we finished the work on time.|With your help, we completed the work on schedule.
+why|which is why was I late|which is why I was late|why 後接結果，用主詞加動詞。|公車拋錨，/這就是我遲到的原因。|The bus broke down,/which is why I was late.|I was late because the bus broke down.
+soResult|so we takes|so we take|so 後的結果也要有完整主詞和動詞，we 用原形 take。|這條路經常塞車，/所以我們搭火車。|Traffic is often heavy on this road,/so we take the train.|We take the train because this road is often congested.
+so|so a loud noise|such a loud noise|連同 noise 一起修飾時用 such a loud noise。|那聲音大得/把大家都吵醒了。|It was such a loud noise/that everyone woke up.|The noise was so loud that it woke everyone up.
+purpose|so that everyone could to hear|so that everyone could hear|前後動作者不同，用 so that 引出聽眾，could 後接原形。|她說得更大聲，/以便大家都能聽到她說話。|She spoke louder/so that everyone could hear her.|To make herself heard by everyone, she raised her voice.
+both|but also writing|but also writes|主詞共用 she，兩個現在式動詞都要加 s。|她不但讀詩，/還寫詩。|She not only reads poetry/but also writes it.|She both reads and writes poetry.
+contrast|but to finding|but to find|目標是做某事，not 和 but 後都接不定詞。|我們的目標不是要責怪任何人，/而是要找出解決辦法。|Our goal is not to blame anyone/but to find a solution.|Rather than blaming anyone, we aim to find a solution.
+partial|Not every students|Not every student|every 後接單數。not every 指至少有人例外。|並非每位學生/都喜歡競賽。|Not every student/enjoys competitions.|Not all students enjoy competing.
+necessarily|does not necessarily means|does not necessarily mean|does 已配合主詞變化，後面的 mean 保持原形。|價格較高/不一定代表品質較好。|A higher price/does not necessarily mean better quality.|A more expensive product is not necessarily of better quality.
+mean|does not means|does not mean|助動詞 does 後用 mean，後面接完整的意思。|犯錯/並不代表你失敗了。|Making a mistake/does not mean that you have failed.|Just because you make a mistake does not mean you have failed.
+more|more easier|easier|easy 的比較級已是 easier，第二個 the 仍須保留。|你練習得越多，/這件事就越容易。|The more you practice,/the easier it gets.|It gets easier the more you practice.
+compare|very cheaper|much cheaper|cheaper 已是比較級，用 much 表示便宜很多。|搭公車/比搭計程車便宜得多。|Taking the bus/is much cheaper than taking a taxi.|It costs far less to take the bus than to take a taxi.
+equal|as faster as|as fast as|兩個 as 中間用原級 fast。|我妹妹/跑得跟我一樣快。|My younger sister/runs as fast as I do.|My younger sister and I run equally fast.
+super|the most longest|the longest|longest 本身已有最高級字尾。|這是/我讀過最長的小說。|This is/the longest novel I have ever read.|No other novel I have read is as long as this one.
+one|one of my favorite place|one of my favorite places|只選一處，但選擇的範圍包含多個地點。|這座公園/是我最喜歡的地方之一。|This park/is one of my favorite places.|This park is among my favorite places.
+number|The number of visitors have|The number of visitors has|數量才是增加的主體，has 跟著 number 變化。|參觀人數/今年已經增加了。|The number of visitors/has increased this year.|There has been a rise in the number of visitors this year.
+few|fewer water|less water|水在這裡按用量計算。若數瓶數，才用 fewer bottles。|我們現在/比以前用更少的水。|We now/use less water than before.|We use less water now than we used to.
+uncount|two advices|two pieces of advice|advice 不直接加 s，複數字尾放在計量單位上。|老師給了我/兩個建議。|My teacher gave me/two pieces of advice.|I received two suggestions from my teacher.
+agreement|Everyone have|Everyone has|everyone 雖然指所有人，作主詞時仍搭配單數動詞 has。|每個人/都得自備杯子。|Everyone/has to bring their own cup.|Each person is required to bring their own cup.
+parallel|enjoy reading books and to write|enjoy reading books and writing|enjoy 後的兩個活動都用動名詞。|我喜歡讀書，/也喜歡寫故事。|I enjoy reading books/and writing stories.|I enjoy both reading books and writing stories.
+gerund|Listening to music help|Listening to music helps|主詞是整個聽音樂的活動，當成一件事，用單數動詞 helps。|聽音樂/能幫助我放鬆。|Listening to music/helps me relax.|Listening to music helps me to unwind.
+let|let us to choose|let us choose|let 後的 us 是做選擇的人，choose 前不加 to。|老師讓我們/自己選擇主題。|Our teacher let us/choose our own topics.|Our teacher allowed us to choose our own topics.
+make|made me to laugh|made me laugh|笑的人放在 made 後面，再接原形 laugh。|那個笑話/讓我笑了。|That joke/made me laugh.|I laughed because of that joke.
+allow|allowed us use|allowed us to use|allow 和 let 的結構不同，allow 後要保留 to。|老師允許我們/在課堂上使用字典。|Our teacher allowed us/to use dictionaries in class.|We were allowed by our teacher to use dictionaries in class.
+help|helps me to finding|helps me find|help 的受詞後可以接 find 或 to find。|這張地圖/幫助我找到回家的路。|This map/helps me find my way home.|With the help of this map, I can find my way home.
+keep|keeps us warmly|keeps us warm|warm 描述我們的狀態，這裡用形容詞。|這條毯子/讓我們在夜裡保持溫暖。|This blanket/keeps us warm at night.|We stay warm at night thanks to this blanket.
+find|find difficult to|find it difficult to|it 暫代真正的受詞 to fall asleep。|我覺得/在火車上入睡很困難。|I find it/difficult to fall asleep on trains.|It is hard for me to fall asleep on trains.
+prevent|from leave|from leaving|prevent 後說明阻止誰，再接 from 和動名詞。|大雨/使我們無法離開。|The heavy rain/prevented us from leaving.|We could not leave because of the heavy rain.
+ask|asked me arrive|asked me to arrive|ask 後先放被要求的人，再用 to 引出動作。|她請我/早十分鐘到。|She asked me/to arrive ten minutes early.|She asked that I arrive ten minutes early.
+suggest|suggested us to leave|suggested that we leave|suggest 後可用 that 子句說明誰要出發，leave 用原形。|他建議/我們早點出發。|He suggested/that we leave early.|He suggested that we set out early.
+avoid|avoid to use|avoid using|avoid 的受詞是使用手機這個動作，用 using。|我們應避免/在用餐時使用手機。|We should avoid/using our phones during meals.|We should refrain from using our phones at mealtimes.
+remember|remember to bringing|remember to bring|還沒做的事用 remember to 加原形動詞。|請記得/明天帶你的學生證。|Please remember/to bring your student ID tomorrow.|Do not forget to bring your student ID tomorrow.
+stop|stopped talk|stopped talking|原本正在說話，後來沒有繼續。stop to talk 則是停下來去說話。|老師一走進教室，/我們就停止說話。|As soon as the teacher entered the classroom,/we stopped talking.|We fell silent the moment the teacher walked into the classroom.
+promise|promised return|promised to return|由承諾的人親自去做，用 promise to 加動詞。|我答應/星期五還書。|I promised/to return the book on Friday.|I gave my word that I would return the book on Friday.
+borrow|borrowed a pen to|borrowed a pen from|筆從別人手上借來，來源用 from。改用 lend 時，出借者作主詞。|我/向同學借了一支筆。|I/borrowed a pen from a classmate.|A classmate lent me a pen.
+spend|spent an hour to read|spent an hour reading|時間放在 spent 後，再以 reading 表示進行的活動。|我昨天花了一個小時/讀這篇文章。|Yesterday I spent an hour/reading this article.|It took me an hour to read this article yesterday.
+take|it takes me ten minutes walking|it takes me ten minutes to walk|It takes 後先交代人和所需時間，再用不定詞說明做什麼。|我每天要花十分鐘/走路去車站。|Every day it takes me ten minutes/to walk to the station.|I spend ten minutes each day walking to the station.
+used|am used to get up|am used to getting up|這裡說已經習慣，to 是介系詞，後面要用 getting。|我已經習慣/每天早起。|I am used to/getting up early every day.|I have grown accustomed to rising early every day.
+with|With the sun seting|With the sun setting|太陽正在下山，補語用主動分詞。set 要先重複 t。|夕陽西下時，/我們動身回家了。|With the sun setting,/we headed home.|As the sun was setting, we set off for home.
+without|without say|without saying|without 後接動作時，say 改成 saying。|他離開了房間，/沒有說再見。|He left the room/without saying goodbye.|He walked out of the room without a word of farewell.
+instead|instead of buy|instead of buying|of 後接動名詞，買新車是沒有選擇的做法。|我修好了舊腳踏車，/沒有另買一輛新的。|I fixed my old bike/instead of buying a new one.|Rather than buy a new bicycle, I repaired my old one.
+besides|In addition to play|In addition to playing|to 在這裡是介系詞。換成 besides 也要接 playing。|除了彈鋼琴，/她也唱歌。|In addition to playing the piano,/she also sings.|Besides playing the piano, she sings.
+worth|worth to visit|worth visiting|主詞是被參觀的地方，worth 後仍用 visiting。|這座博物館/值得再去一次。|This museum/is worth visiting again.|It is worthwhile to visit this museum again.
+difficulty|difficulty to understand|difficulty understanding|difficulty 後可以接 understanding，或加上介系詞 in。|我很難/聽懂他說的話。|I have difficulty/understanding what he says.|I find it hard to understand him.
+enough|enough old|old enough|enough 修飾年紀，放在 old 之後。|他年紀已經夠大，/可以自己旅行了。|He is old enough/to travel alone.|He is now old enough to travel on his own.
+willing|is willing help|is willing to help|willing 是形容詞，下一個動作由 to 引出。|她願意/幫助有需要的人。|She is willing/to help people in need.|She is ready to lend a hand to those in need.
+able|able solve|able to solve|表達這次成功做到，用 was able to 或 managed to。|我終於能夠/獨自解決這個問題了。|I was finally able/to solve this problem on my own.|I finally managed to solve this problem by myself.
+remind|reminds me to my childhood|reminds me of my childhood|被勾起的是一段回憶，接 of 加名詞。|這首歌/讓我想起童年。|This song/reminds me of my childhood.|This song brings back memories of my childhood.
+surprise|To my surprised|To my surprise|my 後放名詞 surprise。若改以人為主詞，才用 was surprised。|令我驚訝的是，/每個人都準時到了。|To my surprise,/everyone arrived on time.|What surprised me was that everyone arrived on time.
+expect|expect the train arrive|expect the train to arrive|預期到站的主體是火車，the train 後面接 to arrive。|我們預計/火車會在六點抵達。|We expect/the train to arrive at six.|We expect that the train will arrive at six.
+notice|noticed him to put|noticed him put|看到完整動作，him 後直接用 put。要強調過程也能改用 putting。|我注意到他/把鑰匙放進了口袋。|I noticed him/put the key in his pocket.|I noticed that he put the key into his pocket.
+modal|should to check|should check|should 已表達建議，check 不需加 to。|我們應該/在分享消息前查證來源。|We should/check the source before sharing the news.|Before passing on the news, we should verify its source.
+noLonger|He no longer live|He no longer lives|no longer 接在主詞和一般動詞之間，現在式 lives 要帶 s。|他不再/住在這裡了。|He no longer/lives here.|He does not live here anymore.
+best|had better to leave|had better leave|had better 整組表建議，後面接原形 leave。|我們最好/現在就出發。|We had better/leave now.|It would be best for us to set off now.
+by|by turn off|by turning off|by 引出節電的方法，後面的 turn 要用動名詞。|我們可以省電，/做法是關掉不用的燈。|We can save electricity/by turning off lights we do not need.|By switching off unnecessary lights, we can save electricity.
+there|There is three|There are three|後面明確有三本書，正式寫作用 are。|有三本書/在桌上。|There are three books/on the table.|Three books are on the table.
+lie|lays in|lies in|「在於」用 lie in，主詞 value 是單數。lay 通常還要有受詞。|這本書的價值/在於它的實例。|The value of this book/lies in its examples.|The examples in this book are what make it valuable.
+imperative|Hurries up|Hurry up|祈使句省略主詞 you，開頭用原形動詞。|快一點，/否則你會錯過公車。|Hurry up,/or you will miss the bus.|Unless you hurry, you will miss the bus.
+form|english|English|語言名稱要大寫開頭字母，句尾記得用英文句點。|我和妹妹/每天一起練習說英語。|My younger sister and I/practice speaking English together every day.|Every day, my younger sister and I practice our spoken English together.
+article|a hour|an hour|hour 的 h 不發音，第一個音是母音。|我們等了一個小時/才上了公車。|We waited for an hour/before we got on the bus.|An hour passed before we could board the bus.
+spell|recieved|received|注意 receive 中 c 後面是 ei，過去式在字尾加 d。|我昨天收到/一封朋友寄來的信。|Yesterday I received/a letter from a friend.|A letter from a friend reached me yesterday.
+strategy|The boy near the window my|The boy near the window is my|near the window 只修飾男孩，還需要 is 才能連接主詞和補語。|那扇窗邊的男孩/是我的同學。|The boy near the window/is my classmate.|The boy by the window is a classmate of mine.
+mixed|would have be|would be|當初的選擇是假想過去，現在的結果要配合 now。|如果我那時早點出發，/現在就已經到家了。|If I had left earlier,/I would be home by now.|Had I set out earlier, I would be home by now.
+divide|divided us to|divided us into|結果分成幾組用 into，若補充分組依據可用 according to。|老師將我們/分成四組。|The teacher divided us/into four groups.|We were split into four groups by the teacher.
+respect|show respect of|show respect for|名詞 respect 常和 for 搭配。動詞 respect 則直接接對象。|我們應該/尊重不同的意見。|We should/show respect for different opinions.|We should respect views that differ from our own.
+progress|made great progresses|made great progress|進步程度用 great 表示，progress 不加複數字尾。|她這學期/英文已經進步很多。|This semester,/she has made great progress in English.|Her English has improved considerably this semester.
+sight|saw him to cross|saw him cross|看到整個過程可用 cross。改成被動，就要恢復 to。|我看見他/穿越馬路。|I saw him/cross the street.|I saw him go across the street.
+cause|can lead serious|can lead to serious|lead 表示導致時接 to 再接結果，改用 cause 時直接接結果。|大雨/可能造成嚴重的水災。|Heavy rain/can lead to serious flooding.|Serious flooding can result from heavy rain.
+unless|Unless you will leave|Unless you leave|unless 引導未來條件用現在式，離開是趕上公車的必要條件。|除非你現在出門，/否則你會錯過公車。|Unless you leave now,/you will miss the bus.|You will miss the bus if you do not leave now.
+progressive|is become|is becoming|正在變長的過程用進行式。become 去 e 再加 ing。|隊伍/正變得越來越長。|The line/is becoming longer and longer.|The queue is steadily growing longer.
+degree|extreme important|extremely important|important 是形容詞，前面用副詞 extremely 修飾。|對我而言，/這次機會極為重要。|To me,/this opportunity is extremely important.|This opportunity is of great importance to me.
+sequence|one by ones|one by one|每個人接著前一位進場，用 one by one 表示先後順序。|學生們/逐一進入教室。|The students/entered the classroom one by one.|One after another, the students walked into the classroom.

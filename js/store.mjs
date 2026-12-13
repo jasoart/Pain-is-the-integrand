@@ -3,17 +3,56 @@ const preview=new URLSearchParams(globalThis.location?.search).get('preview');
 const isolated=['320','390','430'].includes(preview);
 const storage=()=>isolated?sessionStorage:localStorage;
 export const prefix='yixi.translation.v1.'+(isolated?'test.'+preview+'.':'');
+const directory=prefix+'profiles';
+// Existing unprefixed records belong to the original learner. Profile IDs,
+// not nicknames, form storage keys. Keep each open tab bound to its learner.
+const original={id:'main',name:'我的帳號'};
+let accounts=[original],current=original;
+try{
+  const data=JSON.parse(storage().getItem(directory)||'null');
+  if(Array.isArray(data?.list)){
+    const seen=new Set();
+    const list=data.list.filter(p=>p&&/^(main|p[a-z0-9]{8,40})$/.test(p.id)&&typeof p.id==='string'&&
+      typeof p.name==='string'&&p.name.trim()&&p.name.length<=24&&!seen.has(p.id)&&seen.add(p.id));
+    if(seen.has('main'))accounts=list;
+    current=accounts.find(p=>p.id===data.active)||accounts[0];
+  }
+}catch{/* Private browsing may deny storage. */}
+export const profile=()=>({...current});
+export const profiles=()=>accounts.map(p=>({...p}));
+const keyFor=key=>prefix+(current.id==='main'?'':'profile.'+current.id+'.')+key;
+function writeProfiles(){
+  try{storage().setItem(directory,JSON.stringify({active:current.id,list:accounts}))}
+  catch{onError()}
+}
+export function switchProfile(id){
+  const next=accounts.find(p=>p.id===id);
+  if(!next)return false;
+  current=next;writeProfiles();return true;
+}
+export function nameProfile(value,create=false){
+  const name=String(value).trim().replace(/\s+/g,' ');
+  if(!name||name.length>24)return '請輸入 1～24 個字元的暱稱。';
+  if(accounts.some(p=>(create||p.id!==current.id)&&p.name.toLowerCase()===name.toLowerCase()))return '這個暱稱已在使用。';
+  if(create){
+    const id='p'+crypto.randomUUID().replaceAll('-','');
+    current={id,name};accounts.push(current);
+  }else current.name=name;
+  writeProfiles();return '';
+}
 let onError=()=>{};
 export function warnStorage(fn){ onError=fn }
 const tmp=new Map();
 export function read(key,fallback) {
-  if(tmp.has(key))return tmp.get(key);
-  try {return JSON.parse(storage().getItem(prefix+key))??fallback}
+  const address=keyFor(key);
+  if(tmp.has(address))return tmp.get(address);
+  try {return JSON.parse(storage().getItem(address))??fallback}
   catch {onError();return fallback}
 }
 export function save(key,value){
-  tmp.set(key,value);
-  try {storage().setItem(prefix+key,JSON.stringify(value))}
+  const address=keyFor(key);
+  tmp.set(address,value);
+  try {storage().setItem(address,JSON.stringify(value))}
   catch {onError()}
 }
 const clip=(str,n)=>typeof str==='string'?str.slice(0,n):'';
@@ -36,7 +75,7 @@ export function cleanRecords(obj,db) {
       if(!entry||!Array.isArray(entry.a))continue;
       const choices={};
       for(const [key,v] of Object.entries(entry.choices||{})){
-        if(/^[01](z|e\d{1,3}|u(\d|sense|han|polarity|extra|tense))$/.test(key)&&['ok','miss'].includes(v))choices[key]=v;
+        if(/^[01](z|e\d{1,3}|u(\d(?:x[1-9])?|sense|han|polarity|extra|tense))$/.test(key)&&['ok','miss'].includes(v))choices[key]=v;
       }
       const a=answers(entry.a);
       if(!a.some(t=>t.trim()))continue;

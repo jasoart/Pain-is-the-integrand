@@ -1,4 +1,4 @@
-import {matchesExam,examCue} from './exams.mjs';
+import {matchesExam,examCues} from './exams.mjs';
 import {constructions} from './rubric.mjs';
 
 const variants = new Map();
@@ -8,7 +8,10 @@ for(const line of [
   'recognize recognise','realize realise','harbor harbour','meter metre','kilometer kilometre','practice practise','program programme',
   'travelers travellers','canceled cancelled','canceling cancelling','recognized recognised','organized organised',
   'favorable favourable','judgment judgement','defense defence','analyze analyse','realized realised',
-  'honor honour','labour labor','flavor flavour','gray grey','license licence','learned learnt','toward towards'
+  'honor honour','labour labor','flavor flavour','gray grey','license licence','learned learnt','toward towards',
+  'practiced practised','practicing practising','recognizing recognising','organizing organising','digitized digitised',
+  'memorize memorise','summarizing summarising','hospitalized hospitalised','specialize specialise','apologizing apologising',
+  'colored coloured','aging ageing','defenseless defenceless','emphasize emphasise','fulfill fulfil'
 ]) {
   const [a,b]=line.split(' '); variants.set(b,a); variants.set(b+'s',a+'s');
 }
@@ -84,6 +87,17 @@ function edits(s,exact,item) {
   }
   function scan(re,cb) {for(const match of s.matchAll(re))cb(match)}
   if(!exact) {
+    // The authored contrast belongs to this exercise and meaning only. Never
+    // search for short fragments such as "take" as errors in free translation.
+    if(item.practice){
+      const {bad,fix,why}=item.lesson.contrast;
+      const wrong=item.basic.replace(fix,bad);
+      if(s===wrong||s+'.'===wrong){
+        const tag=item.lesson.id;
+        const code=tag==='form'?'C3':tag==='spell'?'S1':'G1';
+        add(item.basic.indexOf(fix),bad,fix,code,tag,why);
+      }
+    }
     constructions(item,scan,add);
     scan(/\b(can|could|would|will|might|should|may|must|shall)(?:\s+not|n['’]t)?\s+to(?=\s+[a-z])/gi,m=>
       add(m.index,m[0],m[0].replace(/\s+to$/i,''),'V1','modal','情態助動詞後面直接接原形動詞。',m[1].toLowerCase()+' to'));
@@ -175,16 +189,25 @@ function closeVariant(answer, references){
     let start=0,end=0;
     while(start<a.length && start<b.length && a[start]===b[start])start++;
     while(end<a.length-start&&end<b.length-start&&a[a.length-1-end]===b[b.length-1-end])end++;
-    if(start+end<6 || Math.max(a.length,b.length)-start-end>3)continue;
-    const span=t=>t.slice(start,t.length-end).join(' ')||'（省略）';
-    return {desc:'核對「'+span(a)+'」',detail:version+'在這裡用「'+span(b)+'」。若意思和文法都正確，可以保留你的用法。'};
+    if(start+end<Math.min(6,b.length-1) || Math.max(a.length,b.length)-start-end>4)continue;
+    const span=t=>t.slice(start,t.length-end).join(' ');
+    const written=span(a),expected=span(b);
+    if(!written&&!expected)continue;
+    const location=start?'「'+a[start-1]+'」後':'句首';
+    const how=/^(?:every|all|each|only|both|even|always|often|still|already|first|also|again|nearly|almost|more|less|most|just)\b/.test(expected)
+      ?'檢查範圍、次數或程度有沒有改變。'
+      :/^(?:can|should|could|may|must|might|will|would)$/.test(expected)?'檢查能力、意願或可能性的語氣。'
+      :/^(?:was|were|is|are|have|had|has|did|been)\b/.test(expected)?'核對時間、主詞和主被動關係。':'檢查這個位置的語意和文法。';
+    return {desc:'核對'+location+(written?'的「'+written+'」':'是否漏譯'),
+      detail:version+(expected?'在這裡用「'+expected+'」。':'這裡沒有額外用字。')+how+'達意且合乎文法就能保留。'};
   }
 }
 function analyze(item,answer,i,choices,seen) {
   const text=answer.trim().slice(0,700);
   const base=cleanSentence(item.basic), adv=cleanSentence(item.advanced);
   const raw=cleanSentence(text);
-  const matches=t=>t===base || t===adv || matchesExam(item,t);
+  const alt=item.alternative&&cleanSentence(item.alternative.sentence);
+  const matches=t=>t===base || t===adv || t===alt || matchesExam(item,t);
   const match=matches(raw);
   const list=text?edits(text,match,item):[];
   const marks=list.map((e,j)=>{
@@ -210,11 +233,11 @@ function analyze(item,answer,i,choices,seen) {
   }
   const has=token=>[...forms(token)].some(form=>vocab.has(form));
   const found=[], checks=[];
-  function ask(id,desc,detail,coverage=0,focusTag) {
+  function ask(id,desc,detail,coverage=0,focusTag,chunk) {
     const key=i+'u'+id;
     const code=({sense:'M2',polarity:'M3',han:'M4',tense:'T3',extra:'M5'})[id]||'M1';
     const tag=focusTag||({polarity:'contrast',han:'strategy',tense:'perfect',extra:'form'})[id]||item.lesson.id;
-    checks.push({id:key,code,tag,desc,detail,coverage,state:choices[key]||'',cost:choices[key]==='miss'?.5:0});
+    checks.push({id:key,code,tag,desc,detail,chunk,coverage,state:choices[key]||'',cost:choices[key]==='miss'?.5:0});
   }
   if(text) {
     item.parts.forEach((part,k)=>{
@@ -222,10 +245,10 @@ function analyze(item,answer,i,choices,seen) {
       const matching=important.filter(has);
       const label=item.chunks[k].replace(/[，。]$/,'');
       const coverage=matching.length/Math.max(1,important.length);
-      const cue=!same&&item.year&&coverage>=.5&&examCue(item,k,stable);
-      if(cue)ask(k,cue.desc,cue.detail,coverage,cue.tag);
+      const cues=!same&&item.year&&coverage>=.5?examCues(item,k,stable):[];
+      if(cues.length)for(const c of cues)ask(c.slot?k+'x'+c.slot:k,c.desc,c.detail,coverage,c.tag,k);
       else if(same||coverage>=.65)found.push(label);
-      else ask(k,label,part,coverage);
+      else ask(k,label,part,coverage,undefined,k);
     });
     if(!same){
       const neg=t=>/\b(?:not|never|no|without|neither|nor|nothing|nobody)\b/.test(t);
@@ -240,7 +263,9 @@ function analyze(item,answer,i,choices,seen) {
         ask('extra','額外符號','確認句子裡沒有誤植的符號或其他文字。');
       }
       if(!checks.length){
-        const contrast=closeVariant(stable,[['穩健版',base],['進階版',adv]]);
+        const versions=[['穩健版',base],['進階版',adv]];
+        if(alt)versions.push(['替換譯法',alt]);
+        const contrast=closeVariant(stable,versions);
         ask('sense',contrast?.desc||'整句語意、時態與語序',contrast?.detail||'關鍵字相符，請核對主詞、動作和時間。字詞相符無法保證整句正確。');
       }
     }
@@ -260,13 +285,19 @@ function analyze(item,answer,i,choices,seen) {
   }
   const score=zero ? 0 : (!text || missing) ? null : Math.max(0,4-deduction);
   const used=marks.filter(m=>!m.waived);
-  return {text,found,checks,zero,marks,minimal,score,missing,same,deduction:zero?4:deduction, tags:[...used.map(e=>e.tag),item.lesson.id]};
+  // Point to words the student actually wrote, even if another clause is pending.
+  const hit=item.parts.map((s,k)=>[s,k]).filter(([s])=>words(s).length>=2&&text.includes(s))
+    .sort((a,b)=>b[0].length-a[0].length)[0];
+  const strength=zero?'':alt&&raw===alt&&text.includes(item.alternative.to)?'你用「'+item.alternative.to+'」表達「'+item.alternative.from+'」，這裡可以互換。'
+    :hit?'你寫的「'+hit[0]+'」對應「'+item.chunks[hit[1]].replace(/[，。]$/,'')+'」。'
+    :same&&!marks.length?'這句保留了原意，句型也符合可接受的譯法。':'';
+  return {text,found,checks,zero,marks,minimal,score,missing,same,strength,deduction:zero?4:deduction, tags:[...used.map(e=>e.tag),item.lesson.id]};
 }
 
 // Do not diagnose missing punctuation or the word still being typed.
 export function liveIssue(item,input){
   const s=input.trimStart().slice(0,700);
-  if(!s||s===item.basic||s===item.advanced)return null;
+  if(!s||s===item.basic||s===item.advanced||s===item.alternative?.sentence)return null;
   return edits(s,false,item).find(e=>e.code!=='P2'&&e.pos+e.orig.length<s.length)||null;
 }
 

@@ -1,64 +1,73 @@
-import {readChoice} from './data.mjs';
-import {readReview} from './inference.mjs';
-let worker,pending,watchdog,idle,seq=0;
-function refresh(){ai.onChange?.()}
-function release(result){
-  clearTimeout(watchdog);
-  const job=pending;pending=null;
-  if(job)job.resolve(result??job.fallback);
+import {instructions,options,parseResult} from './model.mjs';
+import {reviewRequest} from './inference.mjs';
+
+let root,controller,epoch=0;
+const jobs=new Set();
+const refresh=()=>ai.onChange?.();
+const release=session=>{try{session?.destroy()}catch{/* already destroyed */}};
+function state(phase,message){
+  Object.assign(ai,{phase,message,ready:phase==='ready',running:['checking','loading','ready'].includes(phase)});
+  refresh();
 }
-function stop(reason='已停止。繼續使用輕量模式。'){
-  clearTimeout(idle);release();worker?.terminate();worker=null;seq++;
-  ai.running=false;ai.ready=false;ai.message=reason;refresh();
+function stop(message='已關閉 Gemini Nano，仍可使用教材批改。'){
+  epoch++;
+  controller?.abort();controller=null;
+  for(const job of jobs)job.abort();
+  release(root);root=null;
+  state('off',message);
 }
-function fail(){stop('無法載入或回應逾時，已切回輕量模式。')}
-function rest(){
-  clearTimeout(idle);idle=setTimeout(()=>stop('閒置五分鐘，已釋放模型。'),300000);
-}
-function start(size='0.5'){
+const unsupported='此瀏覽器未提供 Gemini Nano，已使用本機教材批改。可在支援的電腦版 Chrome 開啟。';
+async function start(download=false){
   if(ai.running)return;
-  if(!globalThis.navigator?.gpu || !globalThis.Worker || !globalThis.isSecureContext){
-    ai.message='此環境無法使用 WebGPU 模型。所有題目和基本批改仍可使用。';refresh();return;
+  const api=globalThis.LanguageModel;
+  if(!globalThis.isSecureContext||!api?.availability||!api?.create||
+      /\b(?:Edg|EdgA|OPR)\//.test(globalThis.navigator?.userAgent||'')){
+    state('unsupported',unsupported);return;
   }
+  const id=++epoch;
+  const ctl=controller=new AbortController();
+  const timer=setTimeout(()=>{if(epoch===id)stop('模型準備逾時，請檢查儲存空間與連線。')},download?600000:90000);
   try{
-    worker=new Worker(new URL('./model.mjs',import.meta.url),{type:'module'});
-    ai.running=true;ai.size=size==='1.5'?'1.5':'0.5';ai.message='正在檢查 WebGPU 與模型…';refresh();
-    const instance=worker;
-    worker.onmessage=({data})=>{
-      if(instance!==worker||data.seq!==seq)return;
-      if(data.type==='error')return fail();
-      if(data.type==='unsupported')return stop('裝置缺少 WebGPU 或 shader-f16。仍可使用離線批改。');
-      if(data.type==='progress')ai.message='正在載入模型 '+Math.min(100,Math.max(0,Math.round(data.progress*100)))+'%';
-      if(data.type==='ready'){
-        ai.ready=true;ai.message='Qwen '+ai.size+'B 已就緒，閒置五分鐘後自動停止。';
-        clearTimeout(watchdog);rest();
+    // On an explicit download click, call create in the gesture itself.
+    if(!download){
+      state('checking','正在檢查瀏覽器的本機模型…');
+      const status=await api.availability(options);
+      if(id!==epoch)return;
+      if(status==='downloadable'){
+        state('downloadable','首次使用需下載瀏覽器模型。完成後再次開啟會自動檢查並啟用。');return;
       }
-      if(pending&&data.type===pending.type){
-        release(data.type==='review'?readReview(data.answer,pending.count):readChoice(data.answer,pending.count));
-        rest();
-      }
-      refresh();
-    };
-    worker.onerror=()=>{if(instance===worker)fail()};
-    watchdog=setTimeout(fail,300000);
-    worker.postMessage({type:'load',seq:++seq,size:ai.size});
-  }catch{fail()}
+      if(status!=='available'&&status!=='downloading'){state('unsupported',unsupported);return}
+    }
+    state('loading','正在準備 Gemini Nano…');
+    const session=await api.create({...options,signal:ctl.signal,
+      initialPrompts:[{role:'system',content:instructions}],
+      monitor:m=>m.addEventListener('downloadprogress',event=>{
+        if(epoch===id&&Number.isFinite(event.loaded))state('loading','下載進度 '+Math.round(Math.max(0,Math.min(1,event.loaded))*100)+'%');
+      })});
+    if(id!==epoch){release(session);return}
+    root=session;state('ready','Gemini Nano 已就緒，送出後會逐句核對。');
+  }catch{
+    if(id===epoch)state('downloadable','無法自動開啟，請檢查瀏覽器權限或重新啟用。');
+  }finally{clearTimeout(timer)}
 }
-function request(type,body,count,fallback){
-  if(!ai.ready||pending)return Promise.resolve(fallback);
-  clearTimeout(idle);
-  return new Promise(resolve=>{
-    pending={resolve,type,count,fallback};watchdog=setTimeout(fail,type==='review'?35000:14000);
-    try {worker.postMessage({type,seq:++seq,...body})}catch{fail()}
-  });
-}
-function rank(evidence) {
-  if(!Array.isArray(evidence)||evidence.length<2||evidence.length>3)return Promise.resolve(-1);
-  return request('rank',{evidence},evidence.length,-1);
-}
-function review(payload){
+async function review(payload){
   const n=payload?.focus?.length;
-  if(!Number.isInteger(n)||n<1||n>6)return Promise.resolve(null);
-  return request('review',{payload},n,null);
+  if(!root||!ai.ready||!Number.isInteger(n)||n<1||n>8)return null;
+  const id=epoch,ctl=new AbortController();
+  jobs.add(ctl);
+  let session;
+  const timer=setTimeout(()=>ctl.abort(),30000);
+  const interrupted=new Promise(resolve=>ctl.signal.addEventListener('abort',()=>resolve(null),{once:true}));
+  try{
+    const task=async()=>{
+      const {input,responseConstraint}=reviewRequest(payload);
+      session=await root.clone({signal:ctl.signal});
+      if(ctl.signal.aborted||epoch!==id){release(session);return null}
+      const text=await session.prompt(input,{responseConstraint,signal:ctl.signal});
+      return id===epoch&&!ctl.signal.aborted?parseResult(text,n):null;
+    };
+    return await Promise.race([task(),interrupted]);
+  }catch{return null}
+  finally{clearTimeout(timer);jobs.delete(ctl);release(session)}
 }
-export const ai={ready:false,running:false,message:'尚未載入。',start,stop,rank,review};
+export const ai={phase:'off',ready:false,running:false,message:'尚未檢查裝置。',start,stop,review};

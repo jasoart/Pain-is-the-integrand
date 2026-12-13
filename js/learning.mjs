@@ -15,7 +15,7 @@ export function features(item,part,check){
 }
 export function cleanSamples(data){
   return Array.isArray(data)?data.slice(-limit).filter(s=>
-    typeof s?.key==='string' && /^[a-z]+\d{1,3}\/[01]u(?:[0-9]|sense|polarity|han|tense|extra)$/.test(s.key) &&
+    typeof s?.key==='string' && /^[a-z]+\d{1,3}\/[01]u(?:[0-9](?:x[1-9])?|sense|polarity|han|tense|extra)$/.test(s.key) &&
     (s.y===0||s.y===1) && Array.isArray(s.x)&&s.x.length===initial.length &&
     s.x.every(v=>Number.isFinite(v)&&v>=0&&v<=1)).map(({key,x,y})=>({key,x,y})):[];
 }

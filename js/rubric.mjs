@@ -32,6 +32,27 @@ export function constructions(item, scan, add){
     'on','P4','whether','表示「取決於、依賴」用 depend on 或 rely on。');
   rule(/\b(?:look forward to|in addition to|besides) (see|visit|meet) (?=you|her|him|my|us|them|old)\b/gi,
     m=>m[1]+'ing','V7','besides','這裡後接名詞或動名詞。');
+  // Limit each correction to a construction with a clear reading. Do not
+  // conflate "stop to read" with "stop reading" or "used to" with "be used to".
+  rule(/\b(?:suggest|suggests|suggested) ((?:us|them|me|him|her|you) to) (?=(?:leave|take|go|visit|study|start|use|choose|bring|make|wait|try|do|read|write|divide|vote|join)\b)/gi,
+    m=>'that '+({us:'we',them:'they',me:'I',him:'he',her:'she',you:'you'})[m[1].split(' ')[0].toLowerCase()],
+    'V10','suggest','用 suggest that 加主詞和原形動詞。若不需要指定動作者，也可以直接接動名詞。');
+  rule(/\b(?:allow|allows|allowed|enable|enables|enabled|encourage|encourages|encouraged|asked|reminded) (?:us|them|me|him|her|you|students|visitors) (choose|leave|visit|take|learn|study|ask|use|go|read|join|watch|enter|stay|speak|arrive|bring)\b(?!\s+of\b)/gi,
+    m=>'to '+m[1],'V11','allow','先寫出做事的人，再用 to 加原形動詞說明動作。');
+  rule(/\b(?:had better|would rather)(?: not)? (to (?:go|leave|study|stay|visit|help|buy|see|play|return|take|start|ask|wait|do|try|walk))\b/gi,
+    m=>m[1].slice(3),'V12','best','had better 和 would rather 後面直接接原形動詞。');
+  const toGerund=m=>m[1].slice(3).replace(/^get$/i,'gett').replace(/(?<!e)e$/i,'')+'ing';
+  rule(/\b(?:is|are|was|were) (?:well )?worth (to (?:read|watch|visit|discuss|keep|learn|try|do|see|consider|explore|solve|save|share))\b/gi,
+    toGerund,'V13','worth','worth 後用動名詞。若要接不定詞，可另用 worthwhile。');
+  rule(/\b(?:have|has|had|having) (?:great |some |no )?(?:difficulty|trouble) (to (?:read|understand|remember|find|concentrate|get|learn|use|speak|talk|fall|follow|attend|solve))\b/gi,
+    toGerund,
+    'V14','difficulty','表示做某事有困難可用 have difficulty 加動名詞。');
+  rule(/\b(?:every|each) (students|teachers|persons|schools|days|years|classes|families|cities|children)\b(?!\s*['’])/gi,
+    m=>({children:'child',families:'family',cities:'city',classes:'class'})[m[1].toLowerCase()]||m[1].slice(0,-1),
+    'N5','agreement','every 或 each 直接修飾一個可數名詞時，名詞用單數。');
+  rule(/\b(?:I am|I was|he is|he was|she is|she was|we are|we were|they are|they were) used to (get up|go to school|take the bus|work from home|go to bed)\b/gi,
+    m=>m[1].replace(/^\w+/,v=>v.replace(/^get$/i,'gett').replace(/e$/i,'')+'ing'),
+    'V7','used','表達已經習慣某個動作，用 be used to 加動名詞。');
   if(item.year===115 && item.index===0){
     rule(/\b(?:high school )?english teachers (increase|increased|have increase) the (?:percentage|proportion)\b/gi,
       'have increased','T3','perfect','本題的「已經增加」要表達到現在的改變，複數 teachers 用 have increased。');

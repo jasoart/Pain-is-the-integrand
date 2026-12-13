@@ -2,6 +2,8 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="description" content="練習學測英文中譯英。112～115 年原題、240 組仿擬題、雙版本譯文與錯題複習，在本機完成批改。">
   <meta name="theme-color" content="#f7f8f4">
@@ -20,10 +22,12 @@
         <a href="#bank" data-page="bank"><i data-icon="books"></i>題庫</a>
         <a href="#review" data-page="review"><i data-icon="redo"></i>複習<span id="redot" hidden></span></a>
         <a href="#notes" data-page="notes"><i data-icon="notebook"></i>筆記</a>
+        <a href="#profile" data-page="profile"><i data-icon="chart"></i>個人</a>
       </nav>
       <div class="row utility">
         <button class="quiet" data-do="help" aria-label="使用說明"><i data-icon="help"></i><span>使用說明</span></button>
         <button class="round" data-do="settings" aria-label="設定"><i data-icon="settings"></i></button>
+        <button class="round avatar" data-do="accounts" id="avatar" aria-label="切換本機帳號">我</button>
       </div>
     </div>
   </header>

@@ -1,7 +1,8 @@
 import {examInfo} from './exams.mjs';
 export const topics = { school:'校園教育', tech:'科技創意', local:'在地文化', world:'全球議題', life:'生活與承諾' };
 export const levels = ['基礎','進階','挑戰'];
-export const files = [...Object.keys(topics), 'source', 'exams', 'lessons'];
+const groups = [...Object.keys(topics), 'source', 'exams'];
+export const files = [...groups, 'lessons', 'guides', 'teaching'];
 const lines = t => t.trim().split(/\r?\n/);
 const norm = t => t.toLowerCase().replace(/[\s，。！？、'’\-]/g, '');
 const searchTerms={
@@ -30,7 +31,26 @@ export function compile(raw) {
     if(!lessons.has(id) || chunks.length !== parts.length) throw new Error('教材格式錯誤 '+zh);
     return {zh:chunks.join(''), basic:parts.join(' '), parts, chunks, advanced, lesson:lessons.get(id)};
   }
-  for (const key of files.filter(k=>k!=='lessons')) {
+  // Keep teaching examples outside the numbered sets and the learner's history.
+  for(const line of lines(raw.guides)){
+    const [id,bad,fix,why,zh,en,advanced,...extra]=line.split('|');
+    const lesson=lessons.get(id);
+    if(!lesson||lesson.drill||extra.length||!bad||!fix||!why||!advanced||bad===fix)throw Error('考點補充格式錯誤 '+id);
+    const example=parse([zh,en,advanced,id].join('|'));
+    const start=example.basic.indexOf(fix);
+    if(start<0||start!==example.basic.lastIndexOf(fix))throw Error('例句無法對齊 '+id);
+    lesson.contrast={bad,fix,why};
+    // A shallow copy avoids a circular lesson → exercise → lesson structure.
+    lesson.drill={...example,lesson:{...lesson},practice:true};
+  }
+  if([...lessons.values()].some(l=>!l.drill))throw Error('缺少單句練習');
+  const teaching=new Map();
+  for(const line of lines(raw.teaching)){
+    const [id,a,b,first,second,...extra]=line.split('|');
+    if(!a||!b||!first||!second||extra.length||teaching.has(id))throw Error('解題資料格式錯誤 '+id);
+    teaching.set(id,{phrases:[a,b],notes:[first,second]});
+  }
+  for (const key of groups) {
     const data = lines(raw[key]);
     if(data.length%3)throw new Error('題組缺行 '+key);
     for (let i=0; i<data.length; i+=3) {
@@ -39,20 +59,32 @@ export function compile(raw) {
       const q={id:actual?'exam'+year:key+n,title,source,topic,year:Number(year),
         level:actual?'歷屆':levels[source?1:Math.floor(n%24/8)],
         items:[parse(data[i+1]),parse(data[i+2])]};
+      // A substitution is approved only within this one complete sentence.
+      q.items.forEach((item,j)=>{
+        const guide=teaching.get(q.id);
+        const [from,to,...extra]=(guide?.phrases[j]||'').split('>');
+        const pos=item.basic.indexOf(from);
+        if(!from||!to||extra.length||pos<0||pos!==item.basic.lastIndexOf(from)||from===to||
+          /[a-z]/i.test(item.basic.charAt(pos-1)+item.basic.charAt(pos+from.length)))throw Error('替換未對齊 '+q.id+' '+j);
+        item.alternative={from,to,sentence:item.basic.replace(from,()=>to)};
+        item.note=guide.notes[j];
+      });
+      teaching.delete(q.id);
       if(actual){
         q.exam=examInfo(q.year);
-        q.items.forEach((item,index)=>Object.assign(item,{year:q.year,index,note:q.exam.notes[index]}));
+        q.items.forEach((item,index)=>Object.assign(item,{year:q.year,index}));
       }
       q.kind=source?'source':actual?'exam':'mock';
       q.label=source?'原檔示例':actual?year+' 學測原題':'仿擬題';
       q.search = norm([q.title,topics[q.topic],q.level,q.label,actual?'歷屆原題 '+year+'學年度':'',
-        ...q.items.flatMap(x=>[x.zh,x.basic,x.advanced,x.lesson.title,x.lesson.rule,x.note||'',searchTerms[x.lesson.id]||''])].join(' '));
+        ...q.items.flatMap(x=>[x.zh,x.basic,x.advanced,x.alternative.to,x.lesson.title,x.lesson.rule,x.note||'',searchTerms[x.lesson.id]||''])].join(' '));
       // Keep the original 120 mock pairs and two source examples at #001–122.
       const order=n*5+Object.keys(topics).indexOf(topic);
       q.no=1+(source?120+n:actual?122+n:order<120?order:order+2+examCount);
       sets.push(q);
     }
   }
+  if(teaching.size)throw Error('解題資料題號不存在');
   sets.sort((a,b)=>a.no-b.no);
   return {sets, lessons, byId:new Map(sets.map(q=>[q.id,q]))};
 }
@@ -122,8 +154,4 @@ export function createIndex(docs) {
 }
 export function indexSearch(docs){
   const index=createIndex(docs);index.build();return index.search;
-}
-export function readChoice(value,n) {
-  const text=String(value).trim();
-  return /^[1-3]$/.test(text) && +text<=n ? +text-1 : -1;
 }

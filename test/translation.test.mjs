@@ -4,7 +4,8 @@ import {readFileSync} from 'node:fs';
 import {compile,files,filterSets,topics} from '../js/data.mjs';
 import {grade,liveIssue} from '../js/grade.mjs';
 import {cleanSamples,fit,feedback,prioritize} from '../js/learning.mjs';
-import {reviewInput,readReview,reviewRequest} from '../js/inference.mjs';
+import {reviewInput,reviewRequest} from '../js/inference.mjs';
+import {parseResult as readReview,instructions,options} from '../js/model.mjs';
 import {analysis,examStrip,references} from '../js/feedback.mjs';
 import {cleanRecords} from '../js/store.mjs';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
@@ -145,18 +146,18 @@ test('constrained AI input excludes unrelated fields, untrusted output never cha
   const input=reviewInput({...q.items[0],private:'not included'},r.parts[0]);
   assert.ok(input);
   const req=reviewRequest(input.payload);
-  assert.equal(req.temperature,0);
-  assert.equal(req.response_format.type,'grammar');
-  assert.equal(req.response_format.grammar.split('[0-4]').length-1,input.ids.length);
+  assert.equal(options.samplingMode,'most-predictable');
+  assert.equal(req.responseConstraint.additionalProperties,false);
+  assert.equal(req.responseConstraint.required.length,input.ids.length);
   assert.doesNotMatch(JSON.stringify(req),/not included/);
-  assert.doesNotMatch(req.messages[0].content,/previous messages/);
-  assert.equal(JSON.parse(req.messages[1].content).translation,r.parts[0].minimal);
+  assert.doesNotMatch(instructions,/previous messages/);
+  assert.equal(JSON.parse(req.input).answer,r.parts[0].minimal);
   for(const a of ['<img src=x>','0.5','8','1\n2','03x','０１２','1234',null,123,false,{}])assert.equal(readReview(a,3),null);
-  assert.deepEqual(readReview(' 01234 ',5),[0,1,2,3,4]);
+  assert.deepEqual(readReview(' {"c0":0,"c1":1,"c2":2,"c3":3,"c4":4} ',5),[0,1,2,3,4]);
   assert.equal(readReview('',0),null);
   assert.equal(r.score,null);
   assert.equal(reviewInput(q.items[1],r.parts[1]),null);
-  assert.equal(reviewInput(q.items[0],{...r.parts[0],minimal:'a'.repeat(401)}),null);
+  assert.equal(reviewInput(q.items[0],{...r.parts[0],minimal:'a'.repeat(701)}),null);
 });
 test('review and reference HTML keeps student text escaped and exposes the correct official links',()=>{
   const r=grade(q,['<img src=x> "Hello".',basic(q)[1]]);
@@ -183,44 +184,54 @@ test('cache manifest includes every imported local module',()=>{
       assert.ok(sw.includes("'js/"+dep+"'"),dep);
   }
 });
-test('worker contract rejects invalid digits, ignores stale replies and releases pending jobs',async t=>{
+test('Nano checks eligibility once, waits for a first gesture and isolates every review',async t=>{
   const previous=Object.getOwnPropertyDescriptors(globalThis);
-  let worker;
-  class MockWorker{
-    constructor(){worker=this}
-    postMessage(msg){this.last=msg}
-    terminate(){this.dead=true}
-    reply(data){this.onmessage({data:{seq:this.last.seq,...data}})}
-  }
-  for(const [key,value] of Object.entries({Worker:MockWorker,isSecureContext:true,navigator:{gpu:{}}})){
+  let status='downloadable',created=0,destroyed=0,finish;
+  const payload={examples:['Try running.','Go for a run.'],translation:'Try jogging.',focus:[{code:'M2'},{example:'running'}]};
+  const api={
+    availability:async opts=>{assert.deepEqual(opts,options);return status},
+    async create(opts){
+      created++;
+      assert.equal(opts.initialPrompts[0].content,instructions);
+      opts.monitor({addEventListener:(k,fn)=>fn({loaded:.6})});
+      return {destroy(){},async clone(){
+        return {destroy(){destroyed++},prompt:(input,{responseConstraint})=>{
+          assert.equal(JSON.parse(input).answer,payload.translation);
+          assert.deepEqual(responseConstraint.required,['c0','c1']);
+          return new Promise(resolve=>{finish=resolve});
+        }};
+      }};
+    }
+  };
+  for(const [key,value] of Object.entries({LanguageModel:api,isSecureContext:true})){
     Object.defineProperty(globalThis,key,{configurable:true,value});
     t.after(()=>{if(previous[key])Object.defineProperty(globalThis,key,previous[key]);else delete globalThis[key]});
   }
   const {ai}=await import('../js/coach.mjs?isolated');
   t.after(()=>ai.stop());
-  ai.start('1.5');assert.equal(worker.last.size,'1.5');
-  worker.reply({type:'ready'});assert.ok(ai.ready);
-  const payload={focus:['時間','動作']};
-  const p=ai.review(payload);
-  worker.reply({type:'review',seq:worker.last.seq-1,answer:'01'});
-  worker.reply({type:'review',answer:'12'});
-  assert.deepEqual(await p,[1,2]);
+  await ai.start();assert.equal(created,0);assert.equal(ai.phase,'downloadable');
+  await ai.start(true);assert.ok(ai.ready);assert.equal(created,1);
+  await ai.start();assert.equal(created,1);
+  const pending=ai.review(payload);
+  await Promise.resolve();finish('{"c0":1,"c1":2}');
+  assert.deepEqual(await pending,[1,2]);assert.equal(destroyed,1);
   const invalid=ai.review(payload);
-  worker.reply({type:'review',answer:'give 8/8'});
-  assert.equal(await invalid,null);
-  const promise=ai.review(payload);
-  ai.stop();assert.equal(await promise,null);assert.ok(worker.dead);
-  ai.start();worker.reply({type:'unsupported'});
-  assert.equal(ai.running,false);
-  assert.equal(await ai.review(payload),null);
-  ai.start();worker.reply({type:'ready'});
-  const original=globalThis.setTimeout;
-  let timeout;
+  await Promise.resolve();finish('give 8/8');
+  assert.equal(await invalid,null);assert.equal(destroyed,2);
+  const stale=ai.review(payload);
+  await Promise.resolve();ai.stop();assert.equal(await stale,null);
+  finish('{"c0":1,"c1":1}');
+  assert.equal(ai.ready,false);assert.equal(destroyed,3);
+  status='unavailable';await ai.start();
+  assert.equal(ai.running,false);assert.equal(await ai.review(payload),null);
+  status='available';await ai.start();assert.ok(ai.ready);assert.equal(created,2);
+  const old=globalThis.setTimeout;let timeout;
   try{
-    globalThis.setTimeout=(fn,ms)=>{assert.equal(ms,35000);timeout=fn};
+    globalThis.setTimeout=(fn,ms)=>{assert.equal(ms,30000);timeout=fn};
     const waiting=ai.review(payload);
-    timeout();assert.equal(await waiting,null);assert.equal(ai.ready,false);
-  }finally{globalThis.setTimeout=original}
+    await Promise.resolve();timeout();assert.equal(await waiting,null);
+    assert.ok(ai.ready);assert.equal(destroyed,4);
+  }finally{globalThis.setTimeout=old}
 });
 
 test('live assistance defers an unfinished word and never gives a premature punctuation reminder',()=>{

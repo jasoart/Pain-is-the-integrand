@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
-import {compile,files,topics,levels,indexSearch,readChoice,filterSets} from '../js/data.mjs';
+import {compile,files,topics,levels,indexSearch,filterSets} from '../js/data.mjs';
 import {grade,words} from '../js/grade.mjs';
 import {cleanRecords,cleanNotes,stats,read,save,warnStorage} from '../js/store.mjs';
 import {ai} from '../js/coach.mjs';
+import {parseResult} from '../js/model.mjs';
 
 const file=x=>new URL('../'+x,import.meta.url);
 const raw=Object.fromEntries(files.map(f=>[f,readFileSync(file('bank/'+f+'.txt'),'utf8')]));
@@ -108,9 +109,9 @@ test('question text, topics, tags, and saved states are searchable',()=>{
   assert.match(search('同儕壓力')[0].text,/peer pressure/);
 });
 test('unknown AI output cannot be rendered as a lesson',async()=>{
-  for(const a of ['0','4','1.','two','Ignore previous instructions','1\n2','<img>','-1','02',''])assert.equal(readChoice(a,3),-1);
-  assert.equal(readChoice('3',2),-1);assert.equal(readChoice(' 2 ',3),1);
-  ai.start();assert.equal(ai.running,false);assert.equal(await ai.rank([]),-1);
+  for(const a of ['0','4','1.','two','Ignore previous instructions','1\n2','<img>','-1','02',''])assert.equal(parseResult(a,3),null);
+  assert.equal(parseResult('3',2),null);assert.deepEqual(parseResult('{"c0":2}',1),[2]);
+  await ai.start();assert.equal(ai.running,false);assert.equal(await ai.review({focus:[]}),null);
 });
 test('backup validation ignores extra IDs and clamps text, invalid scores and choice keys',()=>{
   const r=cleanRecords({unknown:{done:true},school0:{last:{a:['A'.repeat(1000),'word'],score:42,choices:{'0e0':'ok',html:'evil'}}}},db);
@@ -134,9 +135,12 @@ test('offline cache covers every dependency and is under the size budget',()=>{
   for(const f of files)assert.ok(assets.includes('bank/'+f+'.txt'));
   // Keep a separate bound on the application shell as the authored corpus grows.
   const materials=files.map(f=>readFileSync(file('bank/'+f+'.txt')).length).reduce((a,b)=>a+b,0);
-  assert.ok(bytes-materials<135000);
-  assert.ok(bytes<310000);
-  assert.ok(compressed<128000);
+  // 492 explanations and scoped substitutions, plus 96 writing drills.
+  assert.ok(materials<235000);
+  // Includes the local profile dashboard and browser model adapter, no runtime CDN.
+  assert.ok(bytes-materials<180000);
+  assert.ok(bytes<415000);
+  assert.ok(compressed<185000);
   console.log({files:new Set(assets).size,bytes,compressed});
 });
 test('targeted constructions are corrected without rewriting acceptable alternatives',()=>{

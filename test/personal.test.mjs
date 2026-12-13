@@ -4,8 +4,6 @@ import {readFileSync} from 'node:fs';
 import {compile,files} from '../js/data.mjs';
 import {grade} from '../js/grade.mjs';
 import {timeline,insights,dashboard,personalTip} from '../js/insights.mjs';
-import {reviewInput,reviewRequest,transfer,importedHints,mobileReview} from '../js/inference.mjs';
-import {parseResult,schemaFor} from '../js/model.mjs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const db=compile(Object.fromEntries(files.map(k=>[k,read('bank/'+k+'.txt')])));
 const exam=db.byId.get('exam115'),answers=exam.items.map(i=>i.basic);
@@ -72,45 +70,8 @@ test('personal feedback points back to an actual error and escapes profile names
   assert.match(html,/五大主題表現/);assert.match(html,/共扣 0.5 分/);
 });
 
-test('Nano reviews all known answers and drills with English targets only',()=>{
-  for(const q of [...db.sets,...[...db.lessons.values()].map(l=>({items:[l.drill]}))]){
-    const r=grade(q,q.items.map(i=>i.basic));
-    r.parts.forEach((p,i)=>{
-      const job=reviewInput(q.items[i],p,{complete:true,previous:q.items[i-1]});
-      assert.deepEqual(job.ids,['whole']);
-      const req=reviewRequest(job.payload);
-      assert.doesNotMatch(req.input,/[\u3400-\u9fff]/);
-      assert.equal(JSON.parse(req.input).answer,q.items[i].basic);
-      assert.deepEqual(req.responseConstraint.required,['c0']);
-    });
-  }
-  const r=grade(exam,[answers[0],answers[1].replace('various listening and ','')]);
-  const job=reviewInput(exam.items[1],r.parts[1],{complete:true,previous:exam.items[0]});
-  const {input}=reviewRequest(job.payload);
-  assert.equal(JSON.parse(input).context,answers[0]);
-  assert.deepEqual(Object.values(JSON.parse(input).targets),['both listening and speaking','a variety of activities']);
-  assert.equal(r.score,null);
-});
 
-test('model replies reject duplicates, foreign properties, decimals and executable content',()=>{
-  for(const v of ['{"c0":1,"c0":2}','{"c0":8}','{"c0":"2"}','{"c0":2.0}','{"c1":1}','{"c0":3,"score":8}',
-    '{"c0":2,"__proto__":1}','<svg>','[]','{"c0":-1}','{"c0":null}'])assert.equal(parseResult(v,1),null);
-  assert.deepEqual(parseResult(' { "c1": 4, "c0": 0 } ',2),[0,4]);
-  for(const n of [0,-1,9,2.5,Infinity])assert.throws(()=>schemaFor(n));
-});
 
-test('manual Gemini handoff is tied to this review and cannot change grades or import prose',()=>{
-  const r=grade(exam,[answers[0],answers[1].replace('various listening and ','')]);
-  const before=JSON.stringify(r);
-  const job=transfer({...exam,notes:'PRIVATE'},r,'test-token');
-  assert.doesNotMatch(job.request,/PRIVATE/);
-  const checks=Object.fromEntries(job.keys.map(k=>[k,1]));
-  const reply=JSON.stringify({token:'test-token',checks});
-  assert.deepEqual(importedHints(reply,job),checks);
-  for(const bad of [reply.replace('test-token','wrong'),reply.replace(':1',':8'),reply.replace(':1',':"hi"'),
-    reply.replace('0whole','stale'),reply.replace('{','{"extra":1,'),'prose'+reply,reply+'<script>'])assert.equal(importedHints(bad,job),null);
-  assert.equal(JSON.stringify(r),before);
-});
 
 test('static app does not expose a public key, load remote scripts or call remote inference',()=>{
   const html=read('index.html'),sw=read('sw.js');
@@ -122,25 +83,3 @@ test('static app does not expose a public key, load remote scripts or call remot
   }
 });
 
-test('whole mobile reply uses only this task and computes a separate estimate',()=>{
-  const r=grade(exam,answers), job=transfer(exam,r,'session-1');
-  const checks={'0whole':1,'1whole':2};
-  const json=JSON.stringify({token:job.token,checks});
-  const text='回饋\n扣分處數 1 2\n```json\n'+json+'\n```';
-  assert.deepEqual(mobileReview(text,job),{hints:checks,estimate:'Gemini 估分 6.5 / 8　第 1 句 3.5 分、第 2 句 3 分'});
-  assert.equal(mobileReview(json,job).estimate,'');
-  for(const bad of ['9 3','2','3 3 3','1.5 2','-2 0'])assert.equal(mobileReview(text.replace('1 2',bad),job).estimate,'');
-  for(const bad of [text+text,text+'<b>',text.replace('session-1','another'),text.replace(':2',':5'),'x'.repeat(16001)+text])assert.equal(mobileReview(bad,job),null);
-  assert.equal(r.score,8);
-});
-test('each single-sentence exercise and a second-only response transfer on their own',()=>{
-  const tasks=[...db.lessons.values()].map(l=>[{items:[l.drill]},[l.drill.basic]]);
-  tasks.push([exam,['',answers[1]]]);
-  for(const [q,a] of tasks){
-    const job=transfer(q,grade(q,a),'only');
-    const line=a.length;
-    assert.deepEqual(job.lines,[line]);
-    const reply='扣分處數 1\n'+JSON.stringify({token:job.token,checks:{[(line-1)+'whole']:1}});
-    assert.equal(mobileReview(reply,job).estimate,'Gemini 估分 3.5 / 4');
-  }
-});

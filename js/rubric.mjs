@@ -12,6 +12,21 @@ export function constructions(item, scan, add){
     m=>m[1].toLowerCase()==='are'?'is':'has','V3','number','數量作主詞時，動詞和 number 一致。');
   rule(/^(?:nowadays,? |today,? |now,? )?(?:more and more )?(?:(?:senior )?high school )?(?:english teachers|teachers|visitors|tourists|residents|politicians) (has|is) (?:already )?(?:increased|made|seen|become|taken|learned|found|changed|started)\b/gi,
     m=>m[1].toLowerCase()==='has'?'have':'are','V3','agreement','主詞為複數，請檢查助動詞的單複數。');
+  // KB01/03 red lines: restrict to contexts with a clear correction.
+  rule(/\b((?:[Tt]here) (?:have|has)) (?=(?:many|several|some|a lot of) (?:people|students|books|reasons|ways|problems)\b)/g,
+    m=>m[1].replace(/(?:have|has)$/,'are'),'STR','there','存在句使用 there be；此處名詞為複數。');
+  rule(/\b(?:I am|we are|they are|he is|she is) (agree|very like)\b/gi,
+    m=>m[1].toLowerCase()==='agree'?'in agreement':'very fond of','STR','strategy','be 動詞後不能直接接另一個主要動詞；改用補語。');
+  rule(/^(?:Although|Though|Even though) [^,.!?]+,\s*(but )(?=\w)/gi,'','STR','although','讓步連接詞與 but 不重疊。');
+  rule(/^Because [^,.!?]+,\s*(so )(?=\w)/gi,'','STR','because','原因子句與 so 不重疊。');
+  rule(/\b(?:many|several|a few) (school|student|teacher|activity|country|problem|reason|disaster|group|book|friend|visitor|child)\b(?=\s+(?:has|have|is|are|can|will|should|may|need|want|in|at|and|or)\b|[.,!?]|$)/gi,
+    m=>m[1].toLowerCase()==='child'?'children':m[1].replace(/y$/i,'ie')+'s','N','few','many、several、a few 後接複數可數名詞。');
+  rule(/\b(?:decide|decides|decided|hope|hopes|hoped|plan|plans|planned|promise|promised|manage|managed) (keep|go|visit|leave|help|study|learn|make|use|take|join|write|buy|choose|solve|protect|reduce|start|finish)\b(?=\s+(?:a|an|the|my|our|their|his|her|some|more|it|them|us)\b|[.!?])/gi,
+    m=>'to '+m[1],'F','purpose','此動詞後若接另一個動作，使用 to 加原形動詞。');
+  rule(/\b(?:encourage|encourages|encouraged|allow|allows|allowed|enable|enables|enabled|remind|reminded) (?:us|them|me|him|her|you|students|people) (express|participate|practice|protect|reduce|improve|explore|keep|help|share|work|study)\b/gi,
+    m=>'to '+m[1],'F','allow','受詞後用 to 加原形動詞。');
+  rule(/\b(?:divide|divides|divided|dividing) (?:the |their )?(?:students|people|members|class) (to|in) (?:several |different |small |three |four |two )?groups\b/gi,'into','P','divide','把整體分成組別使用 divide A into B。');
+  rule(/\b(?:show|shows|showed|demonstrate|demonstrated) (?:their |our |his |her )?respect (of|on) (?=(?:local|the|different|other)\b)/gi,'for','P','respect','展現對某事物的尊重用 respect for。');
   const participle={went:'gone',saw:'seen',wrote:'written',took:'taken',chose:'chosen',gave:'given',grew:'grown',knew:'known',broke:'broken',began:'begun',did:'done'};
   rule(/\b(?:have|has|had) (?:already )?(went|saw|wrote|took|chose|gave|grew|knew|broke|began|did)\b/gi,
     m=>participle[m[1].toLowerCase()],'T2','perfect','完成式用 have、has 或 had 加過去分詞。');

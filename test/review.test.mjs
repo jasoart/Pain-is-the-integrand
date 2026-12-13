@@ -10,9 +10,11 @@ import {cleanSamples,feedback} from '../js/learning.mjs';
 const db=compile(Object.fromEntries(files.map(f=>[f,readFileSync(new URL('../bank/'+f+'.txt',import.meta.url),'utf8')])));
 const q=db.byId.get('exam115');
 const [first,second]=q.items.map(x=>x.basic);
-const teacher='https://chatgpt.com/g/g-1157ba561b13ce378ee74ab5ce9a727b';
+const teacher='https://chatgpt.com/plugins';
+const hint='plugin:gpt-1157ba561b13ce378ee74ab5ce9a727b@openai-curated-remote';
 const chat='https://chatgpt.com/';
-const link=html=>new URL(html.match(/<a [^>]*href="([^"]+)"/)[1]);
+const links=html=>[...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m=>new URL(m[1].replaceAll('&amp;','&')));
+const link=html=>links(html)[0];
 
 test('native teacher link round-trips the preview exactly once, including URL and HTML delimiters',()=>{
   const text='A+B & 100% #1? "It’s fine" / 中文 😊\n</textarea><img src=x>&q=other';
@@ -20,16 +22,21 @@ test('native teacher link round-trips the preview exactly once, including URL an
   const input={...q,notes:'SECRET',profile:'SECRET',attempts:['SECRET']};
   const html=reviewPanel(input,r.parts),url=link(html);
   assert.equal(url.origin+url.pathname,chat);
-  assert.ok(url.searchParams.get('q').startsWith('@學測中譯英名師：'));
-  assert.match(url.searchParams.get('q'),/若外掛未啟用/);
+  assert.ok(url.searchParams.get('prompt').startsWith('@學測中譯英名師：'));
+  assert.match(url.searchParams.get('prompt'),/若外掛未啟用/);
   assert.ok(html.includes('href="'+teacher+'"'));
   assert.match(html,/鍵入 @ 並選取名師/);
-  assert.deepEqual([...url.searchParams.keys()],['q']);
+  assert.deepEqual([...url.searchParams.keys()],['prompt','hints']);
+  assert.equal(url.searchParams.get('hints'),hint);
+  const backup=links(html)[1];
+  assert.equal(backup.origin+backup.pathname,chat);
+  assert.deepEqual([...backup.searchParams.keys()],['prompt']);
+  assert.equal(backup.searchParams.get('prompt'),reviewText(input,r.parts));
   assert.equal(url.hash,'');
-  assert.equal(url.searchParams.get('q'),reviewText(input,r.parts));
-  assert.ok(url.searchParams.get('q').includes(text));
-  assert.match(url.searchParams.get('q'),/尚未作答/);
-  assert.match(url.searchParams.get('q'),/只評已作答的一句/);
+  assert.equal(url.searchParams.get('prompt'),reviewText(input,r.parts));
+  assert.ok(url.searchParams.get('prompt').includes(text));
+  assert.match(url.searchParams.get('prompt'),/尚未作答/);
+  assert.match(url.searchParams.get('prompt'),/只評已作答的一句/);
   assert.match(html,/target="_blank" rel="noopener noreferrer"/);
   assert.doesNotMatch(html,/<img|SECRET|onclick|window\.open/);
   assert.ok(!html.includes(first)&&!html.includes(second));
@@ -44,7 +51,7 @@ test('review includes both actual answers, but only outstanding checks and no re
   assert.ok(checks.every(c=>!c.majorEligible));
   assert.deepEqual(r.range,[7,8]);
   const next=grade(q,answers,{[checks[0].id]:'ok'});
-  const prompt=link(reviewPanel(q,next.parts)).searchParams.get('q');
+  const prompt=link(reviewPanel(q,next.parts)).searchParams.get('prompt');
   assert.match(prompt,/滿分 8 分/);
   assert.ok(q.items.every(i=>prompt.includes(i.zh)));
   assert.ok(answers.every(a=>prompt.includes(a)));
@@ -57,11 +64,12 @@ test('an oversized URL falls back to a full preview and plain ChatGPT page',()=>
   const answers=['A'+'字'.repeat(699),'B'+'詞'.repeat(699)];
   const html=reviewPanel(q,grade(q,answers).parts);
   assert.equal(link(html).href,chat);
+  assert.equal(links(html)[1].href,chat);
   assert.ok(html.includes('href="'+teacher+'"'));
   assert.ok(answers.every(a=>html.includes(a)));
   assert.match(html,/<details open>/);
   const clipped=grade(q,['Example\uD83D','']);
-  assert.ok(link(reviewPanel(q,clipped.parts)).searchParams.get('q').includes('Example\uFFFD'));
+  assert.ok(link(reviewPanel(q,clipped.parts)).searchParams.get('prompt').includes('Example\uFFFD'));
 });
 
 test('one-sentence practice uses its own prompt and only offers the link after an uncertain attempt',()=>{
@@ -70,7 +78,7 @@ test('one-sentence practice uses its own prompt and only offers the link after a
   assert.ok(!drillView(lesson).includes(teacher));
   assert.ok(!drillView(lesson,part(item.basic)).includes(teacher));
   const text='Here is my own translation.';
-  const prompt=link(drillView(lesson,part(text))).searchParams.get('q');
+  const prompt=link(drillView(lesson,part(text))).searchParams.get('prompt');
   assert.ok(prompt.includes(item.zh)&&prompt.includes(text));
   assert.ok(!prompt.includes(q.items[0].zh));
   assert.doesNotMatch(prompt,/undefined|尚未作答|第 2 句/);

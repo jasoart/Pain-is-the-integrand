@@ -117,8 +117,9 @@ export function drillView(lesson,part,review){
 // Build the preview, clipboard text and outgoing link from the same submission.
 // Never serialize the question/report objects (they contain references and history).
 const chatURL='https://chatgpt.com/';
-// The former GPT link now opens the migrated plugin's details for authorized users.
-const teacherURL='https://chatgpt.com/g/g-1157ba561b13ce378ee74ab5ce9a727b';
+// Experimental ChatGPT web hint (not a documented API). Always offer a plain-chat fallback.
+const teacherHint='plugin:gpt-1157ba561b13ce378ee74ab5ce9a727b@openai-curated-remote';
+const teacherURL='https://chatgpt.com/plugins';
 export function reviewText(q,parts){
   const count=parts.filter(p=>p.text).length;
   const rows=[
@@ -142,16 +143,18 @@ export function reviewText(q,parts){
 export function reviewPanel(q,parts){
   if(!parts.some(p=>p.text))return '';
   const prompt=reviewText(q,parts);
-  const url=chatURL+'?q='+encodeURIComponent(prompt);
+  const plainURL=chatURL+'?prompt='+encodeURIComponent(prompt);
+  const url=plainURL+'&hints='+encodeURIComponent(teacherHint);
   // Use the complete copy instead of silently truncating a long answer.
   const manual=url.length>7800;
   return `<div class="handoff">
     <div class="row">
       <a class="btn primary" href="${esc(manual?chatURL:url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${manual?'開啟 ChatGPT':'請學測中譯英名師複核'} ↗</a>
       <button class="btn outline" type="button" data-do="copyReview">複製內容</button>
-      <a class="btn outline" href="${esc(teacherURL)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">名師外掛入口 ↗</a>
+      <a class="btn outline" href="${esc(manual?chatURL:plainURL)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">一般 ChatGPT（備援） ↗</a>
+      <a class="btn outline" href="${esc(teacherURL)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">外掛目錄 ↗</a>
     </div>
-    <p class="muted">${manual?'內容較長，請先複製，再到 ChatGPT 貼上。連結不含作答。':'點連結會在新分頁開啟 ChatGPT。網址含原題與作答，可能留在瀏覽紀錄。若未帶入，請複製貼上。'} 傳送前請確認已選取「學測中譯英名師」外掛；若尚未選取，於輸入框鍵入 @ 並選取名師。若找不到外掛，可先開啟名師外掛入口。</p>
+    <p class="muted">${manual?'內容較長，請先複製，再到 ChatGPT 貼上。連結不含作答。':'點連結會在新分頁開啟 ChatGPT。網址含原題與作答，可能留在瀏覽紀錄。若未帶入，請複製貼上。'} 主連結會嘗試預選名師（實驗功能，可能失效）。若顯示無法載入外掛，改點「一般 ChatGPT（備援）」。傳送前請確認已選取「學測中譯英名師」；若未選取，於輸入框鍵入 @ 並選取名師。若找不到外掛，請開啟外掛目錄檢查安裝及帳號。</p>
     <details${manual?' open':''}><summary>預覽複核內容</summary>
       <textarea readonly rows="7" aria-label="複核內容" spellcheck="false">${esc(prompt)}</textarea>
     </details>

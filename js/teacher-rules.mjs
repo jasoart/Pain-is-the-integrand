@@ -41,8 +41,9 @@ function scopedVariants(accepted,item){
   const result=[], known=new Set(accepted.map(s=>s.trim().toLowerCase()));
   for(const example of accepted)for(const [re,bad,code,tag,why] of specs){
     for(const match of example.matchAll(new RegExp(re.source,re.flags+'d'))){
-      const fix=match[1],pos=match.indices[1][0],original=typeof bad==='function'?bad(match):bad;
+      const fix=match[1],pos=match.indices[1][0];let original=typeof bad==='function'?bad(match):bad;
       if(typeof original!=='string'||!original)continue;
+      if(/^[A-Z]/.test(fix)&&/^[a-z]/.test(original))original=original[0].toUpperCase()+original.slice(1);
       const wrong=example.slice(0,pos)+original+example.slice(pos+fix.length);
       if(wrong===example||known.has(wrong.toLowerCase())||result.some(x=>x.wrong===wrong))continue;
       result.push({wrong,pos,original,fix,code,tag,why});

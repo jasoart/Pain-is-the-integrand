@@ -60,7 +60,7 @@ function correction(e,p,action){
     <p class="en"><del>${esc(e.orig)||'句尾'}</del> → <strong>${esc(e.fix)}</strong></p>
     <p><strong>${esc(d.title)}：</strong>${esc(e.why)}</p>
     <details><summary>為什麼錯？如何避免？</summary><p>${esc(d.rule)}</p><p>${esc(d.tip)}</p><p>本處修正：<span lang="en">${esc(e.orig)||'（缺漏）'} → ${esc(e.fix)||'（刪除）'}</span></p></details>
-    ${action==='decide'&&!e.waived&&!p.zero?`<button class="btn outline" data-do="repairStart" data-i="${e.id[0]}" data-key="${e.id}">這個錯誤的閉環練習</button>`:''}
+    ${action==='decide'&&!e.waived&&!p.zero&&(e.cost||e.repeat)?`<button class="btn outline" data-do="repairStart" data-i="${e.id[0]}" data-key="${e.id}">這個錯誤的閉環練習</button>`:''}
     <div>${p.zero?'':`<button class="link" data-do="${action}" data-key="${e.id}" data-v="${e.waived?'':'ok'}">${e.waived?'恢復扣分':'保留原寫法'}</button>`}</div></div>`;
 }
 function check(c,p,hints,first,action){

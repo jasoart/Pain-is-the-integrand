@@ -35,7 +35,7 @@ export function diagnosis(issue,lesson){
 }
 export function contextQuiz(task,lesson){
  const text=[task.orig,task.fix,task.why,task.desc].filter(Boolean).join(' ');
- const hit=vocabCases.find(x=>x.re.test(text));
+ const hit=['P','W','F','T','M'].includes(task.code)?vocabCases.find(x=>x.re.test(text)):null;
  if(hit)return {...hit,source:'英文名師 · 搭配／語境仿擬'};
  const x=lesson.quizzes[0];
  const opts=[x.good,x.bad];

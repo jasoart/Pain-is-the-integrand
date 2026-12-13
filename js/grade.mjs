@@ -333,7 +333,7 @@ function analyze(item,answer,i,choices,seen) {
   // Point to words the student actually wrote, even if another clause is pending.
   const hit=item.parts.map((s,k)=>[s,k]).filter(([s])=>words(s).length>=2&&text.includes(s))
     .sort((a,b)=>b[0].length-a[0].length)[0];
-  const strength=zero?'':alt&&raw===alt&&text.includes(item.alternative.to)?'你用「'+item.alternative.to+'」表達「'+item.alternative.from+'」，這裡可以互換。'
+  const strength=zero?'':same&&plan.id==='life0:1'&&/\bkeep my friend company\b/i.test(text)?'keep someone company 表示陪伴某人；on his morning runs 表示陪他晨跑，every day 保留每天的頻率。本句意思完整。':alt&&raw===alt&&text.includes(item.alternative.to)?'你用「'+item.alternative.to+'」表達「'+item.alternative.from+'」，這裡可以互換。'
     :hit?'你寫的「'+hit[0]+'」對應「'+item.chunks[hit[1]].replace(/[，。]$/,'')+'」。'
     :same&&!marks.length?'這句保留了原意，句型也符合可接受的譯法。':'';
   return {text,found,checks,zero,severe,plan,marks,minimal,score,range,missing,same,strength,deduction:zero?4:deduction, tags:[...used.map(e=>e.tag),item.lesson.id]};

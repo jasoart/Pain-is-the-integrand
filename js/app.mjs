@@ -690,14 +690,14 @@ function gradeDrill(choice){
 }
 async function copyReview(_,button){
   const panel=button.closest('.handoff'),field=panel.querySelector('textarea'),message=panel.querySelector('[role="status"]');
-  try{await navigator.clipboard.writeText(field.value);message.textContent='已複製，可貼到名師對話。'}
+  try{await navigator.clipboard.writeText(field.value);message.textContent='已複製。請先開啟 ChatGPT 並選取名師外掛，再貼上及送出。'}
   catch{panel.querySelector('details').open=true;field.focus();field.select();message.textContent='已選取文字，請使用裝置的複製功能。'}
 }
 function help(){
   openDialog('使用說明',`<h3>先試著寫兩句</h3><p>每組包含兩句相關的中文。可以只批改一句，完成兩句才計入組數。鍵盤可用 Ctrl 或 ⌘ 加 Enter 送出。換題會保留草稿。</p>
     <h3>怎麼看估分</h3><p>每句 4 分，一般錯誤扣 0.5 分，最低 0 分。同組同一拼字或文法錯誤只扣一次，句首小寫與標點不當也各只扣一次。整段漏譯扣 1 分、嚴重偏離最高 1.5 分是本站的自評選項，須自行選取。系統比對雙版本譯文、替換說法、常見拼法和部分文法規則，無法完整理解自由翻譯。</p>
     <p>遇到未辨識的說法，先核對語意、時態和句型。正確改寫請選「意思相符」，誤判可選「保留原寫法」。重疊的同一處漏譯只需標一次。估分供自我練習，並非正式閱卷結果。</p>
-    <p>需要第二個意見時，可預覽複核內容，再點「ChatGPT 複核（優先名師）」。網址會把原題、這次的譯文與待核對項帶到 ChatGPT，請求優先使用「學測中譯英名師」。如需明確選取，送出前用 @ 或外掛選單選取名師；若無法載入，仍依評分規則完成一般複核並標示未使用知識庫。若找不到外掛，請開啟外掛目錄。若文字未帶入，請複製貼上。回來後自行核對，名師回覆不會自動改分。</p>
+    <p>需要第二個意見時，先點「1. 複製複核內容」，再點「2. 開啟 ChatGPT 選取外掛」。在空白對話的輸入框用 @ 或外掛選單選取「學測中譯英名師」，確認選取後才貼上題目、作答及複核指令並送出。若未啟用或讀不到知識庫，不進行外部批改。若找不到名師，請開啟外掛目錄。回來後自行核對，名師回覆不會自動改分。</p>
     <h3>針對錯誤再練</h3><p>本機教練會推薦一道單句翻譯，先自行作答，再看修正和雙版本。也能從學習筆記的 96 個考點開始。單句快練不寫入題組紀錄。</p><h3>進度與複習</h3><p>每組保留最近一次雙句作答與最近一次錯題。確認扣分會加入錯題本，已掌握時按勾移除。均分只採計已核對且作答前未查看解答的完整組別，各組計一次。查看提示不影響紀錄。</p>
     <h3>題目來源</h3><p>收錄 112～115 學測原題、${db.sets.filter(x=>x.kind==='mock').length} 組仿擬題與 2 組原檔示例。輸入 115 找年度，輸入 #115 找題號。題目旁可開啟大考中心的評分原則，本站譯文與考點供練習使用。</p>`);
 }

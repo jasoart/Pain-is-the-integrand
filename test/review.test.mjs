@@ -14,29 +14,30 @@ const teacher='https://chatgpt.com/plugins';
 const chat='https://chatgpt.com/';
 const links=html=>[...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m=>new URL(m[1].replaceAll('&amp;','&')));
 const link=html=>links(html)[0];
+const preview=html=>html.match(/<textarea[^>]*>([\s\S]*?)<\/textarea>/)[1].replace(/&(?:amp|lt|gt|quot|#39|#x27);/g,m=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'",'&#x27;':"'"})[m]);
 
-test('native teacher link round-trips the preview exactly once, including URL and HTML delimiters',()=>{
+test('blank ChatGPT link requires plugin selection and preview preserves delimiters',()=>{
   const text='A+B & 100% #1? "It’s fine" / 中文 😊\n</textarea><img src=x>&q=other';
   const r=grade(q,[text,'']);
   const input={...q,notes:'SECRET',profile:'SECRET',attempts:['SECRET']};
   const html=reviewPanel(input,r.parts),url=link(html);
   assert.equal(url.origin+url.pathname,chat);
-  assert.match(url.searchParams.get('prompt'),/優先使用已安裝的「學測中譯英名師」/);
-  assert.match(url.searchParams.get('prompt'),/若無法使用，請直接依下列規則完成一般複核/);
-  assert.match(url.searchParams.get('prompt'),/一般複核（未使用外掛知識庫）/);
-  assert.match(url.searchParams.get('prompt'),/不要停止、要求重新送出或假稱已讀取知識庫/);
-  assert.match(url.searchParams.get('prompt'),/不可拆成逐字扣分/);
-  assert.match(url.searchParams.get('prompt'),/M 語意、STR 句構/);
+  const prompt=preview(html);
+  assert.match(prompt,/必須先確認使用「學測中譯英名師」外掛/);
+  assert.match(prompt,/實際查閱其 KB01 評分規格/);
+  assert.match(prompt,/停止批改，不給分、不提供一般複核/);
+  assert.match(prompt,/不可拆成逐字扣分/);
+  assert.match(prompt,/M 語意、STR 句構/);
   assert.ok(html.includes('href="'+teacher+'"'));
   assert.match(html,/用 @ 或外掛選單選取/);
-  assert.deepEqual([...url.searchParams.keys()],['prompt']);
+  assert.match(html,/確認選取後才貼上/);
+  assert.equal(url.href,chat);
   assert.equal(links(html)[1].href,teacher);
   assert.doesNotMatch(html,/hints=|plugin:gpt-|chatgpt\.com\/g\//);
-  assert.equal(url.hash,'');
-  assert.equal(url.searchParams.get('prompt'),reviewText(input,r.parts));
-  assert.ok(url.searchParams.get('prompt').includes(text));
-  assert.match(url.searchParams.get('prompt'),/尚未作答/);
-  assert.match(url.searchParams.get('prompt'),/只評已作答的一句/);
+  assert.equal(prompt,reviewText(input,r.parts));
+  assert.ok(prompt.includes(text));
+  assert.match(prompt,/尚未作答/);
+  assert.match(prompt,/只評已作答的一句/);
   assert.match(html,/target="_blank" rel="noopener noreferrer"/);
   assert.doesNotMatch(html,/<img|SECRET|onclick|window\.open/);
   assert.ok(!html.includes(first)&&!html.includes(second));
@@ -51,7 +52,7 @@ test('review includes both actual answers, but only outstanding checks and no re
   assert.ok(checks.every(c=>!c.majorEligible));
   assert.deepEqual(r.range,[7,8]);
   const next=grade(q,answers,{[checks[0].id]:'ok'});
-  const prompt=link(reviewPanel(q,next.parts)).searchParams.get('prompt');
+  const prompt=preview(reviewPanel(q,next.parts));
   assert.match(prompt,/滿分 8 分/);
   assert.ok(q.items.every(i=>prompt.includes(i.zh)));
   assert.ok(answers.every(a=>prompt.includes(a)));
@@ -60,7 +61,7 @@ test('review includes both actual answers, but only outstanding checks and no re
   assert.doesNotMatch(reviewText(q,grade(q,answers,{'1z':'miss'}).parts),/待核對　/);
 });
 
-test('an oversized URL falls back to a full preview and plain ChatGPT page',()=>{
+test('long answers retain a full preview and plain ChatGPT page',()=>{
   const answers=['A'+'字'.repeat(699),'B'+'詞'.repeat(699)];
   const html=reviewPanel(q,grade(q,answers).parts);
   assert.equal(link(html).href,chat);
@@ -69,7 +70,7 @@ test('an oversized URL falls back to a full preview and plain ChatGPT page',()=>
   assert.ok(answers.every(a=>html.includes(a)));
   assert.match(html,/<details open>/);
   const clipped=grade(q,['Example\uD83D','']);
-  assert.ok(link(reviewPanel(q,clipped.parts)).searchParams.get('prompt').includes('Example\uFFFD'));
+  assert.ok(preview(reviewPanel(q,clipped.parts)).includes('Example\uFFFD'));
 });
 
 test('one-sentence practice uses its own prompt and only offers the link after an uncertain attempt',()=>{
@@ -78,7 +79,7 @@ test('one-sentence practice uses its own prompt and only offers the link after a
   assert.ok(!drillView(lesson).includes(teacher));
   assert.ok(!drillView(lesson,part(item.basic)).includes(teacher));
   const text='Here is my own translation.';
-  const prompt=link(drillView(lesson,part(text))).searchParams.get('prompt');
+  const prompt=preview(drillView(lesson,part(text)));
   assert.ok(prompt.includes(item.zh)&&prompt.includes(text));
   assert.ok(!prompt.includes(q.items[0].zh));
   assert.doesNotMatch(prompt,/undefined|尚未作答|第 2 句/);

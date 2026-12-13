@@ -121,7 +121,7 @@ const teacherURL='https://chatgpt.com/plugins';
 export function reviewText(q,parts){
   const count=parts.filter(p=>p.text).length;
   const rows=[
-    '請用繁體中文複核學測中譯英，優先使用已安裝的「學測中譯英名師」外掛及其知識庫。若可使用，先實際查閱評分規格再批改。若無法使用，請直接依下列規則完成一般複核，不要停止、要求重新送出或假稱已讀取知識庫。開頭標示「名師知識庫複核」或「一般複核（未使用外掛知識庫）」。'+(count===2?'逐句評分並合計，滿分 8 分。':'只評已作答的一句，滿分 4 分，略過空白句。'),
+    '請用繁體中文複核學測中譯英。必須先確認使用「學測中譯英名師」外掛並實際查閱其 KB01 評分規格，才能批改。若未啟用或無法讀取知識庫，請停止批改，不給分、不提供一般複核；僅提示使用者在輸入框以 @ 或外掛選單選取名師，再重新送出本指令。成功讀取後才標示「名師知識庫複核」，不得假稱已讀取。下列規則供核對，不可取代知識庫。'+(count===2?'逐句評分並合計，滿分 8 分。':'只評已作答的一句，滿分 4 分，略過空白句。'),
     '每句 4 分，一般明確錯誤扣 0.5 分，最低 0 分。同字同錯及同根因造成的連動錯誤合併扣分。接受達意改寫、英美拼法與合理省略，疑義不扣分。',
     '先核對整體語意：小幅漏譯扣 0.5，整個重要意群漏譯扣 1；嚴重偏離或大部分未譯，依實際完成度給 0 至 1.5 分。只有無關單字而未傳達任何正確意群時給 0 分；不可拆成逐字扣分，也不再疊加由漏譯引起的句構、標點錯誤。以上是教學估分。',
     '使用一致的分類：M 語意、STR 句構、T 時態、V 語態、SV 主動詞一致、N 名詞數量、A 冠詞、P 介系詞、F 動詞或詞形、W 用字搭配、PR 代名詞、ORD 語序、SP 拼字、CAP 大小寫、PUNC 標點。不要另造 SUB 或 OM 等代碼。',
@@ -143,18 +143,16 @@ export function reviewText(q,parts){
 export function reviewPanel(q,parts){
   if(!parts.some(p=>p.text))return '';
   const prompt=reviewText(q,parts);
-  // A prefilled prompt requests the skill; only ChatGPT can select an installed plugin.
-  const url=chatURL+'?prompt='+encodeURIComponent(prompt);
-  // Use the complete copy instead of silently truncating a long answer.
-  const manual=url.length>7800;
+  // Open an empty conversation: plugin selection must precede submission.
+  // Keep the full review locally for explicit copy/paste, never in the URL.
   return `<div class="handoff">
     <div class="row">
-      <a class="btn primary" href="${esc(manual?chatURL:url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${manual?'開啟 ChatGPT':'ChatGPT 複核（優先名師）'} ↗</a>
-      <button class="btn outline" type="button" data-do="copyReview">複製內容</button>
+      <button class="btn primary" type="button" data-do="copyReview">1. 複製複核內容</button>
+      <a class="btn outline" href="${esc(chatURL)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">2. 開啟 ChatGPT 選取外掛 ↗</a>
       <a class="btn outline" href="${esc(teacherURL)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">外掛目錄 ↗</a>
     </div>
-    <p class="muted">${manual?'內容較長，請先複製，再到 ChatGPT 貼上。連結不含作答。':'點連結會在新分頁開啟 ChatGPT。網址含原題與作答，可能留在瀏覽紀錄。若未帶入，請複製貼上。'} 連結僅帶入複核指令，不會自動啟用外掛。若要使用名師知識庫，送出前用 @ 或外掛選單選取「學測中譯英名師」。未能載入時仍會依評分規則進行一般複核，並標示未使用知識庫。若找不到外掛，可開啟外掛目錄檢查安裝及帳號。</p>
-    <details${manual?' open':''}><summary>預覽複核內容</summary>
+    <p class="muted">先複製完整題目與作答，再開啟空白 ChatGPT 對話。在輸入框用 @ 或外掛選單選取「學測中譯英名師」，確認選取後才貼上複核內容並送出。未啟用或無法讀取知識庫時，不進行外部批改；若找不到名師，請到外掛目錄檢查安裝及帳號。本站無法偵測外掛選取狀態，題目和作答不會放入網址。</p>
+    <details open><summary>預覽複核內容</summary>
       <textarea readonly rows="7" aria-label="複核內容" spellcheck="false">${esc(prompt)}</textarea>
     </details>
     <div role="status"></div>

@@ -1,5 +1,6 @@
 import {matchesExam,examCues} from './exams.mjs';
 import {constructions} from './rubric.mjs';
+import {planFor,teacherCodes,choiceCost,scoreFor} from './teacher-rules.mjs';
 
 const variants = new Map();
 for(const line of [
@@ -98,7 +99,18 @@ function edits(s,exact,item) {
         add(item.basic.indexOf(fix),bad,fix,code,tag,why);
       }
     }
+    const contrast=item.lesson?.contrast;
+    if(contrast?.bad&&contrast.fix&&item.basic.indexOf(contrast.fix)>=0&&item.basic.indexOf(contrast.fix)===item.basic.lastIndexOf(contrast.fix)){
+      const wrong=item.basic.replace(contrast.fix,()=>contrast.bad);
+      if(s===wrong||s+'.'===wrong){
+        const tag=item.lesson.id, code=({perfect:'T',past:'T',passive:'V',agreement:'SV',article:'A',uncount:'N',form:'CAP',spell:'SP',divide:'P',respect:'P'})[tag]||'F';
+        add(item.basic.indexOf(contrast.fix),contrast.bad,contrast.fix,code,tag,contrast.why);
+      }
+    }
     constructions(item,scan,add);
+    for(const rule of planFor(item).scoped||[]){
+      if(s===rule.wrong||s+'.'===rule.wrong)add(rule.pos,rule.original,rule.fix,rule.code,rule.tag,rule.why);
+    }
     scan(/\b(can|could|would|will|might|should|may|must|shall)(?:\s+not|n['’]t)?\s+to(?=\s+[a-z])/gi,m=>
       add(m.index,m[0],m[0].replace(/\s+to$/i,''),'V1','modal','情態助動詞後面直接接原形動詞。',m[1].toLowerCase()+' to'));
     scan(/\b(?:can|should|will|must|could|might|would|may|shall)(?:\s+not|n['’]t)?\s+([a-z]+)\b/gi,m=>{
@@ -165,10 +177,10 @@ function edits(s,exact,item) {
   scan(/\b(english|taiwan|taipei|canada|japan|luodong|yilan|tainan)\b/g,m=>{
     if(m.index!==first)add(m.index,m[0],preserveCase('A',m[0]),'C3','form','語言、國名或地名的第一個字母要大寫。');
   });
-  scan(/[，、](?=\s*\w)|[。](?=\s*\w)|,{2,}|\.{2}(?!\.)/g,m=>add(m.index,m[0],/^[。\.]/.test(m[0])?'.':',','P2','form','請確認英文標點，並避免重複。','end'));
+  scan(/[，、](?=\s*\w)|[。](?=\s*\w)|,{2,}|\.{2}(?!\.)/g,m=>add(m.index,m[0],/^[。\.]/.test(m[0])?'.':',','P2','form','請確認英文標點，並避免重複。',/[，、。]/.test(m[0])?'fullwidth':'duplicate'));
   if(s && !/[.!?]["'”’)]*$/.test(s)) {
     const tail=/[。，！？,;:；]$/.test(s)?s.slice(-1):'';
-    add(s.length-tail.length,tail,'.','P2','form','句尾需要英文標點。','end');
+    add(s.length-tail.length,tail,'.','P2','form','句尾需要英文標點。',/[。，！？；]/.test(tail)?'fullwidth':'end');
   }
   return out.sort((a,b)=>a.pos-b.pos||Number(b.code==='C2')-Number(a.code==='C2'));
 }
@@ -203,6 +215,7 @@ function closeVariant(answer, references){
   }
 }
 function analyze(item,answer,i,choices,seen) {
+  const plan=planFor(item);
   const text=answer.trim().slice(0,700);
   const base=cleanSentence(item.basic), adv=cleanSentence(item.advanced);
   const raw=cleanSentence(text);
@@ -212,7 +225,7 @@ function analyze(item,answer,i,choices,seen) {
   const list=text?edits(text,match,item):[];
   const marks=list.map((e,j)=>{
     const id=i+'e'+j;
-    return {...e,id,waived:choices[id]==='ok',cost:.5};
+    return {...e,id,teacherCode:teacherCodes[e.code]||e.code,waived:choices[id]==='ok',cost:.5};
   });
   let minimal=text;
   for (const e of [...marks].reverse()) {
@@ -233,20 +246,25 @@ function analyze(item,answer,i,choices,seen) {
   }
   const has=token=>[...forms(token)].some(form=>vocab.has(form));
   const found=[], checks=[];
+  const omitted=new Set((plan.omissions||[]).filter(v=>cleanSentence(v.example)===stable).map(v=>v.unit));
   function ask(id,desc,detail,coverage=0,focusTag,chunk) {
     const key=i+'u'+id;
     const code=({sense:'M2',polarity:'M3',han:'M4',tense:'T3',extra:'M5'})[id]||'M1';
     const tag=focusTag||({polarity:'contrast',han:'strategy',tense:'perfect',extra:'form'})[id]||item.lesson.id;
-    checks.push({id:key,code,tag,desc,detail,chunk,coverage,state:choices[key]||'',cost:choices[key]==='miss'?.5:0});
+    const majorEligible=Number.isInteger(chunk)&&!id.toString().includes('x')&&plan.units[chunk]?.majorEligible===true;
+    const selected=choices[key];
+    const state=['ok','miss'].includes(selected)||(selected==='major'&&majorEligible)?selected:'';
+    checks.push({id:key,code,teacherCode:teacherCodes[code]||code,tag,desc,detail,chunk,coverage,majorEligible,state,cost:choiceCost(state,majorEligible)});
   }
   if(text) {
     item.parts.forEach((part,k)=>{
       const important=words(part).filter(t=>!stop.has(t));
       const matching=important.filter(has);
-      const label=item.chunks[k].replace(/[，。]$/,'');
+      const label=plan.units[k].source;
       const coverage=matching.length/Math.max(1,important.length);
       const cues=!same&&item.year&&coverage>=.5?examCues(item,k,stable):[];
       if(cues.length)for(const c of cues)ask(c.slot?k+'x'+c.slot:k,c.desc,c.detail,coverage,c.tag,k);
+      else if(!same&&omitted.has(k))ask(k,label,part+'。這個語意單位可能被整段省略；若已用其他說法表達，請保留。',coverage,undefined,k);
       else if(same||coverage>=.65)found.push(label);
       else ask(k,label,part,coverage,undefined,k);
     });
@@ -271,19 +289,25 @@ function analyze(item,answer,i,choices,seen) {
     }
   }
   const zero=!!text && !same && choices[i+'z']==='miss';
+  const severe=!!text&&!same&&choices[i+'z']==='severe';
   const missing=zero?0:checks.filter(c=>!c.state).length;
   // Deduplicate only deductions actually applied. A zeroed sentence must
   // not consume the other sentence's allowance for the same error.
   let deduction=0;
+  const formCategories=new Set();
   for(const e of [...marks,...checks]){
     if(e.key)e.repeat=seen.has(e.key);
     if(e.repeat||e.waived||zero)e.cost=0;
     if(!e.cost)continue;
+    const category=['CAP','PUNC'].includes(e.teacherCode)?e.teacherCode:null;
+    if(category&&formCategories.has(category)){e.cost=0;e.repeat=true;continue}
     if(deduction===4){e.cost=0;e.capped=true;continue}
     if(e.key)seen.add(e.key);
+    if(category)formCategories.add(category);
+    e.cost=Math.min(e.cost,4-deduction);
     deduction+=e.cost;
   }
-  const score=zero ? 0 : (!text || missing) ? null : Math.max(0,4-deduction);
+  const score=zero ? 0 : (!text || missing) ? null : scoreFor(deduction,severe);
   const used=marks.filter(m=>!m.waived);
   // Point to words the student actually wrote, even if another clause is pending.
   const hit=item.parts.map((s,k)=>[s,k]).filter(([s])=>words(s).length>=2&&text.includes(s))
@@ -291,7 +315,7 @@ function analyze(item,answer,i,choices,seen) {
   const strength=zero?'':alt&&raw===alt&&text.includes(item.alternative.to)?'你用「'+item.alternative.to+'」表達「'+item.alternative.from+'」，這裡可以互換。'
     :hit?'你寫的「'+hit[0]+'」對應「'+item.chunks[hit[1]].replace(/[，。]$/,'')+'」。'
     :same&&!marks.length?'這句保留了原意，句型也符合可接受的譯法。':'';
-  return {text,found,checks,zero,marks,minimal,score,missing,same,strength,deduction:zero?4:deduction, tags:[...used.map(e=>e.tag),item.lesson.id]};
+  return {text,found,checks,zero,severe,plan,marks,minimal,score,missing,same,strength,deduction:zero?4:deduction, tags:[...used.map(e=>e.tag),item.lesson.id]};
 }
 
 // Do not diagnose missing punctuation or the word still being typed.
@@ -314,6 +338,7 @@ export function grade(q,answers,choices={}) {
     for(const m of [...p.marks,...p.checks])if(m.cost)counts.set(m.tag,(counts.get(m.tag)||0)+1);
   }
   const errors=[...counts].sort((a,b)=>b[1]-a[1]);
+  const codeCounts={};for(const p of active)for(const e of [...p.marks,...p.checks])if(e.cost){const c=e.teacherCode||e.code;codeCounts[c]=(codeCounts[c]||0)+1;}
   const tags=[...new Set([...errors.map(([tag])=>tag),...active.flatMap(p=>p.checks.filter(c=>!c.state).map(c=>c.tag)),...active.map(p=>p.tags.at(-1))])];
-  return {parts,missing,score,full,tags,errors,max:active.length*4};
+  return {parts,missing,score,full,tags,errors,codeCounts,max:active.length*4};
 }

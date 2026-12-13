@@ -4,7 +4,6 @@ import {readFileSync} from 'node:fs';
 import {compile,files,filterSets} from '../js/data.mjs';
 import {grade,liveIssue} from '../js/grade.mjs';
 import {drillView,reviewText,references,analysis} from '../js/feedback.mjs';
-import {reviewInput,reviewRequest,reviewHint} from '../js/inference.mjs';
 import {cleanRecords} from '../js/store.mjs';
 import {cleanSamples,feedback} from '../js/learning.mjs';
 
@@ -102,28 +101,6 @@ test('an illustrative error never becomes a global substitution',()=>{
   }
 });
 
-test('review payloads for all 492 prompts contain aligned evidence and stay within the input bound',()=>{
-  for(const q of db.sets)for(const [i,item] of q.items.entries()){
-    const p=example(item,'I am unsure.');
-    const job=reviewInput({...item,secret:'unrelated'},p,{previous:q.items[i-1],notes:'private'});
-    const payload=job.payload;
-    assert.deepEqual(payload.equivalent,[item.alternative.from,item.alternative.to]);
-    assert.equal(payload.note,item.note);
-    assert.equal(payload.previousSource,q.items[i-1]?.zh);
-    assert.equal(payload.guidance.topic,item.lesson.title);
-    assert.equal(payload.focus.length,job.ids.length);
-    assert.ok(payload.focus.some(f=>item.parts.includes(f.example)));
-    const json=reviewRequest(payload).input;
-    assert.doesNotMatch(json,/unrelated|private/);
-    assert.ok(Buffer.byteLength(json)<=1800);
-    const long=reviewInput(item,{...p,minimal:'z'.repeat(400)});
-    assert.ok(long);
-    assert.ok(Buffer.byteLength(reviewRequest(long.payload).input)<=1800);
-    assert.doesNotMatch(json,/[\u3400-\u9fff]/);
-    assert.equal(JSON.parse(json).answer,p.minimal);
-    assert.ok(JSON.parse(json).renderings.includes(item.advanced));
-  }
-});
 
 test('two missing concepts in one chunk are independent, reversible and survive import',()=>{
   const answers=basics(exam);
@@ -134,11 +111,6 @@ test('two missing concepts in one chunk are independent, reversible and survive 
   assert.notEqual(a.id,b.id);
   assert.equal(a.chunk,b.chunk);
   assert.equal(r.score,null);
-  const job=reviewInput(exam.items[1],p,{previous:exam.items[0]});
-  assert.deepEqual(job.payload.focus.map(f=>f.meaning),['聽、說','多樣']);
-  assert.ok(job.payload.focus.every(f=>f.check&&f.example));
-  assert.equal(job.payload.guidance.topic,'平行結構');
-  assert.match(reviewHint(2,b),/多樣/);
   const choices={[a.id]:'miss',[b.id]:'miss'};
   assert.equal(grade(exam,answers,choices).score,7);
   choices[a.id]='ok';
@@ -150,7 +122,6 @@ test('two missing concepts in one chunk are independent, reversible and survive 
   assert.equal(samples.length,1);
   delete choices[b.id];
   const pending=grade(exam,answers,choices).parts[1];
-  assert.deepEqual(reviewInput(exam.items[1],pending).ids,[b.id]);
   assert.equal(pending.score,null);
 });
 

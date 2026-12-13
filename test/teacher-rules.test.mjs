@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {compile,files} from '../js/data.mjs';
+import {grade} from '../js/grade.mjs';
+import {choiceCost,scoreFor} from '../js/teacher-rules.mjs';
+const db=compile(Object.fromEntries(files.map(k=>[k,readFileSync(new URL('../bank/'+k+'.txt',import.meta.url),'utf8')])));
+test('all 492 bank sentences and 96 drills have distinct grading plans',()=>{
+ const items=[...db.sets.flatMap(q=>q.items),...[...db.lessons.values()].map(l=>l.drill)];
+ assert.equal(items.length,588);assert.equal(new Set(items.map(i=>i.plan.id)).size,588);
+ for(const i of items){assert.equal(i.plan.units.length,i.chunks.length);assert.ok(i.plan.focus);assert.equal(grade({items:[i]},[i.basic]).score,4);assert.equal(grade({items:[i]},[i.advanced]).score,4);}
+});
+test('KB01 weighted errors and lower and upper bounds',()=>{
+ assert.equal(choiceCost('miss',true),.5);assert.equal(choiceCost('major',true),1);assert.equal(choiceCost('major',false),0);assert.equal(scoreFor(8),0);assert.equal(scoreFor(0,true),1.5);
+});
+test('free paraphrase is never penalized only because it is not a reference',()=>{
+ const q=db.sets[0],r=grade(q,['I might choose another way to say it.','']);
+ assert.equal(r.score,null);assert.ok(r.parts[0].checks.length);assert.ok(r.parts[0].checks.every(c=>c.cost===0));
+});
+
+test('scoped errors identify a specific wrong span',()=>{
+ const items=[...db.sets.flatMap(q=>q.items),...[...db.lessons.values()].map(l=>l.drill)];let count=0;
+ for(const item of items)for(const rule of item.plan.scoped){count++;const p=grade({items:[item]},[rule.wrong]).parts[0];assert.ok(p.marks.some(m=>m.cost>0),rule.wrong);assert.notEqual(p.minimal,p.text);}
+ assert.ok(count>100);
+});
+test('linked noun and verb agreement has one root deduction',()=>{
+ const p=grade({items:[db.sets[0].items[0]]},['Many senior high school has increased the number of activities.']).parts[0];const marks=p.marks.filter(m=>m.orig.includes('school'));assert.equal(marks.length,1);assert.equal(marks[0].cost,.5);assert.equal(marks[0].fix,'schools have');
+});
+
+test('every multi-segment prompt has scoped omission checks',()=>{for(const q of db.sets)for(const i of q.items){assert.equal(i.plan.omissions.length,i.parts.length>1?i.parts.length:0);}});

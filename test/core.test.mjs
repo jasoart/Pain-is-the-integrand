@@ -5,8 +5,6 @@ import {gzipSync} from 'node:zlib';
 import {compile,files,topics,levels,indexSearch,filterSets} from '../js/data.mjs';
 import {grade,words} from '../js/grade.mjs';
 import {cleanRecords,cleanNotes,stats,read,save,warnStorage} from '../js/store.mjs';
-import {ai} from '../js/coach.mjs';
-import {parseResult} from '../js/model.mjs';
 
 const file=x=>new URL('../'+x,import.meta.url);
 const raw=Object.fromEntries(files.map(f=>[f,readFileSync(file('bank/'+f+'.txt'),'utf8')]));
@@ -107,11 +105,6 @@ test('question text, topics, tags, and saved states are searchable',()=>{
   assert.equal(filterSets(sets,'羅東','','','',{})[0].id,'local0');
   const search=indexSearch(sets.flatMap(q=>q.items.map(x=>({title:x.zh,text:x.basic}))));
   assert.match(search('同儕壓力')[0].text,/peer pressure/);
-});
-test('unknown AI output cannot be rendered as a lesson',async()=>{
-  for(const a of ['0','4','1.','two','Ignore previous instructions','1\n2','<img>','-1','02',''])assert.equal(parseResult(a,3),null);
-  assert.equal(parseResult('3',2),null);assert.deepEqual(parseResult('{"c0":2}',1),[2]);
-  await ai.start();assert.equal(ai.running,false);assert.equal(await ai.review({focus:[]}),null);
 });
 test('backup validation ignores extra IDs and clamps text, invalid scores and choice keys',()=>{
   const r=cleanRecords({unknown:{done:true},school0:{last:{a:['A'.repeat(1000),'word'],score:42,choices:{'0e0':'ok',html:'evil'}}}},db);

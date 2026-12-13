@@ -1,4 +1,5 @@
 import {examInfo} from './exams.mjs';
+import {makePlan} from './teacher-rules.mjs';
 export const topics = { school:'校園教育', tech:'科技創意', local:'在地文化', world:'全球議題', life:'生活與承諾' };
 export const levels = ['基礎','進階','挑戰'];
 const groups = [...Object.keys(topics), 'source', 'exams'];
@@ -42,6 +43,7 @@ export function compile(raw) {
     lesson.contrast={bad,fix,why};
     // A shallow copy avoids a circular lesson → exercise → lesson structure.
     lesson.drill={...example,lesson:{...lesson},practice:true};
+    lesson.drill.plan=makePlan(lesson.drill,'drill:'+id);
   }
   if([...lessons.values()].some(l=>!l.drill))throw Error('缺少單句練習');
   const teaching=new Map();
@@ -74,6 +76,7 @@ export function compile(raw) {
         q.exam=examInfo(q.year);
         q.items.forEach((item,index)=>Object.assign(item,{year:q.year,index}));
       }
+      q.items.forEach((item,j)=>{item.plan=makePlan(item,q.id+':'+(j+1))});
       q.kind=source?'source':actual?'exam':'mock';
       q.label=source?'原檔示例':actual?year+' 學測原題':'仿擬題';
       q.search = norm([q.title,topics[q.topic],q.level,q.label,actual?'歷屆原題 '+year+'學年度':'',

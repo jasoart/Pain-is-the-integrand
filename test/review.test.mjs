@@ -25,6 +25,8 @@ test('native teacher link round-trips the preview exactly once, including URL an
   assert.match(url.searchParams.get('prompt'),/若無法使用，請直接依下列規則完成一般複核/);
   assert.match(url.searchParams.get('prompt'),/一般複核（未使用外掛知識庫）/);
   assert.match(url.searchParams.get('prompt'),/不要停止、要求重新送出或假稱已讀取知識庫/);
+  assert.match(url.searchParams.get('prompt'),/不可拆成逐字扣分/);
+  assert.match(url.searchParams.get('prompt'),/M 語意、STR 句構/);
   assert.ok(html.includes('href="'+teacher+'"'));
   assert.match(html,/用 @ 或外掛選單選取/);
   assert.deepEqual([...url.searchParams.keys()],['prompt']);

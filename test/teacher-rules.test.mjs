@@ -28,3 +28,15 @@ test('linked noun and verb agreement has one root deduction',()=>{
 });
 
 test('every multi-segment prompt has scoped omission checks',()=>{for(const q of db.sets)for(const i of q.items){assert.equal(i.plan.omissions.length,i.parts.length>1?i.parts.length:0);}});
+
+
+test('per-prompt lattice repairs two separate errors in one response',()=>{
+ const i=db.byId.get('exam115').items[1],a=i.basic.replace('into different','to different').replace('based on','based of');
+ const p=grade({items:[i]},[a]).parts[0];assert.equal(p.minimal,i.basic);assert.equal(p.score,3);assert.equal(p.marks.filter(m=>m.cost).length,2);
+});
+test('additional complete historical paraphrases and all scoped accepted alternatives remain valid',()=>{
+ for(const item of [...db.sets.flatMap(q=>q.items),...[...db.lessons.values()].map(l=>l.drill)])for(const a of item.plan.accepted)assert.equal(grade({items:[item]},[a]).score,4,a);
+});
+test('pending marks show bounded review range without assigning a grade',()=>{
+ const r=grade(db.sets[0],['I am not sure.','']);assert.equal(r.score,null);assert.ok(r.range[0]>=0&&r.range[1]<=4&&r.range[0]<=r.range[1]);
+});

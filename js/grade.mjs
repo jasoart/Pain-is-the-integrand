@@ -1,3 +1,4 @@
+import {matchLattice} from './precision.mjs';
 import {matchesExam,examCues} from './exams.mjs';
 import {constructions} from './rubric.mjs';
 import {planFor,teacherCodes,choiceCost,scoreFor} from './teacher-rules.mjs';
@@ -88,6 +89,8 @@ function edits(s,exact,item) {
   }
   function scan(re,cb) {for(const match of s.matchAll(re))cb(match)}
   if(!exact) {
+    const compound=matchLattice(s,planFor(item).lattice||[]);
+    if(compound?.length>1){for(const e of compound)add(e.pos,e.orig,e.fix,e.code,e.tag,e.why)}else{
     // The authored contrast belongs to this exercise and meaning only. Never
     // search for short fragments such as "take" as errors in free translation.
     if(item.practice){
@@ -167,6 +170,7 @@ function edits(s,exact,item) {
       const m=s.match(/\b(we|they|he|she|our school|i)\s+(?:has|have)\s+(set up|started|opened|visited|joined|met|built|left|moved|decided|finished)\b/i);
       if(m&&!/since|before|after|until|[;.].+\b/i.test(s.replace(/\.$/,'')))add(m.index,m[0],m[1]+' '+m[2],'T1','past','明確結束的過去時間通常搭配簡單過去式。');
     });
+    }
   }
   const first=s.search(/[a-zA-Z]/);
   if(first>=0 && /[a-z]/.test(s[first])){
@@ -220,7 +224,8 @@ function analyze(item,answer,i,choices,seen) {
   const base=cleanSentence(item.basic), adv=cleanSentence(item.advanced);
   const raw=cleanSentence(text);
   const alt=item.alternative&&cleanSentence(item.alternative.sentence);
-  const matches=t=>t===base || t===adv || t===alt || matchesExam(item,t);
+  const accepted=new Set(plan.accepted.map(cleanSentence));
+  const matches=t=>accepted.has(t)||matchesExam(item,t);
   const match=matches(raw);
   const list=text?edits(text,match,item):[];
   const marks=list.map((e,j)=>{
@@ -247,11 +252,12 @@ function analyze(item,answer,i,choices,seen) {
   const has=token=>[...forms(token)].some(form=>vocab.has(form));
   const found=[], checks=[];
   const omitted=new Set((plan.omissions||[]).filter(v=>cleanSentence(v.example)===stable).map(v=>v.unit));
+  const qualifierHits=!item.year&&!same?(plan.qualifiers||[]).filter(v=>cleanSentence(v.without)===stable):[];
   function ask(id,desc,detail,coverage=0,focusTag,chunk) {
     const key=i+'u'+id;
     const code=({sense:'M2',polarity:'M3',han:'M4',tense:'T3',extra:'M5'})[id]||'M1';
     const tag=focusTag||({polarity:'contrast',han:'strategy',tense:'perfect',extra:'form'})[id]||item.lesson.id;
-    const majorEligible=Number.isInteger(chunk)&&!id.toString().includes('x')&&plan.units[chunk]?.majorEligible===true;
+    const majorEligible=Number.isInteger(chunk)&&!id.toString().includes('x')&&!id.toString().startsWith('qual')&&plan.units[chunk]?.majorEligible===true;
     const selected=choices[key];
     const state=['ok','miss'].includes(selected)||(selected==='major'&&majorEligible)?selected:'';
     checks.push({id:key,code,teacherCode:teacherCodes[code]||code,tag,desc,detail,chunk,coverage,majorEligible,state,cost:choiceCost(state,majorEligible)});
@@ -269,6 +275,9 @@ function analyze(item,answer,i,choices,seen) {
       else ask(k,label,part,coverage,undefined,k);
     });
     if(!same){
+      for(const v of qualifierHits){
+        if(!checks.some(c=>c.chunk===v.chunk))ask('qual'+v.id,'核對「'+v.label+'」','原題「'+v.source+'」中的'+v.kind+'須保留，例如 '+v.phrase+'。若用其他方式傳達相同意思，可選意思相符。',1,v.tag,v.chunk);
+      }
       const neg=t=>/\b(?:not|never|no|without|neither|nor|nothing|nobody)\b/.test(t);
       if(neg(base)===neg(adv)&&neg(stable)!==neg(base)) {
         ask('polarity','肯定與否定','請核對原句的語氣。若用反義詞表達相同意思，可以保留。');
@@ -308,6 +317,7 @@ function analyze(item,answer,i,choices,seen) {
     deduction+=e.cost;
   }
   const score=zero ? 0 : (!text || missing) ? null : scoreFor(deduction,severe);
+  const range=!text?null:zero?[0,0]:[scoreFor(deduction+checks.filter(c=>!c.state).reduce((n,c)=>n+(c.majorEligible?1:.5),0),severe),scoreFor(deduction,severe)];
   const used=marks.filter(m=>!m.waived);
   // Point to words the student actually wrote, even if another clause is pending.
   const hit=item.parts.map((s,k)=>[s,k]).filter(([s])=>words(s).length>=2&&text.includes(s))
@@ -315,7 +325,7 @@ function analyze(item,answer,i,choices,seen) {
   const strength=zero?'':alt&&raw===alt&&text.includes(item.alternative.to)?'你用「'+item.alternative.to+'」表達「'+item.alternative.from+'」，這裡可以互換。'
     :hit?'你寫的「'+hit[0]+'」對應「'+item.chunks[hit[1]].replace(/[，。]$/,'')+'」。'
     :same&&!marks.length?'這句保留了原意，句型也符合可接受的譯法。':'';
-  return {text,found,checks,zero,severe,plan,marks,minimal,score,missing,same,strength,deduction:zero?4:deduction, tags:[...used.map(e=>e.tag),item.lesson.id]};
+  return {text,found,checks,zero,severe,plan,marks,minimal,score,range,missing,same,strength,deduction:zero?4:deduction, tags:[...used.map(e=>e.tag),item.lesson.id]};
 }
 
 // Do not diagnose missing punctuation or the word still being typed.
@@ -340,5 +350,6 @@ export function grade(q,answers,choices={}) {
   const errors=[...counts].sort((a,b)=>b[1]-a[1]);
   const codeCounts={};for(const p of active)for(const e of [...p.marks,...p.checks])if(e.cost){const c=e.teacherCode||e.code;codeCounts[c]=(codeCounts[c]||0)+1;}
   const tags=[...new Set([...errors.map(([tag])=>tag),...active.flatMap(p=>p.checks.filter(c=>!c.state).map(c=>c.tag)),...active.map(p=>p.tags.at(-1))])];
-  return {parts,missing,score,full,tags,errors,codeCounts,max:active.length*4};
+  const range=active.length?[active.reduce((n,p)=>n+p.range[0],0),active.reduce((n,p)=>n+p.range[1],0)]:null;
+  return {parts,missing,score,range,full,tags,errors,codeCounts,max:active.length*4};
 }

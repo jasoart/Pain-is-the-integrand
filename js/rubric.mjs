@@ -18,8 +18,8 @@ export function constructions(item, scan, add){
   // KB01/03 red lines: restrict to contexts with a clear correction.
   rule(/\b((?:[Tt]here) (?:have|has)) (?=(?:many|several|some|a lot of) (?:people|students|books|reasons|ways|problems)\b)/g,
     m=>m[1].replace(/(?:have|has)$/,'are'),'STR','there','存在句使用 there be；此處名詞為複數。');
-  rule(/\b(?:I am|we are|they are|he is|she is) (agree|very like)\b/gi,
-    m=>m[1].toLowerCase()==='agree'?'in agreement':'very fond of','STR','strategy','be 動詞後不能直接接另一個主要動詞；改用補語。');
+  rule(/\b((?:I am|we are|they are|he is|she is) agree)\b/gi,m=>m[1].replace(/ (?:am|are|is) /i,' ').replace(/^(he|she) agree$/i,'$1 agrees'),'STR','strategy','agree 是一般動詞，不直接接在 be 動詞後。');
+  if(/喜歡|喜愛|愛好/.test(item.zh))rule(/\b((?:I am|we are|they are|he is|she is) very like)\b/gi,m=>m[1].replace(/very like$/i,'very fond of'),'STR','strategy','此處表示喜歡，使用 like 或 be fond of。');
   rule(/^(?:Although|Though|Even though) [^,.!?]+,\s*(but )(?=\w)/gi,'','STR','although','讓步連接詞與 but 不重疊。');
   rule(/^Because [^,.!?]+,\s*(so )(?=\w)/gi,'','STR','because','原因子句與 so 不重疊。');
   rule(/\b(?:many|several|a few) (school|student|teacher|activity|country|problem|reason|disaster|group|book|friend|visitor|child)\b(?=\s+(?:has|have|is|are|can|will|should|may|need|want|in|at|and|or)\b|[.,!?]|$)/gi,

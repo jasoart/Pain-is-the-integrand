@@ -26,3 +26,5 @@ test('scoped errors identify a specific wrong span',()=>{
 test('linked noun and verb agreement has one root deduction',()=>{
  const p=grade({items:[db.sets[0].items[0]]},['Many senior high school has increased the number of activities.']).parts[0];const marks=p.marks.filter(m=>m.orig.includes('school'));assert.equal(marks.length,1);assert.equal(marks[0].cost,.5);assert.equal(marks[0].fix,'schools have');
 });
+
+test('every multi-segment prompt has scoped omission checks',()=>{for(const q of db.sets)for(const i of q.items){assert.equal(i.plan.omissions.length,i.parts.length>1?i.parts.length:0);}});

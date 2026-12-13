@@ -1,5 +1,5 @@
 const PREFIX='yixi-'+new URL(self.registration.scope).pathname+'-';
-const VERSION=PREFIX+'10';
+const VERSION=PREFIX+'11';
 const ASSETS=[
   'index.html','mark.svg','style.css','hills.svg',
   'js/app.mjs','js/feedback.mjs','js/exams.mjs','js/rubric.mjs','js/teacher-rules.mjs','js/vocab-levels.mjs','js/learning.mjs','js/icons.mjs','js/data.mjs','js/grade.mjs','js/store.mjs','js/insights.mjs',

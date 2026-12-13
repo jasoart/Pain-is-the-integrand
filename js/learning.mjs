@@ -1,10 +1,6 @@
-// A bounded logistic model ranks checks, never grades them. Each explicit
-// decision replaces the same exercise/slot. Replaying it is cheap and lets
-// a learner undo a label without leaving a gradient behind.
+// Fixed priority rules plus explicit review-history counts; no fitted weights or AI model.
 const limit=240;
 const initial=[-1.2,0.95,0.75,0.35,0.8,1.2,1.3,0.5,0.4];
-const dot=(w,x)=>w.reduce((sum,v,i)=>sum+x[i]*v,0);
-const sigmoid=z=>1/(1+Math.exp(-z));
 const size=s=>(s.match(/[a-z0-9]+/gi)||[]).length;
 export function features(item,part,check){
   const len=size(part.minimal),ref=Math.max(1,size(item.basic));
@@ -22,16 +18,18 @@ export function cleanSamples(data){
 export function feedback(rows,q,i,part,c,value){
   const key=q.id+'/'+c.id;
   const rest=rows.filter(r=>r.key!==key);
-  if(value==='ok'||value==='miss')rest.push({key,x:features(q.items[i],part,c),y:Number(value==='miss')});
+  if(['ok','miss','major'].includes(value))rest.push({key,x:features(q.items[i],part,c),y:Number(value!=='ok')});
   return rest.slice(-limit);
 }
 export function fit(rows){
-  const w=[...initial];
-  for(const {x,y} of cleanSamples(rows)){
-    const residual=y-sigmoid(dot(w,x));
-    for(let i=0;i<w.length;i++)w[i]+=0.24*(residual*x[i]-0.025*(w[i]-initial[i]));
-  }
-  return (item,part,check)=>sigmoid(dot(w,features(item,part,check)));
+  const history=cleanSamples(rows);
+  return (item,part,check)=>{
+    const x=features(item,part,check);
+    const base=0.25+0.2*x[2]+0.15*x[5]+0.1*x[4]+0.1*x[6]+0.05*x[1];
+    const similar=history.filter(r=>[2,3,4,5,6].every(i=>Math.abs(r.x[i]-x[i])<0.25));
+    const correction=similar.length?0.2*similar.reduce((s,r)=>s+(r.y?1:-1),0)/similar.length:0;
+    return Math.min(1,Math.max(0,base+correction));
+  };
 }
 export function prioritize(report,question,model){
   for(const [i,part] of report.parts.entries()){

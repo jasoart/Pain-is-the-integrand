@@ -246,6 +246,7 @@ function analyze(item,answer,i,choices,seen) {
   }
   const has=token=>[...forms(token)].some(form=>vocab.has(form));
   const found=[], checks=[];
+  const omitted=new Set((plan.omissions||[]).filter(v=>cleanSentence(v.example)===stable).map(v=>v.unit));
   function ask(id,desc,detail,coverage=0,focusTag,chunk) {
     const key=i+'u'+id;
     const code=({sense:'M2',polarity:'M3',han:'M4',tense:'T3',extra:'M5'})[id]||'M1';
@@ -263,6 +264,7 @@ function analyze(item,answer,i,choices,seen) {
       const coverage=matching.length/Math.max(1,important.length);
       const cues=!same&&item.year&&coverage>=.5?examCues(item,k,stable):[];
       if(cues.length)for(const c of cues)ask(c.slot?k+'x'+c.slot:k,c.desc,c.detail,coverage,c.tag,k);
+      else if(!same&&omitted.has(k))ask(k,label,part+'。這個語意單位可能被整段省略；若已用其他說法表達，請保留。',coverage,undefined,k);
       else if(same||coverage>=.65)found.push(label);
       else ask(k,label,part,coverage,undefined,k);
     });

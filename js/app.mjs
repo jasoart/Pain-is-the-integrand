@@ -542,9 +542,9 @@ function settings(){
   <label class="between setting">打字時提醒拼字與文法<input type="checkbox" id="live" ${live?'checked':''}></label>
   <small>停筆後只提醒一處，不先給解答。計時練習時關閉。</small>
   <label class="between setting">依核對紀錄調整提醒順序<input type="checkbox" id="learn" ${learn?'checked':''}></label>
-  <p>獨立作答後，小型排序模型會從你的核對結果即時學習。最多保留 240 筆題號、數值特徵與判斷，僅用來安排核對順序，不影響分數。</p>
+  <p>依固定優先規則及最近 240 筆明確核對結果安排複習順序；不使用 AI 或訓練模型，不影響分數。</p>
   <div class="between"><small id="sampleCount">已記錄 ${samples.length} 筆</small><button class="link" data-do="clearSamples" ${!samples.length?'disabled':''}>重設學習紀錄</button></div>
-  <h3>學習資料</h3><p>資料僅存於本機。更換裝置前請先匯出，備份含作答、收藏、筆記與草稿。排序模型的學習紀錄僅留在本裝置。</p>
+  <h3>學習資料</h3><p>資料僅存於本機。更換裝置前請先匯出，備份含作答、收藏、筆記與草稿。提醒排序的核對紀錄僅留在本裝置。</p>
   <div class="row"><button class="btn outline" data-do="export">${I('download')}匯出備份</button>
   <button class="btn outline" data-do="import">匯入備份</button><input type="file" id="file" accept=".json,application/json" hidden></div>
   <small id="importInfo"></small>`);

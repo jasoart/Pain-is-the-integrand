@@ -21,7 +21,7 @@ export function constructions(item, scan, add){
   rule(/\b((?:I am|we are|they are|he is|she is) agree)\b/gi,m=>m[1].replace(/ (?:am|are|is) /i,' ').replace(/^(he|she) agree$/i,'$1 agrees'),'STR','strategy','agree 是一般動詞，不直接接在 be 動詞後。');
   if(/喜歡|喜愛|愛好/.test(item.zh))rule(/\b((?:I am|we are|they are|he is|she is) very like)\b/gi,m=>m[1].replace(/very like$/i,'very fond of'),'STR','strategy','此處表示喜歡，使用 like 或 be fond of。');
   rule(/^(?:Although|Though|Even though) [^,.!?]+,\s*(but )(?=\w)/gi,'','STR','although','讓步連接詞與 but 不重疊。');
-  rule(/^Because [^,.!?]+,\s*(so )(?=\w)/gi,'','STR','because','原因子句與 so 不重疊。');
+  rule(/^Because [^,.!?]+,\s*(so )(?=(?:i|we|they|he|she|it|you|the|my|our|their|everyone|nobody)\b)/gi,'','STR','because','原因子句與 so 不重疊。');
   rule(/\b(?:many|several|a few) (school|student|teacher|activity|country|problem|reason|disaster|group|book|friend|visitor|child)\b(?=\s+(?:has|have|is|are|can|will|should|may|need|want|in|at|and|or)\b|[.,!?]|$)/gi,
     m=>m[1].toLowerCase()==='child'?'children':m[1].replace(/y$/i,'ie')+'s','N','few','many、several、a few 後接複數可數名詞。');
   rule(/\b(?:decide|decides|decided|hope|hopes|hoped|plan|plans|planned|promise|promised|manage|managed) (keep|go|visit|leave|help|study|learn|make|use|take|join|write|buy|choose|solve|protect|reduce|start|finish)\b(?=\s+(?:a|an|the|my|our|their|his|her|some|more|it|them|us)\b|[.!?])/gi,
@@ -79,6 +79,8 @@ export function constructions(item, scan, add){
       'have increased','T3','perfect','本題的「已經增加」要表達到現在的改變，複數 teachers 用 have increased。');
   }
   if(item.year===115 && item.index===1){
+    rule(/\b(?:according to|based on) the (students) (?=English (?:ability|proficiency|level)\b)/gi,
+      "students'",'N','strategy','要表達「學生的英語能力」，在複數 students 後加撇號，也可以用 their。');
     rule(/\b(?:divide|divides|dividing|divided) (?:the |their )?students (to|in) (?:different |several )?groups\b/gi,
       'into','P5','divide','把學生分成不同組別，用 divide students into groups。');
     rule(/\b(?:according|based) (with|by) (?:the |their )?(?:english|level)\b/gi,

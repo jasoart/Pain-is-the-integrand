@@ -142,3 +142,12 @@
 跟著師傅學做紙傘
 剛開始學做紙傘時，/我以為最困難的部分是畫出美麗的圖案。|When I first learned to make paper umbrellas,/I thought the hardest part was painting beautiful designs.|As a beginner at making paper umbrellas, I assumed that painting attractive patterns would be the greatest challenge.|super
 練習了幾個月之後，/我才明白真正需要耐心的/是把每一根傘骨排整齊。|Only after months of practice/did I realize that what really required patience/was lining up all the ribs of the umbrella evenly.|It took me months of practice to discover that arranging each umbrella rib evenly was the real test of patience.|only
+臺南的芒果攤|基礎
+每年夏天，/我和家人/都會去臺南的市場買芒果。|Every summer,/my family and I/go to a market in Tainan to buy mangoes.|Each summer, I visit a market in Tainan with my family to buy mangoes.|present
+攤販常讓我們先嚐一小塊，/再決定要買哪一種。|The vendors often let us try a small piece/before we decide which kind to buy.|Before we decide which variety to buy, the vendors often give us a small piece to taste.|let
+老樹上的小牌子|進階
+近年來，/我們鎮上有許多老樹/掛上了小牌子。|In recent years,/many old trees in our town/have been fitted with small signs.|Over the past few years, small signs have been attached to many of the old trees in our town.|passive
+除了標示樹齡，/每塊牌子還講述了/這棵樹和一位當地居民的故事。|In addition to showing the age of the tree,/each sign tells/a story about the tree and a local resident.|Each sign not only gives the tree's age but also tells a story about a local resident and the tree.|besides
+新竹的風與米粉|挑戰
+新竹適合製作米粉的原因之一，/是當地的強風/能讓米粉迅速乾燥。|One of the reasons Hsinchu is a good place to make rice noodles/is that the strong winds there/can dry the noodles quickly.|The strong winds that can dry rice noodles so quickly are one reason why Hsinchu is ideal for making them.|one
+要是當地沒有這樣的風，/米粉或許就不會成為/這座城市最有名的特產之一了。|If it had not been for these winds,/rice noodles might not have become/one of the city's most famous local specialties.|Had it not been for these winds, rice noodles might never have become one of Hsinchu's best-known specialties.|would

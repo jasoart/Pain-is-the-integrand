@@ -244,3 +244,18 @@ exam115|more and more>an increasing number of|based on their English ability>acc
 exam114|the greatest driving force>the most powerful driving force|appeared in science fiction movies in the past>once appeared in science fiction films|「最大」要有最高程度。可用 the greatest driving force，或用 Nothing ... more than ... 改寫。注意 progress 通常不可數。|用 appeared 交代過去，用 are now becoming 呈現正在發生的改變。one by one 才有「逐一」的意思。
 exam113|visit famous temples>visiting well-known temples|Besides praying>In addition to praying|「每逢」可用 every election season。see 後接人和原形動詞或 V-ing，改被動可寫 be seen visiting。|besides 和 in addition to 表示另有目的，後接 praying。注意 pray for 與 show respect for 的搭配。
 exam112|has shown time and again>has repeatedly shown|goals that all people pursue>goals pursued by all human beings|「一再」可用 repeatedly 或 time and again。cause 可直接接 disasters，lead 後要保留 to。|把 avoiding 和 ensuring 並列作主詞。也可用人作主詞，但仍要譯出 should、所有人和追求的目標。
+school48|during our lunch break>at lunchtime|building a nest out of grass>using grass to build a nest|每週三是固定活動。主詞是老師一人，take 要加 s。|「正在築巢」用 saw a bird building。out of grass 交代巢的材料。
+school49|who want to join>who wish to join|in front of others>in front of other people|want 的主詞是學生們，has doubled 的主詞卻是單數的 number。「增加一倍」就是變為兩倍。|used to 後接原形 be。afraid of 的 of 是介系詞，後面的動作用 singing。
+school50|whether we had measured>if we had measured|might have affected>may have affected|先量水溫，後被問。用 had measured 表示先後，whether 後維持主詞在前的語序。|Only then 放句首，把 did 移到 we 前面。推測過去可能造成的影響，用 might have affected。
+tech48|At the supermarket>In the supermarket|This way>In this way|can 後接原形 use。用手機做什麼，可再接 to scan。|把「哪個農場」整組移到前面。間接問句用 the fruit comes from，保留句尾的 from。
+tech49|have started using>have begun using|at once>at a time|in recent years 對應現在完成式。顧客有多位，所有格的撇號放在 customers 的 s 後。|主詞若是機器人，可用 have trouble moving。若以「移動」當主詞，就用 moving 起頭。
+tech50|harder and harder>increasingly difficult|check their identity>verify their identity|software 是不可數名詞，用 makes。先用 it 佔受詞的位置，再用 to tell 補出難以做到的事。|how 後先放形容詞 anxious，再放 the caller sounds。對方性別不明，所有格可用 their。
+world48|hands out>gives out|spend the night>stay overnight|把這一組志工視為一個團體時，動詞配合 group 用單數 hands。|where 後接 they can，保持直述語序。也可以簡寫成 where to spend the night。
+world49|each year>every year|prevent birds from hitting>keep birds from hitting|die 是不及物動詞。「因為」後有主詞和動詞時，直接接在 because 後。|prevent 後先放要保護的鳥，再接 from hitting。hit 加上 ing 時要重複 t。
+world50|at first glance>at first sight|normally use>usually use|cut by 表示減少的量，cut to 表示減少後剩下的量。別把「減少相同的量」譯成用水量相同。|先找主詞 how much water a household can save，動詞用 depends。on 後並列兩個問句，分別用 many 和 much。
+local48|Every summer>Each summer|let us try>allow us to try|每年都去買芒果是習慣。主詞含家人和我，用 go，後面的 to buy 說明去市場的目的。|let us 後直接接 try。決定買哪一種可用 decide which kind to buy。
+local49|In recent years>Over the last few years|In addition to>Besides|老樹是被掛上牌子的對象。用複數主詞 trees 搭配 have been fitted with，表達近年來的變化。|in addition to 的 to 是介系詞，後接 showing。每塊牌子用 each sign，動詞用 tells。
+local50|reasons Hsinchu>reasons why Hsinchu|most famous>best-known|先找出主幹 One of the reasons is that，再補上新竹適合做米粉這件事。reasons 是複數，主詞核心 one 是單數。|回頭假想當時沒有強風，用 If it had not been for。結果只是推測，保留 might not have become。
+life48|Every day after school>After school each day|cross the street>cross the road|walk home 的 home 表示方向，前面不用 to。用 with my younger sister 交代陪誰走。|提醒妹妹做某事用 remind her to。過馬路前看左右兩邊可說 look both ways。
+life49|Although>Even though|prevent him from>keep him from|not everyone 保留了有人喜歡、有人不喜歡的可能。若用 no one 就變成沒有人喜歡。|握緊牽繩的目的是避免狗嚇到路人。prevent 後先放狗的代名詞 him，再接 from scaring。
+life50|began to help>started to help|a few hours each week>a few hours a week|把開始幫忙的時間放在 It was not until 後，接著用 that 引出當時才有的體會。|What my mother needs most 整段作主詞。not 和 but 後分別放一句感謝和幾個小時，都是名詞片語。

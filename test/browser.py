@@ -34,9 +34,62 @@ def exercise(browser, base):
         if os.getenv('YIXI_SCREENSHOTS'):
             t.screenshot(path=os.path.join(os.environ['YIXI_SCREENSHOTS'],name+'.png'))
 
+    def check_review(blocked=False):
+        before=t.url
+        review=sel('#grade details.teacher')
+        if not review.evaluate('el=>el.open'):
+            review.locator(':scope > summary').click()
+        panel=review.locator('.handoff')
+        field=panel.locator('textarea[readonly]')
+        prompt=field.input_value()
+        assert all(sel('#ans'+str(i)).input_value() in prompt for i in range(2))
+        assert not any(s in prompt for s in ('外掛','KB01','plugin','Draft in progress.','A new draft.'))
+        link=panel.locator('a')
+        expect(link).to_have_count(1)
+        expect(link).to_have_attribute('href','https://chatgpt.com/')
+        if blocked:
+            t.evaluate("""Object.defineProperty(navigator.clipboard,'writeText',{
+                configurable:true,value:()=>Promise.reject(new DOMException('Denied','NotAllowedError'))
+            })""")
+        else:
+            context.grant_permissions(['clipboard-read','clipboard-write'],origin=t.evaluate('location.origin'))
+        try:
+            panel.locator('[data-do=copyReview]').click()
+            expect(panel.locator('[role=status]')).to_contain_text('已選取' if blocked else '已複製')
+            if blocked:
+                expect(field).to_be_visible()
+                expect(field).to_be_focused()
+                assert field.evaluate('el=>el.value.slice(el.selectionStart,el.selectionEnd)')==prompt
+            else:
+                assert t.evaluate('navigator.clipboard.readText()')==prompt
+            assert t.url==before and len(context.pages)==1
+        finally:
+            if blocked:
+                t.evaluate('delete navigator.clipboard.writeText')
+            else:
+                context.clear_permissions()
+
     t.goto(base+'#practice')
     expect(sel('#offline')).to_have_text('離線可用',timeout=12000)
     expect(sel('.titleline')).to_contain_text('共享書架')
+    t.click('a[href="#featured"]')
+    expect(sel('#list [role=status]')).to_have_text('共 15 組')
+    click('previewBank')
+    expect(sel('.bankPreview').first).to_contain_text('每週三')
+    expect(sel('.bankPreview').first).not_to_contain_text('Every Wednesday')
+    sel('#level').select_option('挑戰')
+    expect(sel('#list .listrow')).to_have_count(5)
+    click('select','#list')
+    expect(sel('.qid')).to_have_text('#257')
+    click('next','.actions')
+    expect(sel('.qid')).to_have_text('#258')
+    click('all')
+    t.click('nav a[href="#bank"]')
+    click('reset')
+    click('previewBank')
+    click('select','#list')
+    expect(sel('.qid')).to_have_text('#001')
+    print('Featured questions, Chinese preview and filtered navigation passed.')
     click('goal')
     sel('[data-do=saveGoal][data-i="2"]').click()
     click('tip')
@@ -67,6 +120,7 @@ def exercise(browser, base):
     expect(sel('#grade .score')).to_contain_text('2 處待核對')
     expect(sel('#goal')).to_contain_text('1 / 2')
     shot('result')
+    check_review()
     sel('#grade .uncertain [data-v=miss]').first.click()
     expect(sel('#grade .score')).to_contain_text('1 處待核對')
     initial=stored('attempts')[0]['when']
@@ -92,6 +146,8 @@ def exercise(browser, base):
     sel('#ans0').press('Control+Enter')
     expect(sel('#grade .score')).to_contain_text('8 / 8')
     assert len(stored('attempts'))==2 and stored('attempts')[1]['help']
+    check_review(blocked=True)
+    print('Standalone ChatGPT prompt, full clipboard copy and manual fallback passed.')
     t.reload()
     click('grade')
     assert len(stored('attempts'))==2

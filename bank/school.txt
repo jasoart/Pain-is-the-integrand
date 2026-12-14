@@ -142,3 +142,12 @@
 校刊上的不同聲音
 校刊的價值/在於讓意見不同的學生/有機會了解彼此。|The value of the school magazine/lies in giving students with different views/a chance to understand one another.|What makes a school magazine valuable is the opportunity it offers students who disagree to understand each other.|lie
 無論我們多麼不同意某篇文章的觀點，/都應該先弄清楚作者想表達什麼。|However strongly we disagree with the views in an article,/we should first find out what the writer means.|No matter how much we disagree with an article, we should first make sure we understand what its author is trying to say.|however
+午休時的鳥巢|基礎
+每週三午休時，/我們的生物老師/都會帶我們在校園裡賞鳥。|Every Wednesday during our lunch break,/our biology teacher/takes us birdwatching on campus.|Our biology teacher takes us out to watch birds on campus at lunchtime every Wednesday.|present
+上週，/我們看見一隻鳥/正在用草築巢。|Last week,/we saw a bird/building a nest out of grass.|Last week, we watched as a bird used grass to build its nest.|sight
+不用試唱的合唱團|進階
+自從我們學校取消試唱以來，/想加入合唱團的學生人數/已經增加了一倍。|Since our school stopped holding auditions,/the number of students who want to join the choir/has doubled.|Twice as many students want to join the choir now as when our school still held auditions.|number
+有些學生坦言，/他們以前很怕/在別人面前獨自唱歌。|Some students admitted/that they used to be afraid/of singing alone in front of others.|Some students confessed that they had once been scared to sing solo in front of other people.|used
+科展上的一個提問|挑戰
+在科展上，/一名學生問我們/是否每天都在同一時間測量水溫。|At the science fair,/a student asked us/whether we had measured the water temperature at the same time each day.|A student at the science fair asked if we had taken the temperature of the water at the same time every day.|whether
+我們直到那時才發現，/這個看似微不足道的細節/可能影響了實驗結果。|Only then did we realize/that this seemingly minor detail/might have affected the results of our experiment.|It was not until then that we realized this apparently trivial detail could have influenced the outcome of our experiment.|only

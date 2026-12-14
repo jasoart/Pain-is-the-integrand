@@ -195,7 +195,30 @@ const expansions=[
 ];
 // Remove constructions whose grammaticality can legitimately depend on
 // broader context: "and also", reason is because, adjective choice, etc.
+// Generate inflection errors only at known verb positions in this translation.
+// Restrict the lexicon so adverbs after can/should (e.g. "still") and nouns
+// after do are not mistaken for verbs.
+const verbs='allow ask avoid become borrow bring buy cause change choose come conduct decide divide do drop encourage enjoy ensure express find follow forget get give go guarantee have help hold improve increase join keep know learn leave let like listen live make mean meet miss need notice offer organize participate play practice prevent produce protect provide raise reach read reduce remember respect return run save see share show speak spend start stay study take teach tell think try understand use visit wait want watch work write'.split(' ');
+const third=v=>({have:'has',go:'goes',do:'does'})[v]||v.replace(/([^aeiou])y$/,'$1ie').replace(/(ch|sh|ss)$/,'$1e')+'s';
+const singular=new Map(verbs.map(v=>[third(v),v]));
+export const baseVerb=word=>singular.get(word);
+const afterAuxiliary=new RegExp('\\b(?:did not|does not|do not|(?:can|could|may|might|must|should|will|would)(?: not)?) ('+verbs.join('|')+')\\b','gi');
 const precise=[
+ // Indirect questions and inversion: only apply to a complete reference match.
+ [/\bwhich farm (the fruit comes) from\b/g,()=> 'does the fruit come','ORD','question','find out 後接間接問句，主詞 the fruit 在動詞 comes 前，不加 does。'],
+ [/\bwhere (they can) spend the night\b/g,()=> 'can they','ORD','question','tell 後面說明可以在哪裡過夜，用直述語序 they can。'],
+ [/\bwhether (we had) measured\b/g,()=> 'had we','ORD','whether','whether 引導的名詞子句用直述語序，主詞 we 放在 had 前。'],
+ [/^Only then (did we realize)\b/g,()=> 'we realized','ORD','only','Only then 放在句首要倒裝。用 did 表示過去，主要動詞用原形 realize。'],
+ [/^It was not until [^,.]+ (that I realized)\b/g,()=> 'I realized','STR','until','It was not until ... that ... 用 that 引出當時才發生的事。'],
+ [/\b(?:prevent|keep) (?:birds|him) from (hitting|scaring)\b/g,m=>m[1]==='hitting'?'hit':'scare','F','prevent','from 是介系詞，後面要用動名詞。'],
+ [/\bremind her (to look) both ways\b/g,()=> 'look','F','remind','remind someone to do something 表示提醒某人做某事。'],
+ [/\blet us (try) a small piece\b/g,()=> 'to try','F','let','let 是使役動詞，受詞 us 後面直接用原形 try。'],
+ [/\bdepend(?:s)? (on) how many\b/g,()=> 'of','P','strategy','表示「取決於」用 depend on，再接 how many 引導的子句。'],
+ [afterAuxiliary,m=>third(m[1].toLowerCase()),'F','modal','人稱或時態由助動詞表達，後面的主要動詞要用原形。'],
+ [/\b(?:he|she|it|everyone|my (?:father|mother|friend)|our (?:biology )?teacher|this habit|each sign) ([a-z]+s)\b/gi,m=>singular.get(m[1].toLowerCase()),'SV','agreement','這裡的主詞是第三人稱單數，現在簡單式的動詞要用單數形式。'],
+ [/\b(?:we|they|you|I) ([a-z]+)\b/gi,m=>verbs.includes(m[1].toLowerCase())?third(m[1].toLowerCase()):null,'SV','agreement','主詞是 I、you、we 或 they，一般動詞的現在簡單式不用第三人稱單數字尾。'],
+ [/\b((?:classmates|residents|opponents|students|employees|customers|diners)') (?=[a-z])/gi,m=>m[1].slice(0,-1),'N','strategy','這裡表示所屬關係。以 s 結尾的複數名詞在 s 後加撇號。'],
+ [/\b(?:two|three|four|five|ten|twenty|thirty|fifty) (?:more |fewer |exchange )?(minutes|years|weeks|hours|days|times|groups|languages|students|schools|countries|meters|pairs)\b/gi,m=>m[1]==='countries'?'country':m[1].slice(0,-1),'N','few','這裡的數量大於一，後面的可數名詞需要複數形式。'],
  [/\bone that (interests) them\b/g,()=> 'interest','SV','agreement','that 指單數 one，關係子句裡的動詞也用單數 interests。'],
  [/\bbooks (?:that |which )?they have (read) and take\b/g,()=> 'read them','STR','relative','read 的受詞已由先行詞 books 表達，句尾不再加 them。'],
  [/\b(?:have|has) (?:already )?(increased|installed|raised|changed|improved|developed|started|finished)\b/gi,m=>m[1].replace(/(?<=install|start|finish)ed$|d$/i,''),'T','perfect','完成式用 have 或 has 加過去分詞。這裡要保留動詞的過去分詞字尾。'],

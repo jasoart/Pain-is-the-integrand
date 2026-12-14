@@ -57,7 +57,7 @@ function assess(question,values,decisions,back=''){
   catch(error){
     console.error('本機批改無法完成',error.name);
     const parts=question.items.map((_,i)=>({text:values[i]?.trim()||'',checks:[]}));
-    openDialog('本機比對未完成',`<p>已保留作答，這次不計分。可以重試或請名師複核。</p>
+    openDialog('本機比對未完成',`<p>已保留作答，這次不計分。可以重試或用 ChatGPT 複核。</p>
       ${reviewPanel(question,parts)}
       ${back?`<button class="btn outline" data-do="${back}">回到作答</button>`:''}`);
     return null;
@@ -167,8 +167,8 @@ function route() {
   flush();clearTimeout(filterTimer);
   screen=location.hash.slice(1);
   if(screen==='pending'){reviewTab='pending';screen='review'}
-  if(screen==='exams'){
-    filters={...emptyFilter(),kind:'exam'};screen='bank';
+  if(screen==='exams'||screen==='featured'){
+    filters={...emptyFilter(),kind:screen==='exams'?'exam':'featured'};screen='bank';
   }
   const target=/^exam-(\d{3})$/.exec(screen);
   if(target&&db.byId.has('exam'+target[1])){
@@ -212,15 +212,19 @@ function timeControls(){
 function practice() {
   const count=Object.values(records).filter(pending).length;
   main.innerHTML=`<header class="landscape">
-      <div><h1>中譯英練習</h1><div id="goal"></div></div>
+      <div class="bannerText">
+        <div class="kicker" lang="en">GSAT ENGLISH</div>
+        <h1>中譯英練習</h1>
+        <div class="row bannerTools"><div id="goal"></div>${endTime?'':`<a class="newSets" href="#featured">本期新題 ${I('arrow',16)}</a>`}</div>
+      </div>
     </header>
-    ${queue.length?`<div class="between filterbar">${reviewList?'複習清單':q.exam&&queue.every(id=>db.byId.get(id)?.exam)?'歷屆原題':'篩選結果'}　${queue.indexOf(q.id)+1} / ${queue.length}<button class="link" data-do="all">退出清單 ${I('close',15)}</button></div>`:''}
+    ${queue.length?`<div class="between filterbar">${reviewList?'複習清單':q.exam&&queue.every(id=>db.byId.get(id)?.exam)?'歷屆原題':queue.every(id=>db.byId.get(id)?.featured)?'本期新題':'篩選結果'}　${queue.indexOf(q.id)+1} / ${queue.length}<button class="link" data-do="all">退出清單 ${I('close',15)}</button></div>`:''}
     <div class="columns"><div class="left"><article class="paper panel">
       <div class="between paperhead">
         <div class="row titleline"><span class="qid">#${pad(q.no)}</span><h2>${esc(q.title)}</h2></div>
         <div class="row controls">${timeControls()}</div>
       </div>
-      <div class="meta"><span class="tag">${topics[q.topic]}</span>${q.exam?'':`<span class="level lvl${levels.indexOf(q.level)}"><i></i>${q.level}</span>`}<span>${q.label}</span><span>共 8 分</span></div>
+      <div class="meta"><span class="tag">${I('books',15)}${topics[q.topic]}</span>${q.exam?'':`<span class="level lvl${levels.indexOf(q.level)}"><i></i>${q.level}</span>`}<span>${q.featured?'新題 · 仿擬題':q.label}</span><span>共 8 分</span></div>
       <div id="resume"></div>
       ${q.items.map((item,i)=>sentenceView(item,i,draft.a[i],words(draft.a[i]).length,steps[i],endTime,hint(i))).join('')}
       <div class="actions"><button data-do="refs" class="quiet" ${endTime?'disabled':''} aria-expanded="${showRefs}">${I('book')}參考答案</button>
@@ -431,9 +435,9 @@ function repairSubmit(){
  const result=assess({items:[item]},[input],{},'resumeRepair');
  if(!result)return;
  const p=result.parts[0],ok=p.score===4&&!p.missing;
- if(p.missing)repairSession.review=reviewPanel({items:[item]},[p]);
+ if(!ok)repairSession.review=reviewPanel({items:[item]},[p]);
  const errors=p.marks.filter(m=>m.cost).map(m=>m.orig+' → '+m.fix+'：'+m.why);
- const message=ok?'此句 4/4，進入下一階段。':errors.length?errors.join('；')+'。請重新作答。':p.missing?'這個譯法尚未被離線規則辨識，不判錯；可再用其他譯法或請名師複核。尚不標記精熟。':'目前 '+p.score+'/4，請依原句語意重新翻譯。';
+ const message=ok?'此句 4/4，進入下一階段。':errors.length?errors.join('；')+'。請重新作答。':p.missing?'這個譯法尚未被離線規則辨識，不判錯；可再用其他譯法或用 ChatGPT 複核。尚不標記精熟。':'目前 '+p.score+'/4，請依原句語意重新翻譯。';
  finishRepair(ok,message);
 }
 function repairQuiz({i}){
@@ -463,6 +467,14 @@ function coachPanel() {
      <button class="btn primary" data-do="drill" data-tag="${lesson.id}">${I('pen',16)}試著翻這一句</button></div>
    <details><summary>再做兩題選擇練習</summary><div id="micro">${micro(lesson)}</div></details>${nextPractice(lesson)}`;
 }
+function scoreSummary(r){
+  return `<div class="scoreSummary${r.missing?' pending':''}">
+    <div class="score" role="status">${r.missing?`<b>${r.missing}</b> 處待核對`:`<b>${r.score}</b> / ${r.max} 分`}
+      <small>${r.help?'已看解答 · ':''}${r.missing?`暫估 ${r.range[0]}–${r.range[1]} / ${r.max} 分`:'練習估分'}</small></div>
+    ${r.full?`<div class="split">${r.parts.map((p,i)=>`<div>第 ${i+1} 句 <b>${p.score==null?p.range[0]+'–'+p.range[1]+' / 4':p.score+' / 4'}</b>
+      <progress aria-label="第 ${i+1} 句${p.score==null?'估分下限':'得分'}" value="${p.range[0]}" max="4"></progress></div>`).join('')}</div>`:''}
+    </div>`;
+}
 function renderResults() {
   const out=$('results');if(!out)return;
   let result='';
@@ -472,19 +484,17 @@ function renderResults() {
     result=`<section class="panel block" id="grade" tabindex="-1">
       <div class="between"><h2>${r.full?'雙句批改':'單句練習'}</h2>
       <button data-do="wrong" class="mini" aria-pressed="${!!review}">${I(review?'check':'plus',15)}${review?'已加入錯題':'加入錯題'}</button></div>
-      <div class="score" role="status">${r.missing?`<b>${r.missing}</b> 處待核對`:`<b>${r.score}</b> / ${r.max} 分`}<small>${report.help?'已看解答 · ':''}練習估分</small></div>
-      ${r.full?`<div class="split">${r.parts.map((p,i)=>`<span>第 ${i+1} 句　${p.score==null?'待核對':p.score+' / 4'}</span>`).join('')}</div>`:''}
+      ${scoreSummary(r)}
       ${r.score!=null&&r.score<=r.max/2?`<div class="callout">先做一件事　找出中文裡「誰做什麼」，用英文寫出主詞和動詞，再補細節。</div>`:''}
-      <p class="muted">${r.missing?'待核對項先不扣分。請逐項確認，或請名師複核後回來選擇。':'本站提供離線估分。一般錯誤扣 0.5 分，同字同錯只扣一次。'}${r.full?'':'單句不計入完成組數。'}</p>
+      <p class="muted">${r.missing?'區間依待核對項目試算。請逐項確認，或用 ChatGPT 複核後回來選擇。':'本站提供離線估分。一般錯誤扣 0.5 分，同字同錯只扣一次。'}${r.full?'':'單句不計入完成組數。'}</p>
       <div class="row resultLinks">
         ${r.missing?`<button class="link" data-do="outstanding">前往待核對處 ${I('next',15)}</button>`:''}
         <button class="link" data-do="reveal">${I('book',16)}雙版本譯文</button>
         <button class="link" data-do="coach">${I('target',16)}考點快練</button>
       </div>
-      ${r.missing?`<details class="teacher"><summary>請學測中譯英名師複核</summary>${reviewPanel(q,r.parts)}</details>`:''}
+      ${reviewPanel(q,r.parts)}
       ${r.parts.map((p,i)=>analysis(p,i,q.items[i])).join('')}
       ${Object.keys(r.codeCounts||{}).length?`<p class="muted">本次失分　${Object.entries(r.codeCounts).map(([k,n])=>esc(categories[k]?.[0]||k)+' × '+n).join('、')}</p>`:''}
-      ${r.missing?'':`<details><summary>對估分有疑問？請名師複核</summary>${reviewPanel(q,r.parts)}</details>`}
       <div class="row"><button class="btn outline" data-do="retry">${I('redo')}重新練習</button><button class="btn primary" data-do="next">下一組 ${I('arrow')}</button></div>
     </section><section id="coachResult" class="panel block">${coachPanel()}</section>`;
   }
@@ -577,9 +587,9 @@ function inspect({id}){
 function inspection(){
   const {item,entry,result:r}=checkSession;
   openDialog(esc(item.title),`<small>${date(entry.when)} · ${entry.help?'曾查看解答':'未先查看解答'} · 保存原作答日期</small>
-    <div class="score" role="status">${r.missing?`<b>${r.missing}</b> 處待核對`:`<b>${r.score}</b> / ${r.max} 分`}<small>練習估分</small></div>
-    ${r.missing?`<p>同義改寫可以保留。每次選擇會更新這筆紀錄，草稿不受影響。</p>
-      <details><summary>請學測中譯英名師複核</summary>${reviewPanel(item,r.parts)}</details>`:''}
+    ${scoreSummary(r)}
+    ${r.missing?`<p>同義改寫可以保留。每次選擇會更新這筆紀錄，草稿不受影響。</p>`:''}
+    ${reviewPanel(item,r.parts)}
     ${r.parts.map((part,i)=>analysis(part,i,item.items[i],false,true)).join('')}
     <details><summary>對照參考答案</summary>${item.items.map((x,i)=>r.parts[i].text?`<h3>第 ${i+1} 句</h3>${versions(x)}${points(x)}`:'').join('')}</details>
     ${entry.score!==r.score?`<div class="callout">新版規則的估分與原紀錄不同，確認後才會更新。<button class="link" data-do="applyGrade">套用這次估分 ${I('check',16)}</button></div>`:''}
@@ -616,9 +626,10 @@ function selectHtml(id,title,opts,value) {
 function searchBox(query,placeholder) {
   return `<label class="search">${I('search')}<input type="search" aria-label="搜尋" id="search" maxlength="80" value="${esc(query)}" placeholder="${placeholder}"></label>`;
 }
+let previewBank=false;
 function bank(){
   main.innerHTML=`<div class="between heading"><h1>練習題庫</h1><div class="row"><button class="quiet" data-do="reset">清除篩選</button><button class="btn outline" data-do="print">${I('print',17)}列印題本</button></div></div>
-    <div class="row categories">${tabs({'':'全部','exam':'歷屆原題','mock':'仿擬題','source':'原檔示例'},filters.kind||'','category')}</div>
+    <div class="row categories">${tabs({'':'全部','featured':'本期新題','exam':'歷屆原題','mock':'仿擬題','source':'原檔示例'},filters.kind||'','category')}</div>
     <div class="filter">${searchBox(filters.query,'搜尋年度、#題號、單字或考點')}
     ${selectHtml('topic','全部主題',topics,filters.topic)}
     ${filters.kind==='exam'?'<select id="level" disabled aria-label="歷屆原題"><option>歷屆原題</option></select>':selectHtml('level','全部難度',Object.fromEntries(levels.map(l=>[l,l])),filters.level)}
@@ -661,12 +672,14 @@ function list(){
     const r=records[x.id]||{},entry=reviewTab==='review'?r.wrong??r.last:r.last;
     return `<section class="listrow">
       <button data-do="${reviewing&&reviewTab==='pending'?'inspect':'select'}" data-id="${x.id}" class="opener">
-      <span class="qid">#${pad(x.no)}</span><span class="listname"><b>${x.title}</b><small>${metadata(x)} ${x.source?' · 原檔':''}</small></span>
+      <span class="qid">#${pad(x.no)}</span><span class="listname"><b>${x.title}</b><small>${metadata(x)} ${x.source?' · 原檔':''}</small>
+      ${!reviewing&&previewBank?`<span class="bankPreview">${x.items.map((a,i)=>`<span>${i+1}. ${esc(a.zh)}</span>`).join('')}</span>`:''}</span>
       ${reviewing&&entry?`<small>${date(entry.when)}<br>${entry.score==null?'待確認':entry.score+' / '+(entry.a.every(a=>a.trim())?8:4)}</small>`:r.done?`<span class="good">${I('checkring',18)}</span>`:''}</button>
       ${reviewing&&entry?`<button data-do="${reviewTab==='review'?'past':'inspect'}" data-id="${x.id}" class="mini">${reviewTab!=='review'&&entry.score==null?'核對':'回顧'}</button>`:''}
       <button data-do="${reviewing&&reviewTab==='review'?'master':'star'}" data-id="${x.id}" class="round" title="${reviewing&&reviewTab==='review'?'已掌握':'切換收藏'}" aria-label="${reviewing&&reviewTab==='review'?'從錯題本移除':'切換收藏'}" aria-pressed="${reviewing&&reviewTab==='review'?false:!!r.saved}">${I(reviewing&&reviewTab==='review'?'check':'bookmark')}</button></section>`;
   }).join('');
-  $('list').innerHTML=`<div class="between listhead"><span role="status">共 ${items.length} 組</span>
+  $('list').innerHTML=`<div class="between listhead"><span class="row"><span role="status">共 ${items.length} 組</span>
+      ${!reviewing&&rows?`<button class="link" data-do="previewBank" aria-pressed="${previewBank}">${I('book',16)}${previewBank?'收起題目':'預覽題目'}</button>`:''}</span>
     ${rows?`<button class="link" data-do="${reviewing&&reviewTab==='pending'?'inspect':'select'}" data-id="${items[page*PAGE].id}">${reviewing?(reviewTab==='pending'?'繼續核對':'開始複習'):'從這裡開始'} ${I('arrow')}</button>`:''}</div>
     <div class="panel">${rows||`<div class="empty">${I('book',30)}<p>${!reviewing?'找不到符合的題目，試試縮短關鍵字。':reviewTab==='pending'?'目前沒有待核對的作答。自由改寫未被辨識時，可來這裡繼續核對。':reviewTab==='review'?'還沒有待複習的題目。批改時可加入錯題本。':reviewTab==='saved'?'按下題目旁的書籤即可收藏。':'完成批改後，這裡會保留每組最近一次的作答。'}</p><a href="#practice" class="link">回到練習 ${I('arrow')}</a></div>`}</div>${paginate(items.length)}`;
 }
@@ -674,7 +687,7 @@ function past(id){
   const data=records[id], entry=reviewTab==='review'?data.wrong??data.last:data.last;
   const item=db.byId.get(id),result=assess(item,entry.a,entry.choices);
   if(!result)return;
-  openDialog(item.title,`<p>${date(entry.when)} · ${entry.help?'曾查看解答':'未查看解答'} · ${result.score==null?'待核對':result.score+' / '+result.max}</p>${result.missing?reviewPanel(item,result.parts):''}${item.items.map((x,i)=>{
+  openDialog(item.title,`<p>${date(entry.when)} · ${entry.help?'曾查看解答':'未查看解答'} · ${result.score==null?'待核對':result.score+' / '+result.max}</p>${reviewPanel(item,result.parts)}${item.items.map((x,i)=>{
     const p=result.parts[i];return `<div class="compare"><b>${x.zh}</b><p class="en answer">${esc(p.text)||'未作答'}</p>
     ${p.minimal!==p.text?`<div class="version">最小修改</div><p class="en">${esc(p.minimal)}</p>`:''}
     ${p.marks.filter(e=>!e.waived).map(e=>`<p>${e.code} · ${e.why}</p>`).join('')}
@@ -779,14 +792,14 @@ function gradeDrill(choice){
 }
 async function copyReview(_,button){
   const panel=button.closest('.handoff'),field=panel.querySelector('textarea'),message=panel.querySelector('[role="status"]');
-  try{await navigator.clipboard.writeText(field.value);message.textContent='已複製。請先開啟 ChatGPT 並選取名師外掛，再貼上及送出。'}
+  try{await navigator.clipboard.writeText(field.value);message.textContent='已複製提示詞。請在 ChatGPT 貼上並送出。'}
   catch{panel.querySelector('details').open=true;field.focus();field.select();message.textContent='已選取文字，請使用裝置的複製功能。'}
 }
 function help(){
   openDialog('使用說明',`<h3>先試著寫兩句</h3><p>每組包含兩句相關的中文。可以只批改一句，完成兩句才計入組數。鍵盤可用 Ctrl 或 ⌘ 加 Enter 送出。換題會保留草稿。點「今日目標」可調整每天的練習量。在題庫篩選後可列印空白題本。</p>
     <h3>怎麼看估分</h3><p>每句 4 分，一般錯誤扣 0.5 分，最低 0 分。同組同一拼字或文法錯誤只扣一次，句首小寫與標點不當也各只扣一次。整段漏譯扣 1 分、嚴重偏離最高 1.5 分是本站的自評選項，須自行選取。系統比對雙版本譯文、替換說法、常見拼法和部分文法規則，無法完整理解自由翻譯。</p>
     <p>遇到未辨識的說法，先核對語意、時態和句型。離開後可從「複習」的「待核對」繼續最近一次作答，保留原作答日期。正確改寫請選「意思相符」，誤判可選「保留原寫法」。重疊的同一處漏譯只需標一次。估分供自我練習，並非正式閱卷結果。</p>
-    <p>需要第二個意見時，先點「1. 複製複核內容」，再點「2. 開啟 ChatGPT 選取外掛」。在空白對話的輸入框用 @ 或外掛選單選取「學測中譯英名師」，確認選取後才貼上題目、作答及複核指令並送出。送出後須先審查外掛是否已選取及 KB01 是否讀取成功；未通過只提醒選取，不評分。選取後在同一對話送出「已選取，請繼續批改」，通過重新審查才批改原有作答。若找不到名師，請開啟外掛目錄。回來後自行核對，名師回覆不會自動改分。</p>
+    <h3>用 ChatGPT 複核</h3><p>展開批改結果中的「用 ChatGPT 複核」，點「複製提示詞」，再點「開啟 ChatGPT」，貼上並送出即可。一般對話就能使用。提示詞會請 ChatGPT 逐句評分、解釋扣分、示範兩種譯法並出一道微練習。送出前可預覽內容。回覆不會自動改分，請回來自行核對。</p>
     <h3>針對錯誤再練</h3><p>本機教練會推薦一道單句翻譯，先自行作答，再看修正和雙版本。也能從學習筆記的 96 個考點開始。單句快練不寫入題組紀錄。</p><h3>進度與複習</h3><p>每組保留最近一次雙句作答與最近一次錯題。確認扣分會加入錯題本，已掌握時按勾移除。均分只採計已核對且作答前未查看解答的完整組別，各組計一次。查看提示不影響紀錄。</p>
     <h3>題目來源</h3><p>收錄 112～115 學測原題、${db.sets.filter(x=>x.kind==='mock').length} 組仿擬題與 2 組原檔示例。輸入 115 找年度，輸入 #115 找題號。題目旁可開啟大考中心的評分原則，本站譯文與考點供練習使用。</p>`);
 }
@@ -799,7 +812,7 @@ function settings(){
   <label class="between setting">依核對紀錄調整提醒順序<input type="checkbox" id="learn" ${learn?'checked':''}></label>
   <p>依固定優先規則及最近 240 筆明確核對結果安排複習順序；不使用 AI 或訓練模型，不影響分數。</p>
   <div class="between"><small id="sampleCount">已記錄 ${samples.length} 筆</small><button class="link" data-do="clearSamples" ${!samples.length?'disabled':''}>重設學習紀錄</button></div>
-  <h3>學習資料</h3><p>練習紀錄保存在本機。名師複核會開啟空白對話，網址不含作答，你可以自行決定是否貼上。備份含作答、收藏、筆記、草稿、每日目標與補強、詞彙進度。提醒排序的核對紀錄僅留在本裝置。</p>
+  <h3>學習資料</h3><p>練習紀錄保存在本機。ChatGPT 複核會開啟空白對話，網址不含作答，你可以自行決定是否貼上。備份含作答、收藏、筆記、草稿、每日目標與補強、詞彙進度。提醒排序的核對紀錄僅留在本裝置。</p>
   <div class="row"><button class="btn outline" data-do="export">${I('download')}匯出備份</button>
   <button class="btn outline" data-do="import">匯入備份</button><input type="file" id="file" accept=".json,application/json" hidden></div>
   <small id="importInfo"></small>`);
@@ -943,8 +956,9 @@ const actions={
   decide:(_,el)=>regrade(el),focus:({i})=>{$('ans'+i).focus();$('ans'+i).scrollIntoView({block:'center'})},
   wrong:()=>{report.autoAdded=false;const r=record();r.review=!r.review;if(r.last?.when===report.when)r.last.autoAdded=false;if(r.review)r.wrong={a:draft.a.slice(),choices:{...choices},tags:report.tags,errors:report.errors,when:Date.now(),score:report.score,help:report.help};persist();renderResults();toast(r.review?'已加入錯題本':'已移出錯題本')},
   master:({id})=>{records[id].review=false;persist();list();toast('已移出錯題本，仍可於紀錄中回顧')},
-  reset:()=>{page=0;filters=emptyFilter();bank()},
-  category:({v})=>{page=0;filters={...emptyFilter(),kind:v};bank()},
+  previewBank:()=>{previewBank=!previewBank;list();main.querySelector('[data-do=previewBank]').focus({preventScroll:true})},
+  reset:()=>{page=0;filters=emptyFilter();history.replaceState(null,'','#bank');bank()},
+  category:({v})=>{page=0;filters={...emptyFilter(),kind:v};history.replaceState(null,'','#'+(v==='featured'?'featured':v==='exam'?'exams':'bank'));bank()},
   rubric:()=>{draft.help=true;flush()},
   page:({i})=>{page+=Number(i);screen==='notes'?noteList():list();frame()},
   select:({id})=>{queue=pool().map(x=>x.id);reviewList=screen==='review';if(queue.length===db.sets.length&&!reviewList)queue=[];select(id)},
@@ -980,7 +994,7 @@ document.addEventListener('input',e=>{
     $('words'+i).textContent=el.value.length>=700?'已達 700 字元':count+(count===1?' word':' words');
     draftStatus(true);if($('resume')?.childElementCount||draft.help)resumeBar();clearTimeout(writeTimer);writeTimer=setTimeout(flush,320);
   }else if(el.id==='repairAnswer'&&repairSession?.review){
-    repairSession.review='';dialog.querySelector('.handoff')?.remove();
+    repairSession.review='';dialog.querySelector('.teacher')?.remove();
   }else if(el.id==='search'){
     if(screen==='bank')filters.query=el.value;else noteQuery=el.value;
     clearTimeout(filterTimer);filterTimer=setTimeout(()=>{page=0;if(screen==='bank')list();if(screen==='notes')noteList()},130);

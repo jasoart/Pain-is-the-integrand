@@ -1,4 +1,4 @@
-import {matchLattice} from './precision.mjs';
+import {matchLattice,baseVerb} from './precision.mjs';
 import {matchesExam,examCues} from './exams.mjs';
 import {constructions} from './rubric.mjs';
 import {planFor,teacherCodes,choiceCost,scoreFor,lessonError} from './teacher-rules.mjs';
@@ -22,7 +22,9 @@ const contraction = new Map(Object.entries({
   "i'm":'i am',"let's":'let us',"it's":'it is',"that's":'that is'
 }));
 export function words(input) {
-  return (input.toLowerCase().normalize('NFKC').replace(/[’‘]/g,"'").match(/[a-z0-9]+(?:'[a-z]+)*/g)||[])
+  // Preserve possessive s' before a noun. Dropping this apostrophe can
+  // otherwise make "my classmates applause" an exact, full-credit match.
+  return (input.toLowerCase().normalize('NFKC').replace(/[’‘]/g,"'").match(/[a-z0-9]+(?:'[a-z]+)*(?:(?<=s)'(?=\s+[a-z]))?/g)||[])
     .flatMap(w=>(variants.get(w)||contraction.get(w)||w.replace(/n't$/,' not').replace(/'ve$/,' have').replace(/'re$/,' are').replace(/'ll$/,' will')).split(' '));
 }
 const alias = new Map();
@@ -55,6 +57,7 @@ const stop=new Set('the a an this these those that and or of to for at by on in 
 function forms(w) {
   const s=new Set([w]);
   if(w.endsWith("'s"))s.add(w.slice(0,-2));
+  if(w.endsWith("s'"))s.add(w.slice(0,-1));
   if(w.length>3 && w.endsWith('s'))s.add(w.slice(0,-1));
   if(w.endsWith('ies'))s.add(w.slice(0,-3)+'y');
   if(w.endsWith('es'))s.add(w.slice(0,-2));
@@ -79,6 +82,7 @@ const typo = {
   setted:'set',choosed:'chose',buyed:'bought',brang:'brought',runned:'ran',teh:'the',libray:'library',studnet:'student',wich:'which',intrests:'interests',happend:'happened',beautifull:'beautiful',becouse:'because',informations:'information',advices:'advice',equipments:'equipment',homeworks:'homework'
 };
 const preserveCase=(x,y)=>/^[A-Z]/.test(x)?y[0].toUpperCase()+y.slice(1):y;
+const irregularPast={went:'go',came:'come',forgot:'forget',gave:'give',grew:'grow',knew:'know',spent:'spend',threw:'throw',wrote:'write',made:'make',took:'take',did:'do',ate:'eat',met:'meet',brought:'bring',got:'get',became:'become',wore:'wear',chose:'choose',told:'tell',ran:'run',had:'have'};
 const beVerbs={is:'be',are:'be',was:'be',were:'be',has:'have',had:'have',does:'do',goes:'go',went:'go',makes:'make',made:'make',takes:'take',took:'take',learns:'learn',uses:'use',helps:'help',keeps:'keep',leaves:'leave',gets:'get',giving:'give',gave:'give',says:'say',sees:'see',becomes:'become',brings:'bring',avoids:'avoid',knows:'know',finds:'find',tries:'try',spends:'spend',eats:'eat',wants:'want',needs:'need',thinks:'think',cares:'care'};
 // Detect on a single-spaced copy but always mark and repair the submitted text.
 // Offsets are UTF-16 indices, like textarea selections and String.slice().
@@ -150,11 +154,19 @@ function detectEdits(s,exact,item) {
     for(const rule of planFor(item).scoped||[]){
       if(s===rule.wrong||s+'.'===rule.wrong)add(rule.pos,rule.original,rule.fix,rule.code,rule.tag,rule.why);
     }
-    scan(/\b(can|could|would|will|might|should|may|must|shall)(?:\s+not|n['’]t)?\s+to(?=\s+[a-z])/gi,m=>
-      add(m.index,m[0],m[0].replace(/\s+to$/i,''),'V1','modal','情態助動詞後面直接接原形動詞。',m[1].toLowerCase()+' to'));
+    scan(/\b(can|could|would|will|might|should|may|must|shall)(?:\s+not|n['’]t)?\s+to(?=\s+[a-z])/gi,m=>{
+      // In "do what we can to help", to introduces a separate purpose.
+      if(/\b(?:what|whatever|all|anything|everything|as \w+ as) (?:\w+ ){1,3}$/i.test(s.slice(0,m.index)))return;
+      add(m.index,m[0],m[0].replace(/\s+to$/i,''),'V1','modal','情態助動詞後面直接接原形動詞。',m[1].toLowerCase()+' to');
+    });
     scan(/\b(?:can|should|will|must|could|might|would|may|shall)(?:\s+not|n['’]t)?\s+([a-z]+)\b/gi,m=>{
       const v=m[1].toLowerCase();
       if(Object.prototype.hasOwnProperty.call(beVerbs,v)) add(m.index+m[0].length-v.length,m[1],beVerbs[v],'V2','modal','助動詞後的動詞要用原形。');
+    });
+    scan(/\b(?:(?:do|does|did)(?: not|n['’]t)|cannot|can['’]t|won['’]t) ([a-z]+)\b/gi,m=>{
+      const v=m[1].toLowerCase();
+      const fix=baseVerb(v)||(Object.hasOwn(irregularPast,v)?irregularPast[v]:null);
+      if(fix)add(m.index+m[0].length-v.length,m[1],fix,'F','modal','否定句已有助動詞，後面的主要動詞要用原形。');
     });
     scan(/\b(a|an)\s+([a-z]+)\b/gi,m=>{
       const w=m[2];
@@ -175,7 +187,13 @@ function detectEdits(s,exact,item) {
       add(m.index,m[0],m[1],'S2','spell','此處有連續重複的字。'));
     scan(/\b(they|we|you|students|people|children|he|she|it|everyone|i)\s+(is|are|am|has|have|does|do)\b/gi,m=>{
       const subject=m[1].toLowerCase(), verb=m[2].toLowerCase();
-      if(/\b(?:of|for|to|with|among)\s+$/i.test(s.slice(0,m.index)))return;
+      const before=s.slice(0,m.index);
+      if(/\b(?:of|for|to|with|among|and|or|nor)\s+$/i.test(before))return;
+      // A nearby noun need not be the subject ("Helping people is ...",
+      // "The best way to teach students is ..."). Only infer the subject
+      // when we can see the start of the noun phrase and its clause.
+      if(['students','children','people','everyone'].includes(subject)&&
+        !/(?:^|[,;:] )(?:the |many |most |some |all |these |those |our |my |their )?(?:(?:high )?school |young )?$/i.test(before))return;
       if(subject==='it' && !/^it\b/i.test(s.slice(0,m.index+2)))return;
       const single=['he','she','it','everyone'].includes(subject);
       const fix=/^ha/.test(verb)?(single?'has':'have'):/^do/.test(verb)?(single?'does':'do'):single?'is':subject==='i'?'am':'are';
@@ -202,20 +220,25 @@ function detectEdits(s,exact,item) {
       const tag=({'instead of':'instead','in addition to':'besides','without':'without'})[m[1].toLowerCase()]||'by';
       add(m.index+m[1].length+1,m[2],m[2]+'ing','V7',tag,'介系詞後面表達動作時，動詞用 V-ing。',m[0].toLowerCase());
     });
-    scan(/\b(last (?:week|month|year)|yesterday)\b/gi,()=>{
-      const m=s.match(/\b(we|they|he|she|our school|i)\s+(?:has|have)\s+(set up|started|opened|visited|joined|met|built|left|moved|decided|finished)\b/i);
-      if(m&&!/since|before|after|until|[;.].+\b/i.test(s.replace(/\.$/,'')))add(m.index,m[0],m[1]+' '+m[2],'T1','past','明確結束的過去時間通常搭配簡單過去式。');
+    scan(/^(?:(?:last (?:week|month|year)|yesterday),? )?((?:we|they|he|she|our school|i) (?:has|have) (?:set up|started|opened|visited|joined|met|built|left|moved|decided|finished))\b/gi,m=>{
+      // A past date in another clause, a possessive or a period extending
+      // to the present ("in the last week") does not fix the verb's tense.
+      const tail=s.slice(m[0].length);
+      const atStart=m[0]!==m[1];
+      if(!atStart&&(!/ (?:last (?:week|month|year)|yesterday)[.!?]?$/i.test(tail)||
+          /[,;:]|\b(?:i|we|he|she|they|you|it was|since|before|after|until|when|that|who|which|as|and|but|in|over|during|for|within|the last)\b/i.test(tail)))return;
+      add(m[0].length-m[1].length,m[1],m[1].replace(/ (?:has|have) /i,' '),'T1','past','明確結束的過去時間通常搭配簡單過去式。');
     });
     }
   }
-  const first=s.search(/[a-zA-Z]/);
+  const first=s.search(/[a-zA-Z0-9]/);
   if(first>=0 && /[a-z]/.test(s[first])){
     // A spelling fix and the initial capital can share a starting offset.
     out.push({pos:first,orig:s[first],fix:s[first].toUpperCase(),code:'C2',tag:'form',why:'句首字母要大寫。',key:'C2:initial'});
   }
   scan(/\bi\b/g,m=>{if(m.index!==first)add(m.index,'i','I','C1','form','人稱代名詞 I 要大寫。')});
-  scan(/\b(english|taiwan|taipei|canada|japan|luodong|yilan|tainan)\b/g,m=>{
-    if(m.index!==first)add(m.index,m[0],preserveCase('A',m[0]),'C3','form','語言、國名或地名的第一個字母要大寫。');
+  scan(/\b(english|taiwan|taipei|canada|japan|luodong|yilan|tainan|hsinchu|taiwanese|japanese|vietnamese|chinese|(?:mon|tues|wednes|thurs|fri|satur|sun)days?)\b/g,m=>{
+    if(m.index!==first)add(m.index,m[0],preserveCase('A',m[0]),'C3','form','語言、國名、地名或星期名稱的第一個字母要大寫。');
   });
   scan(/[，、](?=\s*\w)|[。](?=\s*\w)|,{2,}|\.{2}(?!\.)/g,m=>add(m.index,m[0],/^[。\.]/.test(m[0])?'.':',','P2','form','請確認英文標點，並避免重複。',/[，、。]/.test(m[0])?'fullwidth':'duplicate'));
   const body=quoted?s.slice(0,-1):s;
@@ -225,8 +248,13 @@ function detectEdits(s,exact,item) {
   }
   return out.sort((a,b)=>a.pos-b.pos||Number(b.code==='C2')-Number(a.code==='C2'));
 }
+// Accept "10 minutes" as well as "ten minutes", but keep "one" as a
+// pronoun distinct from the numeral 1 in phrases like "one that interests".
+const numbers='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+for(const [i,w] of ['thirty','forty','fifty','sixty','seventy','eighty','ninety'].entries())numbers[30+i*10]=w;
 function cleanSentence(s) {
   return words(s).join(' ')
+    .replace(/\b(?:[2-9]|[1-9]\d|1(?= (?:hour|minute|day|week|year|kilometer|meter)\b))\b/g,n=>numbers[n]||n)
     .replace(/\b(think|thought|know|knew|realize|realized|hope|hoped|say|said|notice|noticed|learn|learned|remember|understand|sure|guarantee|mean|means) that (?=(?:i|we|she|he|they|it|the|our|you)\b)/g,'$1 ')
     .replace(/\b(promised|taught|told|reminded) (him|her|me|us|them|my friend) that (?=(?:i|we|she|he|they|it|the|our|you|paying)\b)/g,'$1 $2 ')
     .replace(/\bset up a (?:book sharing|shared book|book exchange) shelf\b/g,'set up a book exchange shelf')
@@ -234,17 +262,37 @@ function cleanSentence(s) {
     .replace(/\b(?:stand by|hold on to|adhere to) (our|their) principles\b/g,'stick to $1 principles')
     .replace(/\b(?:in fact|actually)\b/g,'actually').trim();
 }
+// A changed number or time can hide inside an otherwise well-matched
+// meaning unit. Ask ONE specific question only if the rest matches a full
+// reference. Do not diagnose a whole new translation by keyword counts.
+function singleDifferences(input,accepted){
+  const tokens=input.split(' ');
+  const pairs=[];
+  for(const reference of accepted){
+    const ref=reference.split(' ');
+    if(ref.length!==tokens.length)continue;
+    const k=ref.findIndex((w,i)=>w!==tokens[i]);
+    if(k<0||ref.some((w,i)=>i!==k&&w!==tokens[i]))continue;
+    pairs.push([tokens[k],ref[k]]);
+  }
+  return pairs;
+}
+function meaningChange(pairs){
+  const quantity=w=>/^\d+$/.test(w)?Number(w):numbers.indexOf(w);
+  const timing=/^(?:last|next|this|yesterday|today|tomorrow|after|before|earlier|later|morning|afternoon|evening|night|minutes?|hours?|days?|weeks?|months?|years?|monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/;
+  const opposites=[[/^more$/,/^(?:less|fewer)$/],[/^increase[sd]?$/,/^(?:decrease|reduce)[sd]?$/],[/^higher$/,/^lower$/],[/^longer$/,/^shorter$/],[/^better$/,/^worse$/]];
+  for(const [a,b] of pairs){
+    const label=quantity(a)>=0&&quantity(b)>=0&&quantity(a)!==quantity(b)?'數量'
+      :timing.test(a)&&timing.test(b)&&a.replace(/s$/,'')!==b.replace(/s$/,'')?'時間'
+      :opposites.some(([up,down])=>up.test(a)&&down.test(b)||up.test(b)&&down.test(a))?'比較方向':'';
+    if(label)return {label,a,b};
+  }
+}
 // One possible spelling slip in an otherwise recognized sentence. A real word
 // can also be one letter away, so offer a check, never a silent correction.
-function spellingCandidate(input,accepted){
-  const tokens=input.split(' ');
+function spellingCandidate(pairs){
   let candidate;
-  for(const sentence of accepted){
-    const ref=sentence.split(' ');
-    if(tokens.length!==ref.length)continue;
-    const k=tokens.findIndex((w,i)=>w!==ref[i]);
-    if(k<0||tokens.slice(k+1).some((w,i)=>w!==ref[k+1+i]))continue;
-    const a=tokens[k],b=ref[k];
+  for(const [a,b] of pairs){
     if(!/^[a-z]{5,}$/.test(a)||!/^[a-z]{5,}$/.test(b)||Math.abs(a.length-b.length)>1)continue;
     let j=0;
     while(a[j]===b[j])j++;
@@ -308,7 +356,9 @@ function analyze(item,answer,i,choices,seen) {
   const extraSymbols=/[^a-zA-Z0-9\s.,!'’‘"“”()?:;\-–—]/.test(minimal.normalize('NFKC'));
   const structuralPunctuation=matches(stable)&&extraStop;
   const same=!extraStop&&!extraSymbols&&matches(stable);
-  const spelling=text&&!same&&!extraStop&&!extraSymbols&&!marks.some(m=>m.waived)&&spellingCandidate(stable,accepted);
+  const near=text&&!same&&!extraStop&&!extraSymbols&&!marks.some(m=>m.waived)&&singleDifferences(stable,accepted);
+  const change=near&&meaningChange(near);
+  const spelling=near&&!change&&spellingCandidate(near);
   const vocab=new Set();
   for(const token of words(minimal)){
     for(const form of forms(token)){
@@ -331,16 +381,24 @@ function analyze(item,answer,i,choices,seen) {
     checks.push(check);
     return check;
   }
-  if(spelling){
-    const {word,suggestion}=spelling;
-    const check=ask('spell','核對「'+word+'」的拼字','這裡可能想寫 '+suggestion+'。請對照原文，若選字和拼法都正確就保留。',1,'spell');
-    check.key='SP:spell:'+word+':'+suggestion;
-    const re=new RegExp('\\b'+word+'\\b','gi');
+  if(change||spelling){
+    const word=change?change.a:spelling.word;
+    const suggestion=change?change.b:spelling.suggestion;
+    const n=change?numbers.indexOf(word):-1;
+    const re=new RegExp('\\b(?:'+word+(n>=0?'|'+n:'')+')\\b','gi');
     const hits=[...text.matchAll(re)];
+    const shown=hits.length===1?hits[0][0]:word;
+    const check=change
+      ?ask('sense','核對'+change.label+'「'+shown+'」','原題「'+item.zh+'」的參考寫法用 '+suggestion+'。請確認「'+shown+'」表達的'+change.label+'是否符合原意。',1,change.label==='比較方向'?'compare':'strategy')
+      :ask('spell','核對「'+shown+'」的拼字','這裡可能想寫 '+suggestion+'。請對照原文，若選字和拼法都正確就保留。',1,'spell');
+    if(spelling)check.key='SP:spell:'+word+':'+suggestion;
     if(hits.length===1&&minimal.match(re)?.length===1){
-      const pos=hits[0].index,orig=hits[0][0],fix=preserveCase(orig,suggestion);
-      Object.assign(check,{pos,orig,fix,why:'確認過的拼字修正為 '+fix+'。'});
-      if(check.state==='miss')minimal=minimal.replace(re,w=>preserveCase(w,suggestion));
+      const pos=hits[0].index,orig=hits[0][0];
+      const replacement=/^\d+$/.test(orig)&&numbers.includes(suggestion)?String(numbers.indexOf(suggestion)):suggestion;
+      const weekday=/^(?:mon|tues|wednes|thurs|fri|satur|sun)day$/.test(replacement);
+      const fix=preserveCase(weekday?'A':minimal.match(re)[0],replacement);
+      Object.assign(check,{pos,orig,fix,why:change?check.detail:'確認過的拼字修正為 '+fix+'。'});
+      if(check.state==='miss')minimal=minimal.replace(re,fix);
     }
   }else if(text) {
     item.parts.forEach((part,k)=>{

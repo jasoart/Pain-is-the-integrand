@@ -14,14 +14,27 @@ const resolve=(a,v='ok')=>{
   const c=Object.fromEntries(grade(q,a).parts.flatMap(p=>p.checks.map(m=>[m.id,v])));
   return grade(q,a,c);
 };
-test('240 balanced mocks, 4 past exams and 2 source examples',()=>{
-  assert.equal(sets.length,246);assert.equal(db.byId.size,246);
-  assert.equal(new Set(sets.map(q=>q.title)).size,246);
-  assert.equal(new Set(sets.flatMap(q=>q.items.map(x=>x.zh))).size,492);
+test('255 balanced mocks, 4 past exams and 2 source examples',()=>{
+  assert.equal(sets.length,261);assert.equal(db.byId.size,261);
+  assert.equal(new Set(sets.map(q=>q.title)).size,261);
+  assert.equal(new Set(sets.flatMap(q=>q.items.map(x=>x.zh))).size,522);
   for(const topic of Object.keys(topics)) for(const level of levels)
-    assert.equal(sets.filter(q=>q.kind==='mock'&&q.topic===topic&&q.level===level).length,16);
+    assert.equal(sets.filter(q=>q.kind==='mock'&&q.topic===topic&&q.level===level).length,17);
   assert.equal(sets.filter(q=>q.source).length,2);
 });
+test('new mock titles require a valid difficulty without exposing it in the title',()=>{
+  assert.equal(db.byId.get('school48').title,'午休時的鳥巢');
+  for(const header of ['午休時的鳥巢','午休時的鳥巢|未知','午休時的鳥巢|基礎|進階'])
+    assert.throws(()=>compile({...raw,school:raw.school.replace('午休時的鳥巢|基礎',header)}),/標題或難度/);
+});
+test('featured sets span all themes and levels and remain filterable',()=>{
+  const featured=filterSets(sets,'','','','',{},'featured');
+  assert.deepEqual(featured,sets.slice(246));
+  for(const topic of Object.keys(topics))for(const level of levels)
+    assert.equal(filterSets(sets,'',topic,level,'',{},'featured').length,1);
+  assert.equal(filterSets(sets,'#247','','','new',{school48:{done:true}},'featured').length,0);
+});
+
 test('96 lesson cards have two distinct drills each, 192 unique examples in total',()=>{
   assert.equal(lessons.size,96);
   const examples=new Set();
@@ -34,7 +47,7 @@ test('96 lesson cards have two distinct drills each, 192 unique examples in tota
   }
   assert.equal(examples.size,192);
 });
-test('all 984 translations and 492 mixed pairs pass, with valid aligned segments',()=>{
+test('all 1044 translations and 522 mixed pairs pass, with valid aligned segments',()=>{
   for (const s of sets) {
     for(const x of s.items){
       assert.match(x.zh,/。$/);assert.ok(x.parts.length>=2);assert.equal(x.parts.length,x.chunks.length);
@@ -101,7 +114,7 @@ test('deduction cannot cross the sentence floor',()=>{
 test('question text, topics, tags, and saved states are searchable',()=>{
   assert.ok(filterSets(sets,'關係子句','','','',{}).length>1);
   assert.equal(filterSets(sets,'','','','saved',{school0:{saved:true}})[0].id,'school0');
-  assert.equal(filterSets(sets,'','tech','基礎','',{}).length,16);
+  assert.equal(filterSets(sets,'','tech','基礎','',{}).length,17);
   assert.equal(filterSets(sets,'羅東','','','',{})[0].id,'local0');
   const search=indexSearch(sets.flatMap(q=>q.items.map(x=>({title:x.zh,text:x.basic}))));
   assert.match(search('同儕壓力')[0].text,/peer pressure/);
@@ -128,13 +141,13 @@ test('offline cache covers every dependency and is under the size budget',()=>{
   for(const f of files)assert.ok(assets.includes('bank/'+f+'.txt'));
   // Keep a separate bound on the application shell as the authored corpus grows.
   const materials=files.map(f=>readFileSync(file('bank/'+f+'.txt')).length).reduce((a,b)=>a+b,0);
-  // 492 explanations and scoped substitutions, plus 96 writing drills.
-  assert.ok(materials<235000);
+  // 522 explanations and scoped substitutions, plus 96 writing drills.
+  assert.ok(materials<245000);
   // Includes the offline profile, per-prompt lattice, vocabulary lookup and
-  // four-stage remedial exercises. Keep a hard sub-500 KB uncompressed budget.
+  // four-stage remedial exercises. Allow for 15 new sets and vector artwork.
   assert.ok(bytes-materials<270000);
-  assert.ok(bytes<500000);
-  assert.ok(compressed<205000);
+  assert.ok(bytes<512000);
+  assert.ok(compressed<218000);
   console.log({files:new Set(assets).size,bytes,compressed});
 });
 test('targeted constructions are corrected without rewriting acceptable alternatives',()=>{

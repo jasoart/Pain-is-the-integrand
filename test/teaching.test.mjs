@@ -38,7 +38,7 @@ test('every sentence has a distinct explanation and a complete, scoped alternate
     }
     assert.equal(grade(q,alternates).score,8);
   }
-  assert.equal(unique.size,492);
+  assert.equal(unique.size,522);
   assert.ok(filterSets(db.sets,'according to their level','','','',{}).includes(exam));
 });
 

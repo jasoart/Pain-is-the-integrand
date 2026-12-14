@@ -142,3 +142,12 @@
 刪除鍵消失了
 直到無法復原檔案時，/我才意識到保留備份有多重要。|It was not until I failed to recover the file/that I realized how important it was to keep a backup.|Not until I found I could no longer restore the file did I appreciate the importance of keeping a backup.|until
 要是我昨天多花一分鐘存一份副本，/今天就不必從頭開始了。|If I had spent one more minute saving a copy yesterday,/I would not have to start over today.|Had I taken an extra minute to save a copy yesterday, I would be spared the trouble of starting from scratch today.|mixed
+水果盒上的條碼|基礎
+在超市裡，/我可以用手機/掃描水果盒上的條碼。|At the supermarket,/I can use my phone/to scan the barcode on a box of fruit.|I can scan the barcode on a box of fruit with my smartphone at the supermarket.|modal
+這樣一來，/我就能知道/這些水果來自哪個農場。|This way,/I can find out/which farm the fruit comes from.|By doing so, I can learn which farm grew the fruit.|question
+餐桌旁的機器人|進階
+近年來，/有些餐廳開始使用機器人/把餐點送到顧客的桌上。|In recent years,/some restaurants have started using robots/to deliver meals to customers' tables.|Some restaurants have begun to use robots to bring food to diners' tables in recent years.|perfect
+雖然這些機器人可以一次端好幾個盤子，/它們仍可能很難/在擁擠的空間裡移動。|Although these robots can carry several plates at once,/they may still have trouble/moving through crowded spaces.|Even though these robots can carry several plates at a time, moving around in crowded spaces may still be difficult for them.|difficulty
+電話那頭的聲音|挑戰
+能夠模仿人聲的軟體/讓我們愈來愈難/單憑聲音判斷是誰打來的。|Software that can imitate human voices/makes it harder and harder for us/to tell who is calling by voice alone.|With software now able to mimic human voices, we find it increasingly difficult to identify callers by voice alone.|make
+無論來電者聽起來多麼著急，/你都應該先確認對方的身分，/再匯款。|No matter how anxious the caller sounds,/you should check their identity/before transferring any money.|However anxious the person on the phone may sound, verify who they are before making a money transfer.|however

@@ -5,9 +5,9 @@ import {compile,files} from '../js/data.mjs';
 import {grade} from '../js/grade.mjs';
 import {choiceCost,scoreFor} from '../js/teacher-rules.mjs';
 const db=compile(Object.fromEntries(files.map(k=>[k,readFileSync(new URL('../bank/'+k+'.txt',import.meta.url),'utf8')])));
-test('all 492 bank sentences and 96 drills have distinct grading plans',()=>{
+test('all 522 bank sentences and 96 drills have distinct grading plans',()=>{
  const items=[...db.sets.flatMap(q=>q.items),...[...db.lessons.values()].map(l=>l.drill)];
- assert.equal(items.length,588);assert.equal(new Set(items.map(i=>i.plan.id)).size,588);
+ assert.equal(items.length,618);assert.equal(new Set(items.map(i=>i.plan.id)).size,618);
  for(const i of items){assert.equal(i.plan.units.length,i.chunks.length);assert.ok(i.plan.focus);assert.equal(grade({items:[i]},[i.basic]).score,4);assert.equal(grade({items:[i]},[i.advanced]).score,4);}
 });
 test('KB01 weighted errors and lower and upper bounds',()=>{

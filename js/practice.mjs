@@ -18,7 +18,7 @@ export function progressView(db,attempts,s){
   const current=dateKey();
   return `<div class="between"><h2>${I('chart',20)}練習進度</h2>
     <a class="link" href="#profile">學習統計 ${I('next',14)}</a></div>
-    <div class="between tally"><span>已完成 <b>${s.done}</b> / ${db.sets.length} 組</span><span>連續 ${streak} 天</span></div>
+    <div class="between tally"><span>已完成 <b>${s.done}</b> / ${db.sets.length} 組</span><span class="streak">${I('flame',17)}連續 ${streak} 天</span></div>
     <progress value="${s.done}" max="${db.sets.length}" aria-label="題庫完成進度"></progress>
     <div class="weekDots" aria-label="最近七天的雙句練習">${week.map(d=>{
       const [y,m,day]=d.key.split('-').map(Number);

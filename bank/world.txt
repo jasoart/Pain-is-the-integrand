@@ -142,3 +142,12 @@
 留下不同的意見
 如果當年沒有人記錄反對者的聲音，/我們今天看到的歷史可能完全不同。|If no one had recorded the views of those who disagreed,/the history we read today might be completely different.|Had the opposing views gone unrecorded, our picture of history today might be entirely different.|mixed
 保存這些紀錄的目的/是讓後人有機會自己判斷當時發生了什麼事。|The purpose of keeping these records/is to give future generations a chance to judge for themselves what happened at the time.|These records are preserved so that generations to come can form their own views of what took place.|purpose
+街頭的一碗熱湯|基礎
+每年冬天，/一群志工/都會在街上分送熱湯。|Every winter,/a group of volunteers/hands out hot soup on the street.|A team of volunteers distributes hot soup on the streets each winter.|agreement
+他們也會告訴無家可歸的人/哪裡可以過夜。|They also tell homeless people/where they can spend the night.|They also let people without a home know where to stay overnight.|question
+玻璃窗上的小圓點|進階
+在有些城市，/每年有許多鳥/因為撞上玻璃窗而死亡。|In some cities,/many birds die each year/because they fly into glass windows.|Every year in some cities, collisions with glass windows kill many birds.|because
+為了防止鳥兒撞上窗戶，/有些大樓的管理員/在玻璃上貼了小圓點。|To prevent birds from hitting the windows,/some building managers/have put small dots on the glass.|Some building managers have applied small dots to the glass to keep birds from flying into the windows.|prevent
+每戶該省多少水|挑戰
+乾旱期間，/要求每戶減少相同的用水量/乍看之下似乎很公平。|During a drought,/asking each household to cut its water use by the same amount/may seem fair at first glance.|At first sight, it may seem fair to ask all households to reduce their water consumption by equal amounts during a drought.|gerund
+然而，/一戶人家能省下多少水/往往取決於家中有多少人/以及他們平常的用水量。|However,/how much water a household can save/often depends on how many people live there/and how much water they normally use.|Yet the amount of water a family can save often depends on both the size of the household and its usual water consumption.|parallel

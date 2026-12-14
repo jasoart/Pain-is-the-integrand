@@ -15,10 +15,15 @@ const search=(query,kind)=>filterSets(db.sets,query,'','','',{},kind);
 
 test('stable old IDs, display numbers and distinct exam searches',()=>{
   db.sets.forEach((s,i)=>assert.equal(s.no,i+1));
-  for(let i=0;i<120;i++)assert.equal(db.sets[i].id,Object.keys(topics)[i%5]+Math.floor(i/5));
+  db.sets.filter(s=>s.kind==='mock').forEach((s,i)=>{
+    assert.equal(s.id,Object.keys(topics)[i%5]+Math.floor(i/5));
+    assert.equal(s.no,i<120?i+1:i+7);
+    const level=i<240?Math.floor(i/40)%3:Math.floor((i-240)/5);
+    assert.equal(s.level,['基礎','進階','挑戰'][level]);
+  });
   assert.deepEqual(db.sets.slice(120,122).map(s=>s.id),['source0','source1']);
   assert.deepEqual(search('','exam').map(s=>s.year),[115,114,113,112]);
-  assert.equal(search('','mock').length,240);
+  assert.equal(search('','mock').length,255);
   for(let y=112;y<=115;y++){
     assert.deepEqual(search(String(y)),[exam(y)]);
     assert.deepEqual(search('#'+y),[db.sets[y-1]]);

@@ -57,9 +57,15 @@ export function compile(raw) {
     if(data.length%3)throw new Error('題組缺行 '+key);
     for (let i=0; i<data.length; i+=3) {
       const source=key==='source', actual=key==='exams', n=i/3;
-      const [year,topic,title]=actual?data[i].split('|'):[0,source?'life':key,data[i]];
-      const q={id:actual?'exam'+year:key+n,title,source,topic,year:Number(year),
-        level:actual?'歷屆':levels[source?1:Math.floor(n%24/8)],
+      // Legacy mocks were arranged in blocks of eight per level. New titles
+      // carry an explicit difficulty so they can be appended without renumbering.
+      const header=data[i].split('|');
+      const [year,topic,title]=actual?header:[0,source?'life':key,header[0]];
+      const legacyLevel=n<48?levels[Math.floor(n/8)%levels.length]:undefined;
+      const level=actual?'歷屆':source?'進階':header[1]??legacyLevel;
+      if(!title||header.length>(actual?3:source?1:2)||(!actual&&!levels.includes(level)))
+        throw Error('題組標題或難度錯誤 '+data[i]);
+      const q={id:actual?'exam'+year:key+n,title,source,topic,year:Number(year),level,
         items:[parse(data[i+1]),parse(data[i+2])]};
       // A substitution is approved only within this one complete sentence.
       q.items.forEach((item,j)=>{
@@ -78,6 +84,7 @@ export function compile(raw) {
       }
       q.items.forEach((item,j)=>{item.plan=makePlan(item,q.id+':'+(j+1))});
       q.kind=source?'source':actual?'exam':'mock';
+      q.featured=q.kind==='mock'&&n>=48&&n<=50;
       q.label=source?'原檔示例':actual?year+' 學測原題':'仿擬題';
       q.search = norm([q.title,topics[q.topic],q.level,q.label,actual?'歷屆原題 '+year+'學年度':'',
         ...q.items.flatMap(x=>[x.zh,x.basic,x.advanced,x.alternative.to,x.lesson.title,x.lesson.rule,x.note||'',searchTerms[x.lesson.id]||''])].join(' '));
@@ -94,8 +101,8 @@ export function compile(raw) {
 export function filterSets(sets, query, topic, level, state, records, kind='') {
   const terms = query.toLowerCase().trim().split(/\s+/).map(norm);
   const no=/^#?\d{1,3}$/.test(query.trim())?Number(query.trim().replace('#','')):0;
-  const year=no && !query.trim().startsWith('#') && kind!=='mock' && sets.some(x=>x.year===no);
-  return sets.filter(q=> (!kind||kind===q.kind) && (!topic||topic===q.topic) && (!level||level===q.level) &&
+  const year=no && !query.trim().startsWith('#') && !['mock','featured'].includes(kind) && sets.some(x=>x.year===no);
+  return sets.filter(q=> (!kind||kind===q.kind||(kind==='featured'&&q.featured)) && (!topic||topic===q.topic) && (!level||level===q.level) &&
     (!state || (state==='new'?!records[q.id]?.done:!!records[q.id]?.[state])) && (no?(year?q.year===no:q.no===no):terms.every(w=>q.search.includes(w))));
 }
 

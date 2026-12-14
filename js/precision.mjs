@@ -2,15 +2,37 @@
 // Never infer a grammar penalty from a word overlap or a missing keyword.
 const authored={
  'school0:1':[
- 'Our school set up a book exchange shelf at the library entrance last month.',
- 'Last month, our school put up a bookshelf for exchanging books at the entrance to the library.'
+   'Last month, our school set up a shared bookshelf at the entrance to the library.',
+   'Last month, our school set up a shared bookshelf at the library entrance.',
+   'Our school put up a book-sharing shelf at the entrance to the library last month.',
+   'Last month, a book exchange shelf was set up at the entrance to our school library.',
+   'Our school set up a book exchange shelf at the library entrance last month.',
+   'Last month, our school put up a bookshelf for exchanging books at the entrance to the library.'
  ],
  'school0:2':[
- 'Students can leave books they have already read and take a book that interests them.',
- 'Students can drop off books they have read and pick up one they are interested in.'
+   'Students can leave the books they have read and take one they are interested in.',
+   'Students can leave books they have read and take one they are interested in.',
+   'Students can leave books they have already read and take one that interests them.',
+   'Students can leave books they have read and take one that they find interesting.',
+   'Students can leave books they have read and take a book that interests them.',
+   'Students can drop off books they have read and pick up one that interests them.',
+   'Students can leave books they have already read and take a book that interests them.',
+   'Students can drop off books they have read and pick up one they are interested in.'
  ],
- 'tech0:1':['Many people use their phones to record their daily lives today.'],
- 'local0:1':['Many residents go jogging in Luodong Sports Park every weekend.'],
+ 'tech0:1':[
+   'Nowadays, many people use their smartphones to record their daily lives.',
+   'Many people now use their cell phones to document their daily lives.',
+   'Many people use their phones to record their daily lives today.'
+ ],
+ 'local0:1':[
+   'Every weekend, many local residents go jogging in Luodong Sports Park.',
+   'Many residents jog in Luodong Sports Park every weekend.',
+   'Many residents go jogging in Luodong Sports Park every weekend.'
+ ],
+ 'local0:2':['To me, running along the lake is a good way to start the day.','For me, jogging by the lake is a great way to start my day.'],
+ 'tech0:2':['However, if we only focus on taking photos, we might miss the beautiful scenery right in front of us.'],
+ 'world0:1':['Our school has installed three more drinking fountains to reduce plastic waste.'],
+ 'world0:2':['Students can now refill their water bottles whenever they want and no longer need to buy bottled water.'],
  'life0:1':[
  'Last week, I promised to keep my friend company on his morning runs every day.',
  'Last week, I promised my friend that I would run with him every morning.',
@@ -28,14 +50,55 @@ const authored={
  'Despite really wanting to sleep a little longer today, I still reached the park on time.',
  'I really wanted to sleep a little longer today, but I still got to the park on time.'
  ],
- 'exam115:1':['More and more high school English teachers have already increased the proportion of English they use in the classroom.','Currently, an increasing number of senior high school English teachers have raised the percentage of English they use in class.','Nowadays, a growing number of high school English teachers have increased the proportion of their classroom instruction conducted in English.'],
- 'exam115:2':['They group students according to their English proficiency and organize a wide range of listening and speaking activities.','They split students into different groups according to their English ability and carry out a variety of listening and speaking activities.','They organize students into different groups according to their level of English and hold diverse listening and speaking activities.'],
- 'exam114:1':['Human imagination and creativity are the most powerful forces driving technological advancement.','The greatest driving force behind advances in technology is human imagination and creativity.','No other force drives technological progress more than human imagination and creativity.'],
- 'exam114:2':['Wonderful objects once featured in science fiction films are now turning into reality one after another.','Amazing things that used to appear in science fiction films are now becoming real one by one.','The magical objects once depicted in science fiction movies are now becoming real one at a time.'],
- 'exam113:1':['Every election season, politicians can always be seen visiting well-known temples in various places.','Whenever elections come around, we always see politicians visiting famous temples across the country.','Politicians are always seen to visit famous temples in different places during each election season.'],
- 'exam113:2':['Apart from praying for favorable election results, they also wish to show respect for local culture and traditions.','Besides praying for good election results, they also hope to express their respect for local culture and customs.'],
- 'exam112:1':['History has repeatedly demonstrated that wars can bring about utterly devastating disasters.','History proves again and again that wars can result in extremely terrible disasters.','History has shown repeatedly that war can cause truly dreadful disasters.'],
- 'exam112:2':['All human beings ought to pursue the goals of avoiding conflicts and ensuring world peace.','The prevention of conflicts and the maintenance of world peace should be goals pursued by all people.','Avoiding conflicts and securing world peace should be goals for everyone to pursue.'],
+ 'exam115:1':[
+   'An increasing number of high school English teachers have now increased the proportion of English they use in class.',
+   'More and more high school English teachers have increased the percentage of class time they spend speaking English.',
+   'More and more high school English teachers have already increased the proportion of English they use in the classroom.',
+   'Currently, an increasing number of senior high school English teachers have raised the percentage of English they use in class.',
+   'Nowadays, a growing number of high school English teachers have increased the proportion of their classroom instruction conducted in English.'
+ ],
+ 'exam115:2':[
+   'They group their students by English proficiency and conduct a variety of listening and speaking activities.',
+   'They divide their students into groups according to their English proficiency and have them do various listening and speaking activities.',
+   'They group students according to their English proficiency and organize a wide range of listening and speaking activities.',
+   'They split students into different groups according to their English ability and carry out a variety of listening and speaking activities.',
+   'They organize students into different groups according to their level of English and hold diverse listening and speaking activities.'
+ ],
+ 'exam114:1':[
+   'Human imagination and creativity are the greatest driving force behind advances in technology.',
+   'Human imagination and creativity are the most powerful forces driving technological advancement.',
+   'The greatest driving force behind advances in technology is human imagination and creativity.',
+   'No other force drives technological progress more than human imagination and creativity.'
+ ],
+ 'exam114:2':[
+   'One by one, the amazing things that once appeared in science fiction movies are now becoming a reality.',
+   'Wonderful objects once featured in science fiction films are now turning into reality one after another.',
+   'Amazing things that used to appear in science fiction films are now becoming real one by one.',
+   'The magical objects once depicted in science fiction movies are now becoming real one at a time.'
+ ],
+ 'exam113:1':[
+   'Whenever election season rolls around, we always see politicians visiting famous temples all over the country.',
+   'Every election season, politicians can always be seen visiting well-known temples in various places.',
+   'Whenever elections come around, we always see politicians visiting famous temples across the country.',
+   'Politicians are always seen to visit famous temples in different places during each election season.'
+ ],
+ 'exam113:2':[
+   'In addition to praying for good election results, they also hope to show their respect for local culture and traditions.',
+   'Apart from praying for favorable election results, they also wish to show respect for local culture and traditions.',
+   'Besides praying for good election results, they also hope to express their respect for local culture and customs.'
+ ],
+ 'exam112:1':[
+   'Time and again, history has shown that war can have devastating consequences.',
+   'History has repeatedly demonstrated that wars can bring about utterly devastating disasters.',
+   'History proves again and again that wars can result in extremely terrible disasters.',
+   'History has shown repeatedly that war can cause truly dreadful disasters.'
+ ],
+ 'exam112:2':[
+   'Everyone should strive to avoid conflict and maintain world peace.',
+   'All human beings ought to pursue the goals of avoiding conflicts and ensuring world peace.',
+   'The prevention of conflicts and the maintenance of world peace should be goals pursued by all people.',
+   'Avoiding conflicts and securing world peace should be goals for everyone to pursue.'
+ ],
  'source0:1':['To keep a pet is not a brief experience in life but a lifelong commitment to an animal.','Owning a pet is not a temporary life experience but a lifetime commitment to an animal.'],
  'source0:2':['While we enjoy the pleasure our pets bring us, we should not neglect our duty to take good care of them.','As we enjoy the joy our pets bring us, we should remember our responsibility to care for them well.'],
  'source1:1':['Sometimes we do things against our wishes simply to please our friends.','At times, we do certain things against our will just to make our friends happy.'],
@@ -133,6 +196,11 @@ const expansions=[
 // Remove constructions whose grammaticality can legitimately depend on
 // broader context: "and also", reason is because, adjective choice, etc.
 const precise=[
+ [/\bone that (interests) them\b/g,()=> 'interest','SV','agreement','that 指單數 one，關係子句裡的動詞也用單數 interests。'],
+ [/\bbooks (?:that |which )?they have (read) and take\b/g,()=> 'read them','STR','relative','read 的受詞已由先行詞 books 表達，句尾不再加 them。'],
+ [/\b(?:have|has) (?:already )?(increased|installed|raised|changed|improved|developed|started|finished)\b/gi,m=>m[1].replace(/(?<=install|start|finish)ed$|d$/i,''),'T','perfect','完成式用 have 或 has 加過去分詞。這裡要保留動詞的過去分詞字尾。'],
+ [/\b(?:listening and) (speaking) activities\b/g,()=> 'speak','F','parallel','兩項都是活動名稱，listening 與 speaking 的形式要一致。'],
+ [/\b(English teachers) have (?:already )?increased\b/g,()=> 'English teacher','N','few','這裡指多位英文老師，修飾 teachers 的 English 維持原形。'],
  [/\b(?:decides?|decided|hopes?|hoped|plans?|planned|promises?|promised|agrees?|agreed|expects?|expected|learns?|learned|wants?|wanted|refuses?|refused) (to (?:go|do|use|keep|visit|learn|study|help|read|write|speak|work|make|take|join|share|protect|improve|reduce|choose|leave|save|find|start|finish|be|have))\b/gi,m=>m[1].slice(3),'F','purpose','此動詞後接另一個動作時用 to + 原形動詞。'],
  [/\b(?:different) (from) (?=[a-z]+)/gi,()=> 'of','P','strategy','表示與某事物不同可用 different from。'],
  [/\b(?:concentrate|concentrates|concentrated|concentrating) (on) (?=[a-z]+)/gi,()=> 'in','P','strategy','專注於某事用 concentrate on。'],

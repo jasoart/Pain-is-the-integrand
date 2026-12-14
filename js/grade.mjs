@@ -371,6 +371,10 @@ function analyze(item,answer,i,choices,seen) {
       if(!checks.length && item.year===115 && item.index===0 && !/\b(?:have|has)\b/.test(stable)){
         ask('tense','「已經增加」的時態','本題看的是到目前為止的改變，檢查 have increased 或相等的現在完成式。');
       }
+      if(!checks.length && plan.id==='school0:2' && stable.endsWith('take one interests them')){
+        const c=ask('sense','核對 one 後面的關係代名詞','books (that) they have read 裡有主詞 they，受詞 that 可以省略。one that interests them 裡的 that 是 interests 的主詞，要保留，也可用 which。',1,'relative');
+        c.teacherCode='STR';
+      }
       if(!checks.length && extraSymbols){
         ask('extra','額外符號','確認句子裡沒有誤植的符號或其他文字。');
       }

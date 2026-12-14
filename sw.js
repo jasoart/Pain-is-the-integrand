@@ -1,8 +1,7 @@
 const PREFIX='yixi-'+new URL(self.registration.scope).pathname+'-';
-const VERSION=PREFIX+'25';
+const VERSION=PREFIX+'705e06b72ff2';
 const ASSETS=[
-  'index.html','mark.svg','style.css','hills.svg',
-  'js/app.mjs','js/feedback.mjs','js/exams.mjs','js/rubric.mjs','js/teacher-rules.mjs','js/precision.mjs','js/remediation.mjs','js/vocab-coach.mjs','js/vocab-levels.mjs','js/learning.mjs','js/icons.mjs','js/data.mjs','js/grade.mjs','js/store.mjs','js/insights.mjs',
+  'index.html','mark.svg','app.webmanifest','style.css','hills.svg','release.mjs',
   'bank/exams.txt','bank/school.txt','bank/local.txt','bank/life.txt','bank/world.txt','bank/tech.txt','bank/source.txt','bank/lessons.txt','bank/guides.txt','bank/teaching.txt'
 ];
 const base=self.registration.scope;
@@ -12,7 +11,7 @@ self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(VERSION);
     const updating=!!self.registration.active;
-    await cache.addAll([...known].map(url=>new Request(url,{cache:updating?'reload':'default'})));
+    await cache.addAll([...known].map(url=>new Request(url,{cache:'reload'})));
     if(updating)await self.skipWaiting();
   })());
 });

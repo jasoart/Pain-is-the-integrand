@@ -119,7 +119,7 @@ test('storage rejection still leaves a usable session',()=>{
 });
 test('offline cache covers every dependency and is under the size budget',()=>{
   const sw=readFileSync(file('sw.js'),'utf8');
-  const assets=[...sw.matchAll(/'([a-z0-9./]+\.(?:mjs|css|html|svg|txt))'/g)].map(m=>m[1]);
+  const assets=[...sw.split('const ASSETS=[')[1].split('];')[0].matchAll(/'([^']+)'/g)].map(m=>m[1]);
   let bytes=0,compressed=0;
   for(const f of new Set(assets)){
     assert.ok(existsSync(file(f)),f);

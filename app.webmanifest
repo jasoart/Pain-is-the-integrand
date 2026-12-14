@@ -1,0 +1,12 @@
+{
+  "name": "譯習室｜學測英文中譯英",
+  "short_name": "譯習室",
+  "lang": "zh-Hant-TW",
+  "id": "./",
+  "start_url": "./#practice",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f6",
+  "theme_color": "#106651",
+  "icons": [{"src":"mark.svg","type":"image/svg+xml","sizes":"any"}]
+}

@@ -6,11 +6,13 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="description" content="練習學測英文中譯英。112～115 年原題、240 組仿擬題、雙版本譯文與錯題複習，在本機完成批改。">
-  <meta name="theme-color" content="#f7f8f4">
+  <meta name="theme-color" content="#ffffff">
   <title>譯習室｜學測英文中譯英</title>
+  <link rel="manifest" href="app.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="譯習室">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="js/app.mjs"></script>
+  <link rel="stylesheet" href="style.css?v=705e06b72ff2">
+  <script type="module" src="release.mjs?v=705e06b72ff2"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
@@ -31,6 +33,7 @@
       </div>
     </div>
   </header>
+  <div id="refresh" class="alert" hidden>新版已就緒。<button class="link" data-do="reload">儲存草稿並更新</button></div>
   <main id="main" class="wrap" tabindex="-1">
     <p id="load" role="status">正在準備題庫…</p>
     <noscript>請開啟 JavaScript 使用練習功能。</noscript>

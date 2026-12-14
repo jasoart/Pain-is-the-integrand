@@ -4,7 +4,7 @@ export const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 
 export function examStrip(sets,current,records){
   return `<div class="examStrip">
-    <a class="link" href="#exams">${I('book',17)} 歷屆原題</a>
+    <a class="link" href="#exams">${I('book',19)} 歷屆原題 ${I('next',16)}</a>
     <div class="years">${sets.filter(x=>x.exam).map(x=>
       `<a href="#exam-${x.year}" aria-label="練習 ${x.year} 學測${records[x.id]?.done?'，已完成':''}" ${x===current?'aria-current="true"':''}>${x.year}${records[x.id]?.done?'<i></i>':''}</a>`).join('')}</div>
   </div>`;
@@ -39,8 +39,9 @@ export function references(q) {
     <small>本站示範譯法 · 其他達意、通順的寫法也可以成立。</small>
     ${q.items.map((x,i)=>`<section class="compare"><h3>第 ${i+1} 句</h3>
       <p class="muted">${esc(x.zh)}</p>${versions(x)}${points(x)}
-      <details><summary>拆解句子與常見錯法</summary>
-      <div class="chunks">${x.parts.map((p,k)=>`<div><small>${esc(x.chunks[k])}</small><p lang="en">${esc(p)}</p></div>`).join('')}</div>
+      <details><summary>按意群練習回想</summary>
+      <p class="muted">試著口譯每一段，再點中文核對穩健版的寫法。</p>
+      <div class="chunks">${x.parts.map((p,k)=>`<details><summary>${esc(x.chunks[k])}</summary><p class="en" lang="en">${esc(p)}</p></details>`).join('')}</div>
       <p>${esc(x.lesson.rule)}</p>${contrast(x.lesson)}
       <button class="link edit" data-do="lesson" data-tag="${x.lesson.id}">練習這個考點 ${I('next',15)}</button></details></section>`).join('')}
     ${sourceLinks(q)}</section>`;
@@ -60,13 +61,13 @@ function correction(e,p,action){
     <p class="en"><del>${esc(e.orig)||'句尾'}</del> → <strong>${esc(e.fix)}</strong></p>
     <p><strong>${esc(d.title)}：</strong>${esc(e.why)}</p>
     <details><summary>為什麼錯？如何避免？</summary><p>${esc(d.rule)}</p><p>${esc(d.tip)}</p><p>本處修正：<span lang="en">${esc(e.orig)||'（缺漏）'} → ${esc(e.fix)||'（刪除）'}</span></p></details>
-    ${action==='decide'&&!e.waived&&!p.zero&&(e.cost||e.repeat)?`<button class="btn outline" data-do="repairStart" data-i="${e.id[0]}" data-key="${e.id}">這個錯誤的閉環練習</button>`:''}
+    ${action==='decide'&&!e.waived&&!p.zero&&(e.cost||e.repeat)?`<button class="btn outline" data-do="repairStart" data-i="${e.id[0]}" data-key="${e.id}">針對這個錯誤再練</button>`:''}
     <div>${p.zero?'':`<button class="link" data-do="${action}" data-key="${e.id}" data-v="${e.waived?'':'ok'}">${e.waived?'恢復扣分':'保留原寫法'}</button>`}</div></div>`;
 }
 function check(c,p,hints,first,action){
   const spelling=c.teacherCode==='SP';
   const labels=spelling?['保留原字','確認拼錯（−0.5）']:['意思相符','一般錯誤（−0.5）','整段漏譯（−1）'];
-  return `<div class="uncertain">
+  return `<div class="uncertain" data-open="${!c.state}">
     <div class="between"><small>${Number.isInteger(c.pos)?'第 '+(c.pos+1)+' 字元 · ':''}${esc(c.teacherCode||c.code)} · ${c.state==='ok'?'已確認保留':c.state?'已確認有誤':first?'優先核對':'待核對'}</small>
       <b>${['miss','major'].includes(c.state)?costLabel(c,p):''}</b></div>
     <b>${esc(c.desc)}</b>
@@ -74,16 +75,31 @@ function check(c,p,hints,first,action){
     ${action==='decide'&&['miss','major'].includes(c.state)?`<button class="btn outline" data-do="repairStart" data-i="${c.id[0]}" data-key="${c.id}">補強這個${spelling?'拼字':'語意'}錯誤</button>`:''}
     <div class="row">${(c.majorEligible?['ok','miss','major']:['ok','miss']).map((v,k)=>`<button class="pick" data-do="${action}" data-key="${c.id}" data-v="${c.state===v?'':v}" aria-pressed="${c.state===v}">${labels[k]}</button>`).join('')}</div></div>`;
 }
-export function analysis(p,i,hints,drill=false){
+// Offsets refer to the submitted text. Never mark guesses, waived spans, or HTML.
+export function markedAnswer(part){
+  if(/[<>]/.test(part.text))return esc(part.text);
+  let html='',cursor=0;
+  const spans=[...part.marks,...part.checks].filter(m=>m.cost&&m.orig&&Number.isInteger(m.pos));
+  for(const {pos,orig} of spans.sort((a,b)=>a.pos-b.pos)){
+    if(pos<cursor||part.text.slice(pos,pos+orig.length)!==orig)continue;
+    html+=esc(part.text.slice(cursor,pos))+'<mark>'+esc(orig)+'</mark>';
+    cursor=pos+orig.length;
+  }
+  return html+esc(part.text.slice(cursor));
+}
+
+export function analysis(p,i,hints,drill=false,history=false){
+  if(history&&!p.text)return '';
   if(!p.text)return `<section class="compare"><h3>第 ${i+1} 句尚未作答</h3><button class="link" data-do="focus" data-i="${i}">回去補寫 ${I('arrow')}</button></section>`;
   const first=p.checks.find(c=>!c.state);
-  const action=drill?'drillDecide':'decide';
+  const action=history?'inspectDecide':drill?'drillDecide':'decide';
   const labels=[p.strength,!p.zero&&!p.same&&p.found.length?'找到相關用詞 · '+p.found.join('、'):''].filter(Boolean);
   return `<section class="compare">
     <div class="between"><h3>${drill?'單句批改':'第 '+(i+1)+' 句'}</h3><strong>${p.score==null?'待核對':p.score+' / 4'}</strong></div>
-    <p class="en answer" lang="en">${esc(p.text)}</p>
+    ${!drill&&hints?.zh?`<p class="muted">${esc(hints.zh)}</p>`:''}
+    <p class="en answer" lang="en">${markedAnswer(p)}</p>
     ${p.score==null&&p.range?`<p class="muted">目前核對區間：${p.range[0]}–${p.range[1]} / 4（只按已列核對項試算，非最終分數）</p>`:''}
-    ${p.same&&p.score===4?'<p class="good">語意與文法已符合本題接受譯法；不要求逐字相同。</p>':''}
+    ${p.same&&p.score===4?'<p class="good">譯文符合本題收錄的寫法。</p>':''}
     ${labels[0]?`<div class="found">${I('checkring',17)}<span>${esc(labels[0])}</span></div>`:''}
     ${p.score!=null&&p.deduction&&!p.zero&&!p.severe?`<p class="muted">4 − ${p.deduction} ＝ ${p.score} 分（只計有效扣分）</p>`:''}
     ${p.zero?'<p class="bad">整句未達意 · 已自行記為 0 分</p>':''}${p.severe?'<p class="bad">嚴重偏離原意：本句最高 1.5 分（教學估分）</p>':''}
@@ -92,8 +108,11 @@ export function analysis(p,i,hints,drill=false){
     ${!p.zero&&p.minimal!==p.text?`<div class="version">最小修改</div><p class="en" lang="en">${esc(p.minimal)}</p>${p.checks.some(c=>c.state!=='ok'&&c.teacherCode!=='SP')?'<small>僅列可定位的修正，另請檢查上方語意。</small>':''}`:''}
     ${p.checks.length?`<button data-do="${action}" data-key="${i}z" data-v="${p.zero?'':'miss'}" class="link edit">${p.zero?'恢復分項核對':'整句未達意，記 0 分'}</button>`:''}
     ${p.checks.length&&!p.zero?`<button data-do="${action}" data-key="${i}z" data-v="${p.severe?'':'severe'}" class="link edit">${p.severe?'取消嚴重偏離上限':'多數語意偏離（最高 1.5 分）'}</button>`:''}
-    ${p.plan?`<details><summary>本句專屬評分清單</summary><p>${esc(p.plan.focus)}</p><p>${esc(p.plan.note)}</p>${p.plan.units.map(u=>`<p><b>${esc(u.source)}</b> — <span lang="en">${esc(u.example)}</span>（${esc(u.kind)}；整段漏譯核對建議 ${u.recommended} 分，合理改寫不扣）</p>`).join('')}<p>依序檢查語意、句構、時態語態、名詞、搭配、拼字標點。參考譯法並非唯一答案。</p><p>本題已收錄 ${p.plan.accepted.length} 種可接受譯法、${p.plan.scoped.length} 個限定錯法，另有 ${p.plan.qualifiers?.length||0} 個語意限定詞核對點。</p>${p.plan.vocab?.length?`<p>參考譯文詞彙（查表確認；不作扣分依據）：${p.plan.vocab.map(v=>`${esc(v.word)} ${esc(v.pos)} L${v.level}`).join('、')}</p>`:''}<p>用字診斷：語意、搭配、及物性與受詞、詞形、近義強度與語氣。</p></details>`:''}
-    ${drill?'':`<button class="link edit" data-do="focus" data-i="${i}">${I('pen',15)}修改第 ${i+1} 句</button>`}
+    ${p.plan?`<details><summary>查看本句評分重點</summary><p>${esc(p.plan.focus)}</p><p>${esc(p.plan.note)}</p>${p.plan.units.map(u=>`<p><b>${esc(u.source)}</b> — <span lang="en">${esc(u.example)}</span>（${esc(u.kind)}；整段漏譯核對建議 ${u.recommended} 分，合理改寫不扣）</p>`).join('')}<p>依序檢查語意、句構、時態語態、名詞、搭配、拼字標點。參考譯法並非唯一答案。</p><p>本題已收錄 ${p.plan.accepted.length} 種可接受譯法、${p.plan.scoped.length} 個限定錯法，另有 ${p.plan.qualifiers?.length||0} 個語意限定詞核對點。</p>${p.plan.vocab?.length?`<p>參考譯文詞彙（查表確認；不作扣分依據）：${p.plan.vocab.map(v=>`${esc(v.word)} ${esc(v.pos)} L${v.level}`).join('、')}</p>`:''}<p>用字診斷：語意、搭配、及物性與受詞、詞形、近義強度與語氣。</p></details>`:''}
+    ${drill||history?'':`<div class="between">
+      <button class="link edit" data-do="focus" data-i="${i}">${I('pen',15)}修改第 ${i+1} 句</button>
+      <button class="link edit" data-do="keepSentence" data-i="${i}">${I('notebook',15)}存成筆記</button>
+    </div>`}
   </section>`;
 }
 

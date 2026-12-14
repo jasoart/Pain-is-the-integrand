@@ -81,6 +81,7 @@ export function personalTip(rows,report,lesson){
 
 export function dashboard(name,rows,records,db){
   const s=insights(rows,db),done=db.sets.filter(x=>records[x.id]?.done).length;
+  const resumable=Object.values(records).filter(r=>r.last&&r.last.score==null).length;
   const sum=s.week.reduce((n,d)=>n+d.count,0),max=Math.max(1,...s.week.map(d=>d.count));
   const weak=s.weak.slice(0,2);
   const related=x=>x.items.some(i=>i.lesson.id===weak[0]?.tag);
@@ -97,7 +98,8 @@ export function dashboard(name,rows,records,db){
            <i style="height:${Math.round(d.count/max*78)+4}px" class="${d.count?'filled':''}"></i>
            <small>${d.key.slice(5).replace('-','/')}</small></div>`).join('')}</div></div>
     </section>
-    <div class="panel counters metrics">${[[s.average,'獨立均分 / 8'],[s.count,'獨立練習'],[s.perfect,'滿分次數'],[s.pending,'待核對次數']].map(([v,t])=>`<div><b>${v}</b><small>${t}</small></div>`).join('')}</div>
+    <div class="panel counters metrics">${[[s.average,'獨立均分 / 8'],[s.count,'獨立練習'],[s.perfect,'滿分次數'],[resumable,'待核對組數']].map(([v,t])=>`<div><b>${v}</b><small>${t}</small></div>`).join('')}</div>
+    ${resumable?`<a href="#pending" class="link statsLink">${I('redo',16)}繼續核對 ${resumable} 組作答 ${I('next',15)}</a>`:''}
     <div class="dashboard">
       <section class="panel block"><div class="row"><span class="spark">${I('target')}</span><h2>優先加強</h2></div>
       ${weak.map(({tag,times,count})=>{

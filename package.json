@@ -1,0 +1,12 @@
+{
+  "name": "yixi",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/build.mjs --check && npm test"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

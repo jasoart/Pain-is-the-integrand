@@ -21,16 +21,24 @@ export function contrast(lesson){
     <p lang="en"><del>${esc(bad)}</del> → <strong>${esc(fix)}</strong></p>
     <p>${esc(why)}</p></div>`;
 }
+export const keyLine=template=>esc(template).replace(/\[([^\]]+)\]/g,(_,choices)=>'〔'+choices.replaceAll('|','／')+'〕');
+function examKey(item){
+  if(!item.official)return '';
+  return `<details><summary>大考中心滿分參考答案</summary>
+    ${item.official.templates.map(line=>`<p class="en" lang="en">${keyLine(line)}</p>`).join('')}
+    <small>〔 〕內的選項可擇一。來源為當年度評分文件。</small></details>`;
+}
 export function versions(x){
   return `<div class="version">穩健版</div><p class="en" lang="en">${esc(x.basic)}</p>
-    <div class="version gold">進階版</div><p class="en" lang="en">${esc(x.advanced)}</p>`;
+    <div class="version gold">進階版</div><p class="en" lang="en">${esc(x.advanced)}</p>${examKey(x)}`;
 }
 export function points(x){
   const {from,to}=x.alternative;
   return `<div class="assist points"><b>解題重點 · ${esc(x.lesson.title)}</b>
     <p>${esc(x.note)}</p>
     <p><strong>換個說法</strong>　這句的 <span lang="en">${esc(from)}</span> 也能寫成 <span lang="en">${esc(to)}</span>。</p>
-    <details><summary>看替換後的完整句子</summary><p class="en" lang="en">${esc(x.alternative.sentence)}</p></details>
+    <details><summary>看其他可接受的完整譯法</summary>
+    ${x.plan.accepted.filter(s=>s!==x.basic&&s!==x.advanced).map(s=>`<p class="en" lang="en">${esc(s)}</p>`).join('')}</details>
   </div>`;
 }
 export function references(q) {
@@ -108,7 +116,7 @@ export function analysis(p,i,hints,drill=false,history=false){
     ${!p.zero&&p.minimal!==p.text?`<div class="version">最小修改</div><p class="en" lang="en">${esc(p.minimal)}</p>${p.checks.some(c=>c.state!=='ok'&&c.teacherCode!=='SP')?'<small>僅列可定位的修正，另請檢查上方語意。</small>':''}`:''}
     ${p.checks.length?`<button data-do="${action}" data-key="${i}z" data-v="${p.zero?'':'miss'}" class="link edit">${p.zero?'恢復分項核對':'整句未達意，記 0 分'}</button>`:''}
     ${p.checks.length&&!p.zero?`<button data-do="${action}" data-key="${i}z" data-v="${p.severe?'':'severe'}" class="link edit">${p.severe?'取消嚴重偏離上限':'多數語意偏離（最高 1.5 分）'}</button>`:''}
-    ${p.plan?`<details><summary>查看本句評分重點</summary><p>${esc(p.plan.focus)}</p><p>${esc(p.plan.note)}</p>${p.plan.units.map(u=>`<p><b>${esc(u.source)}</b> — <span lang="en">${esc(u.example)}</span>（${esc(u.kind)}；整段漏譯核對建議 ${u.recommended} 分，合理改寫不扣）</p>`).join('')}<p>依序檢查語意、句構、時態語態、名詞、搭配、拼字標點。參考譯法並非唯一答案。</p><p>本題已收錄 ${p.plan.accepted.length} 種可接受譯法、${p.plan.scoped.length} 個限定錯法，另有 ${p.plan.qualifiers?.length||0} 個語意限定詞核對點。</p>${p.plan.vocab?.length?`<p>參考譯文詞彙（查表確認；不作扣分依據）：${p.plan.vocab.map(v=>`${esc(v.word)} ${esc(v.pos)} L${v.level}`).join('、')}</p>`:''}<p>用字診斷：語意、搭配、及物性與受詞、詞形、近義強度與語氣。</p></details>`:''}
+    ${p.plan?`<details><summary>查看本句評分重點</summary><p>${esc(p.plan.focus)}</p><p>${esc(p.plan.note)}</p>${p.plan.units.map(u=>`<p><b>${esc(u.source)}</b> — <span lang="en">${esc(u.example)}</span>（${esc(u.kind)}；整段漏譯核對建議 ${u.recommended} 分，合理改寫不扣）</p>`).join('')}<p>參考譯法可依原意改寫。</p><p>本題已收錄 ${p.plan.accepted.length} 種可接受譯法、${p.plan.scoped.length} 個限定錯法，另有 ${p.plan.qualifiers?.length||0} 個語意限定詞核對點。</p>${p.plan.vocab?.length?`<p>參考譯文詞彙（查表確認；不作扣分依據）：${p.plan.vocab.map(v=>`${esc(v.word)} ${esc(v.pos)} L${v.level}`).join('、')}</p>`:''}<p>用字診斷：語意、搭配、及物性與受詞、詞形、近義強度與語氣。</p></details>`:''}
     ${drill||history?'':`<div class="between">
       <button class="link edit" data-do="focus" data-i="${i}">${I('pen',15)}修改第 ${i+1} 句</button>
       <button class="link edit" data-do="keepSentence" data-i="${i}">${I('notebook',15)}存成筆記</button>
@@ -152,9 +160,10 @@ export function reviewText(q,parts){
     both?'兩句連貫，請保留上下文，分句評分，滿分 8 分。':'只評已作答的一句，滿分 4 分。空白句只提供上下文，不扣分、不給譯文。',
     '',
     '【如何判斷】',
-    '先比對中文和我的譯文，確認誰做了什麼、對象、時間、數量、否定、程度與因果。再檢查句子主幹、時態與語態、主詞動詞一致、名詞與冠詞、搭配詞、拼字及標點。逐項回應「待核對」，說明原文哪一處已表達或漏掉該意思。這些提示不代表有錯，也不要只檢查提示。',
+    '先比對中文和我的譯文，確認誰做了什麼、對象、時間、數量、否定、程度與因果。再找出主詞、動詞、受詞或補語（S/V/O/C）及修飾範圍，再核對時態與語態、主詞動詞一致、名詞與冠詞、搭配詞、拼字及標點。逐項回應「待核對」，說明原文哪一處已表達或漏掉該意思。這些提示不代表有錯，也不要只檢查提示。',
     '接受自然的同義改寫、合理的時態選擇、英美拼法及可省略的 that。例：the books I read 和 the books that I read 都成立。若只是風格偏好或有合理解讀，列為建議，不扣分。',
     '每句從 4 分起算，每個明確錯誤扣 0.5 分，最低 0 分。全組同字同錯只扣一次，同一根因的連帶錯誤合併計算。句首未大寫和句末標點錯誤各最多扣一次。漏譯依語意單位判斷，不可拆成逐字扣分。完全離題或毫無可辨識的正確語意才直接給 0 分。',
+    '用字若有問題，請指出詞性、及物性與受詞、固定搭配或近義詞的語氣差異。對照原句與上下文舉證，勿以詞彙難度評分。',
     '代碼：M 語意、STR 句構、T 時態、V 語態、SV 主詞動詞一致、N 名詞、A 冠詞、P 介系詞、F 詞形、W 搭配、PR 代名詞、ORD 語序、SP 拼字、CAP 大小寫、PUNC 標點。',
     '',
     '【請依序回覆】',

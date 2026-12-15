@@ -22,6 +22,33 @@ export function examInfo(year){
   return {year,paper,rubric};
 }
 
+// CEEC's slot alternatives, transcribed from the 中譯英 section on page 2.
+const keys = {
+  112: [
+    ['History [proves|has proven|has proved] [time and again|repeatedly] that wars will [cause|lead to] extremely [terrible|horrible] disasters.'],
+    ['To avoid conflicts and ensure world peace should be the goal pursued by all human beings.',
+     'Avoiding conflicts and ensuring world peace should be the goal pursued by all human beings.']
+  ],
+  113: [
+    ['[Every|During] election season, politicians [can|will] be seen [making visits to|making a visit to|visiting] famous temples in different [places|areas].'],
+    ['[Besides|Aside from|Apart from|In addition to] praying for good [election|voting] results, they also hope to show respect to local culture and customs.']
+  ],
+  114: [
+    ["[Human’s|Human|Mankind’s] imagination and creativity is the [biggest|strongest] driving [force|power] for technological [advancement|advances|advance]."],
+    ['[Amazing|Fantastic] [things|objects] that appeared in [science-fiction|sci-fi] [movies|films] in the past are now becoming [reality|real] one by one.']
+  ],
+  115: [
+    ['[Now|Nowadays], more and more senior high school English teachers have increased the percentage of [English use|using English] in class.'],
+    ['They divide students into different groups based on their English [ability|proficiency] and conduct [various|diverse|a variety of] listening and speaking activities.']
+  ]
+};
+export function officialKey(year,index){
+  const templates=keys[year][index];
+  const answers=templates.flatMap(template=>template.split(/(\[[^\]]+\])/).reduce(
+    (lines,part)=>lines.flatMap(line=>(part.startsWith('[')?part.slice(1,-1).split('|'):[part]).map(option=>line+option)),['']));
+  return {templates,answers};
+}
+
 // Full-sentence patterns only. Do not replace words across unrelated prompts.
 const accepted={
   115:[

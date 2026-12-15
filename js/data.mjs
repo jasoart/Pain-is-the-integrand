@@ -1,4 +1,4 @@
-import {examInfo} from './exams.mjs';
+import {examInfo,officialKey} from './exams.mjs';
 import {makePlan} from './teacher-rules.mjs';
 export const topics = { school:'校園教育', tech:'科技創意', local:'在地文化', world:'全球議題', life:'生活與承諾' };
 export const levels = ['基礎','進階','挑戰'];
@@ -80,7 +80,7 @@ export function compile(raw) {
       teaching.delete(q.id);
       if(actual){
         q.exam=examInfo(q.year);
-        q.items.forEach((item,index)=>Object.assign(item,{year:q.year,index}));
+        q.items.forEach((item,index)=>Object.assign(item,{year:q.year,index,official:officialKey(q.year,index)}));
       }
       q.items.forEach((item,j)=>{item.plan=makePlan(item,q.id+':'+(j+1))});
       q.kind=source?'source':actual?'exam':'mock';

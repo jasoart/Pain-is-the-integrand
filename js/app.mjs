@@ -1,3 +1,4 @@
+import {customPage,customReview,customReport,customScores} from './custom.mjs';
 import {goals,goalValue,goalView,progressView,sentenceView,hintView,pending,sameAnswers,worksheet} from './practice.mjs';
 import {vocabRound,vocabQuiz,summarizeVocab,cleanVocabSession} from './vocab-coach.mjs';
 import {categories,tasksFor,cleanProgress,updateProgress,correctionMatches,contextQuiz,diagnosis,transferLesson,mergeProgress} from './remediation.mjs';
@@ -13,7 +14,7 @@ const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(3,'0');
 const date=t=>t?new Date(t).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'}):'';
 const frame=()=>window.scrollTo(0,0);
-const pages=['practice','bank','review','notes','profile'];
+const pages=['practice','bank','review','notes','profile','custom'];
 const main=$('main'), dialog=$('dialog');
 let db,q,records,notes,draft,screen,report,choices={},showRefs=false,steps=[0,0],reviewTab='review',searchNotes,offline=false;
 let toastTimer,writeTimer,filterTimer,storageWarned=false;
@@ -24,6 +25,7 @@ const emptyFilter=()=>({query:'',topic:'',level:'',state:'',kind:''});
 let samples=cleanSamples(read('samples',[])),learn=read('learn',true)!==false;
 let filters=emptyFilter(),noteQuery='',noteTab='all';
 let queue=[],quickAnswers={},quizPage={},reviewList=false;
+let customParts;
 let drill,attempts=[],repairProgress={},repairSession=null,vocabSession=null;
 const font=()=>document.documentElement.dataset.size=read('large',false)?'large':'normal';
 const theme=()=>document.documentElement.dataset.theme=read('theme','auto');
@@ -184,6 +186,7 @@ function route() {
   page=0;
   if(screen==='practice')practice();
   if(screen==='bank')bank();
+  if(screen==='custom'){customParts=null;main.innerHTML=customPage()}
   if(screen==='review')review();
   if(screen==='notes')notebook();
   if(screen==='profile')main.innerHTML=dashboard(profile().name,attempts,records,db);
@@ -233,7 +236,7 @@ function practice() {
       ${endTime?'':sourceLinks(q)}
     </article>
     <div class="underpaper between"><small id="draftState" role="status"></small>
-      ${endTime?'':`<button class="quiet" data-do="print">${I('print',16)}列印空白題本</button>`}</div>
+      ${endTime?'':`<button class="quiet" data-do="print">${I('print',16)}列印題本</button>`}</div>
     <div id="results"></div></div>
     <aside>
       <section class="panel" id="completion"></section>
@@ -902,9 +905,11 @@ function printMenu(){
         <label>從第 <input id="printStart" type="number" min="1" max="${list.length}" value="${page*PAGE+1}"></label>
         <label>到第 <input id="printEnd" type="number" min="1" max="${list.length}" value="${Math.min((page+1)*PAGE,list.length)}"></label>
       </div><p class="bad" id="printError" role="status"></p>`:`<p>#${pad(q.no)}　${esc(q.title)}</p><p>要一次列印多組，可以到「題庫」篩選後列印。</p>`}
-    <button class="btn primary" data-do="printNow">${I('print')}列印</button>`);
+    <p class="muted">列印答案會將範圍內的題目標記為已看解答。</p>
+    <div class="row"><button class="btn primary" data-do="printNow">${I('print')}列印題目</button>
+    <button class="btn outline" data-do="printNow" data-v="answers" ${endTime?'disabled':''}>列印答案</button></div>`);
 }
-function printNow(){
+function printNow({v}){
   let list=[q];
   if($('printStart')){
     const start=$('printStart').valueAsNumber,end=$('printEnd').valueAsNumber;
@@ -917,7 +922,18 @@ function printNow(){
   closeDialog();
   $('sheet')?.remove();
   const paper=document.createElement('div');
-  paper.id='sheet';paper.innerHTML='<h1>譯習室　學測英文中譯英</h1>'+worksheet(list);
+  const withAnswers=v==='answers'&&!endTime;
+  if(withAnswers){
+    for(const item of list){
+      if(item===q)draft.help=true;
+      else{
+        const key='draft.'+item.id;
+        save(key,{...read(key,{}),help:true});
+      }
+    }
+    flush();
+  }
+  paper.id='sheet';paper.innerHTML='<h1>譯習室　學測英文中譯英'+(withAnswers?'參考答案':'')+'</h1>'+worksheet(list,withAnswers);
   document.body.append(paper);
   window.addEventListener('afterprint',()=>paper.remove(),{once:true});
   window.print();
@@ -984,9 +1000,33 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-do]');
   if(el&&!el.disabled&&db&&Object.hasOwn(actions,el.dataset.do))actions[el.dataset.do](el.dataset,el);
 });
+main.addEventListener('submit',e=>{
+  if(!['customInput','customMark'].includes(e.target.id))return;
+  e.preventDefault();
+  const data=new FormData(e.target);
+  if(e.target.id==='customInput'){
+    const rows=[0,1].map(i=>({zh:data.get('zh'+i).trim(),text:data.get('en'+i).trim()}));
+    let result;
+    try{result=customReview(rows)}
+    catch(error){$('customError').textContent=error.message;return}
+    customParts=result.parts;
+    $('customError').textContent='';
+    $('customOutput').innerHTML=customReport(result);
+    $('customResult').focus();
+    return;
+  }
+  const scores=customScores(customParts,data);
+  const active=scores.filter(s=>s!==null);
+  $('customScore').textContent='自評 '+active.reduce((sum,s)=>sum+s,0)+' / '+active.length*4+' 分（'+
+    scores.map((s,i)=>s!==null?'第 '+(i+1)+' 句 '+s+' / 4':'').filter(Boolean).join('，')+'）';
+});
 document.addEventListener('input',e=>{
   const el=e.target;
-  if(el.id==='ans0'||el.id==='ans1'){
+  if(el.form?.id==='customInput'){
+    $('customError').textContent='';$('customOutput').replaceChildren();customParts=null;
+  }else if(el.form?.id==='customMark'){
+    $('customScore').textContent='';
+  }else if(el.id==='ans0'||el.id==='ans1'){
     const i=+el.id[3];draft.a[i]=el.value;delete draft.submitted;
     if(report||showRefs){report=null;choices={};showRefs=false;renderResults()}
     if(!e.isComposing)preflight(i);

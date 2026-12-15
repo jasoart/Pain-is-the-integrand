@@ -212,7 +212,7 @@ dialog .between:first-child{margin-bottom:12px}
  .bar{height:58px}
  .brand{font-size:1.16rem}
  .brand img{width:31px;height:31px}
- nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--paper);height:calc(61px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);z-index:4;border-top:1px solid var(--line)}
+ nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:var(--paper);height:calc(61px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);z-index:4;border-top:1px solid var(--line)}
  nav a{flex-direction:column;gap:3px;font-size:.78rem;height:100%;border-radius:0}
  nav a[aria-current]{background:none}
  nav a[aria-current]::after{position:absolute;content:"";height:3px;border-radius:0 0 4px 4px;background:var(--ac);top:0;left:32%;right:32%}
@@ -402,7 +402,6 @@ dialog .compare .answer,dialog .issue p,dialog .uncertain p{color:inherit}
  .heroCopy h2{font-size:1.55rem}
 }
 @media(max-width:660px){
- nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
  nav a{min-width:0}
  .utility .avatar{width:32px;height:32px;min-height:32px}
  .statsLink{font-size:.81rem}
@@ -613,3 +612,12 @@ aside .more{padding-block:16px 6px}
  #sheet p{margin:4mm 0 0}
  #sheet i{display:block;border-bottom:.5pt solid #888;height:10mm}
 }
+
+:is(#customInput,#customMark) fieldset{min-width:0;margin:16px 0;padding:12px 15px;border:1px solid var(--rim);border-radius:12px}
+:is(#customInput,#customMark) label{display:block;margin:8px 0}
+:is(#customInput,#customMark) :is(textarea,input[type=number]){display:block;margin-top:5px}
+#customMark input[type=number]{max-width:110px}
+#customMark .customIssue{display:flex;align-items:flex-start;gap:10px;padding:8px;background:var(--tint);border-radius:8px}
+.customIssue input{width:auto;margin-top:.35em}
+.customIssue small{display:block}
+main[data-page=custom]{max-width:760px}

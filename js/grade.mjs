@@ -156,7 +156,9 @@ function detectEdits(s,exact,item) {
     }
     scan(/\b(can|could|would|will|might|should|may|must|shall)(?:\s+not|n['’]t)?\s+to(?=\s+[a-z])/gi,m=>{
       // In "do what we can to help", to introduces a separate purpose.
-      if(/\b(?:what|whatever|all|anything|everything|as \w+ as) (?:\w+ ){1,3}$/i.test(s.slice(0,m.index)))return;
+      const before=s.slice(0,m.index);
+      if(/\b(?:what|whatever|all|anything|everything|as \w+ as) (?:\w+ ){1,3}$/i.test(before))return;
+      if(/^will$/i.test(m[1])&&/\b(?:my|your|his|her|its|our|their|free) $/i.test(before))return;
       add(m.index,m[0],m[0].replace(/\s+to$/i,''),'V1','modal','情態助動詞後面直接接原形動詞。',m[1].toLowerCase()+' to');
     });
     scan(/\b(?:can|should|will|must|could|might|would|may|shall)(?:\s+not|n['’]t)?\s+([a-z]+)\b/gi,m=>{
@@ -328,13 +330,40 @@ function closeVariant(answer, references){
       detail:version+(expected?'在這裡用「'+expected+'」。':'這裡沒有額外用字。')+how+'達意且合乎文法就能保留。'};
   }
 }
+function omittedQualifiers(item,plan,stable){
+  const candidates=plan.qualifiers||[];
+  const singles=candidates.filter(v=>cleanSentence(v.without)===stable);
+  if(singles.length||candidates.length<2||candidates.length>8)return singles;
+  let result=[];
+  // Compare against the same sentence with only the marked modifiers removed.
+  // If two explanations fit equally well, leave the broader review in place.
+  for(let mask=1;mask<2**candidates.length;mask++){
+    const picked=candidates.filter((_,i)=>mask&(1<<i)).sort((a,b)=>b.start-a.start);
+    if(picked.length<2)continue;
+    let remaining=item.basic,end=remaining.length,overlap=false;
+    for(const {start,phrase} of picked){
+      if(start+phrase.length>end){overlap=true;break}
+      remaining=remaining.slice(0,start)+remaining.slice(start+phrase.length);
+      end=start;
+    }
+    if(overlap||cleanSentence(remaining)!==stable)continue;
+    if(result.length)return [];
+    result=picked.reverse();
+  }
+  return result;
+}
+
+export function universalIssues(text,zh){
+  return edits(text,false,{zh,plan:{},lesson:{}}).map(e=>({...e,teacherCode:teacherCodes[e.code]||e.code}));
+}
+
 function analyze(item,answer,i,choices,seen) {
   const plan=planFor(item);
   const text=answer.trim().slice(0,700);
   const base=cleanSentence(item.basic), adv=cleanSentence(item.advanced);
   const raw=cleanSentence(text);
   const alt=item.alternative&&cleanSentence(item.alternative.sentence);
-  const accepted=new Set(plan.accepted.map(cleanSentence));
+  const accepted=new Set([...plan.accepted,...(item.official?.answers||[])].map(cleanSentence));
   const matches=t=>accepted.has(t)||matchesExam(item,t);
   const match=matches(raw);
   const list=text?edits(text,match,item):[];
@@ -369,7 +398,7 @@ function analyze(item,answer,i,choices,seen) {
   const has=token=>[...forms(token)].some(form=>vocab.has(form));
   const found=[], checks=[];
   const omitted=new Set((plan.omissions||[]).filter(v=>cleanSentence(v.example)===stable).map(v=>v.unit));
-  const qualifierHits=!item.year&&!same?(plan.qualifiers||[]).filter(v=>cleanSentence(v.without)===stable):[];
+  const qualifierHits=!item.year&&!same?omittedQualifiers(item,plan,stable):[];
   function ask(id,desc,detail,coverage=0,focusTag,chunk,wholeUnit=false) {
     const key=i+'u'+id;
     const code=({sense:'M2',polarity:'M3',han:'M4',tense:'T3',extra:'M5',spell:'S1'})[id]||'M1';
@@ -419,7 +448,7 @@ function analyze(item,answer,i,choices,seen) {
         // the more precise modifier alert, not a second deduction.
         const broad=checks.findIndex(c=>c.chunk===v.chunk&&c.id===i+'u'+v.chunk&&!c.state);
         if(broad>=0)checks.splice(broad,1);
-        if(!checks.some(c=>c.chunk===v.chunk))ask('qual'+v.id,'核對「'+v.label+'」','原題「'+v.source+'」中的'+v.kind+'須保留，例如 '+v.phrase+'。若用其他方式傳達相同意思，可選意思相符。',1,v.tag,v.chunk);
+        ask('qual'+v.id,'核對「'+v.label+'」','原題「'+v.source+'」中的'+v.kind+'須保留，例如 '+v.phrase+'。若用其他方式傳達相同意思，可選意思相符。',1,v.tag,v.chunk);
       }
       const neg=t=>/\b(?:not|never|no|without|neither|nor|nothing|nobody)\b/.test(t);
       if(neg(base)===neg(adv)&&neg(stable)!==neg(base)) {
@@ -450,16 +479,12 @@ function analyze(item,answer,i,choices,seen) {
   // Deduplicate only deductions actually applied. A zeroed sentence must
   // not consume the other sentence's allowance for the same error.
   let deduction=0;
-  const formCategories=new Set();
   for(const e of [...marks,...checks]){
     if(e.key)e.repeat=seen.has(e.key);
     if(e.repeat||e.waived||zero)e.cost=0;
     if(!e.cost)continue;
-    const category=['CAP','PUNC'].includes(e.teacherCode)?e.teacherCode:null;
-    if(category&&formCategories.has(category)){e.cost=0;e.repeat=true;continue}
     if(deduction===4){e.cost=0;e.capped=true;continue}
     if(e.key)seen.add(e.key);
-    if(category)formCategories.add(category);
     e.cost=Math.min(e.cost,4-deduction);
     deduction+=e.cost;
   }

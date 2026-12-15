@@ -200,3 +200,31 @@ test('partially matching phrases get a precise, reversible qualifier check',()=>
     assert.equal(confirmed.score,7.5);assert.equal(confirmed.tags[0],tag);
   }
 });
+
+test('every full-credit CEEC alternative from the four published answer keys scores four points',()=>{
+  const official=db.sets.filter(q=>q.exam).flatMap(q=>q.items);
+  assert.equal(official.length,8);
+  assert.equal(official.reduce((sum,item)=>sum+item.official.answers.length,0),136);
+  for(const item of official){
+    for(const answer of item.official.answers){
+      assert.equal(grade({items:[item]},[answer]).score,4,answer);
+    }
+  }
+});
+
+test('two omitted qualifiers get distinct, reversible checks',()=>{
+  const item=db.byId.get('source1').items[0];
+  const text=item.basic.replace(/^Sometimes we/,'We').replace(' just ',' ');
+  const p=grade({items:[item]},[text]).parts[0];
+  assert.equal(p.score,null);
+  assert.deepEqual(p.checks.map(c=>c.desc),['核對「有時」','核對「只有／僅」']);
+  const choices=Object.fromEntries(p.checks.map(c=>[c.id,'miss']));
+  assert.equal(grade({items:[item]},[text],choices).score,3);
+});
+
+test('sentence-initial and proper noun capitalization have distinct deductions',()=>{
+  const answers=basic(q).map(s=>s[0].toLowerCase()+s.slice(1).replaceAll('English','english'));
+  const r=grade(q,answers);
+  assert.equal(r.score,7);
+  assert.deepEqual(r.parts.map(p=>p.deduction),[1,0]);
+});

@@ -1,5 +1,5 @@
 import {icon as I} from './icons.mjs';
-import {esc} from './feedback.mjs';
+import {esc,keyLine} from './feedback.mjs';
 import {insights} from './insights.mjs';
 import {dateKey} from './store.mjs';
 
@@ -53,8 +53,10 @@ export function hintView(item,i,step){
 }
 
 // Build a separate paper copy from the public prompts only.
-export function worksheet(sets){
-  return sets.map(q=>`<article><h2>#${String(q.no).padStart(3,'0')}　${esc(q.title)}<small>${esc(q.label)}　　得分　　／ 8</small></h2>
-    ${q.items.map((item,i)=>`<p>${i+1}. ${esc(item.zh)}</p><i></i><i></i><i></i>`).join('')}
+export function worksheet(sets,withAnswers=false){
+  return sets.map(q=>`<article><h2>#${String(q.no).padStart(3,'0')}　${esc(q.title)}<small>${esc(q.label)}${withAnswers?'':'　　得分　　／ 8'}</small></h2>
+    ${q.items.map((item,i)=>`<p>${i+1}. ${esc(item.zh)}</p>${withAnswers?
+      `<p>穩健版　<span lang="en">${esc(item.basic)}</span></p><p>進階版　<span lang="en">${esc(item.advanced)}</span></p>
+      ${item.official?.templates.map(line=>`<p>大考中心　<span lang="en">${keyLine(line)}</span></p>`).join('')||''}`:'<i></i><i></i><i></i>'}`).join('')}
   </article>`).join('');
 }

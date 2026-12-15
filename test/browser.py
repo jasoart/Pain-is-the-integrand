@@ -215,11 +215,43 @@ def exercise(browser, base):
         t.pdf(path=os.path.join(os.environ['YIXI_SCREENSHOTS'],'sheet.pdf'),prefer_css_page_size=True)
     t.emulate_media(media='screen')
     t.evaluate("window.dispatchEvent(new Event('afterprint'))")
+    click('print')
+    sel('#printStart').fill('1')
+    sel('#printEnd').fill('4')
+    sel('[data-do=printNow][data-v=answers]').click()
+    t.emulate_media(media='print')
+    expect(sel('#sheet article')).to_have_count(4)
+    expect(sel('#sheet')).to_contain_text('大考中心')
+    expect(sel('#sheet')).to_contain_text('proficiency')
+    t.emulate_media(media='screen')
+    t.evaluate("window.dispatchEvent(new Event('afterprint'))")
+    assert stored('draft.exam115')['help'] is True
+
+    t.click('nav a[href="#custom"]')
+    t.locator('[name=en0]').fill('She have a book.')
+    t.get_by_role('button',name='檢查譯文').click()
+    expect(sel('#customError')).to_contain_text('中文原題')
+    t.locator('[name=zh0]').fill('她有一本書。')
+    t.locator('[name=zh1]').fill('她還有一本雜誌。')
+    t.locator('[name=en1]').fill('She have a magazine.')
+    t.get_by_role('button',name='檢查譯文').click()
+    expect(sel('.customIssue')).to_have_count(2)
+    expect(sel('#customScore')).to_be_empty()
+    for box in sel('.customIssue input').all():
+        box.check()
+    t.get_by_role('button',name='確認自評分數').click()
+    expect(sel('#customScore')).to_contain_text('7.5 / 8')
+    t.locator('[name=extra1]').fill('1')
+    expect(sel('#customScore')).to_be_empty()
+    t.get_by_role('button',name='確認自評分數').click()
+    expect(sel('#customScore')).to_contain_text('7 / 8')
+    t.locator('[name=en1]').fill('She also has a magazine.')
+    expect(sel('#customResult')).to_have_count(0)
     click('settings')
     sel('#large').check()
     sel('#theme').select_option('dark')
     click('close','dialog')
-    for route in ('bank','review','notes','profile','practice'):
+    for route in ('bank','review','notes','profile','practice','custom'):
         t.click('nav a[href="#'+route+'"]')
         expect(sel('main')).to_have_attribute('data-page',route)
         for w in [320,375,390,430,660,768,820,1024,1440]:
@@ -231,7 +263,7 @@ def exercise(browser, base):
         shot(route+'-dark')
     assert not errors,errors
     context.close()
-    print('Filtered print and 45 large-text dark layouts passed.')
+    print('Question and answer print, custom marking and 54 large-text dark layouts passed.')
 
 if __name__=='__main__':
     os.chdir(ROOT)

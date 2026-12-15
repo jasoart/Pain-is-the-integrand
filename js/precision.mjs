@@ -347,7 +347,7 @@ export function qualifierPlans(item){
      const start=pos+m.index;
      const without=(item.basic.slice(0,start)+item.basic.slice(start+m[0].length)).replace(/\s{2,}/g,' ').replace(/\s+([,.!?])/g,'$1').trim();
      if(without===item.basic)continue;
-     out.push({id:out.length,chunk,label,kind,tag,source:zh,phrase:m[0],without});
+     out.push({id:out.length,chunk,label,kind,tag,source:zh,phrase:m[0],start,without});
    }
  });
  return out;

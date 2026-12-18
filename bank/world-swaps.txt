@@ -1,0 +1,102 @@
+world0:1|To reduce>To cut down on|has installed>has put in
+world0:2|fill their own bottles>refill their own water bottles|at any time>whenever they want
+world1:1|around the world>all over the world|in different ways>in various ways
+world1:2|For many families>To many families|the most important thing>what matters most
+world2:1|Every evening>Every night|its leftover bread>the bread it has left over
+world2:2|families in the community>local families|give the bread to>distribute the bread to
+world3:1|Even if we live>Even if we are living|grow vegetables>grow our own vegetables
+world3:2|Taking care of>Caring for|a chance>an opportunity
+world4:1|a beach cleanup>a beach cleanup event|joined>took part in
+world4:2|the trash>the garbage|they found>that they found
+world5:1|a family from Vietnam>a family that had come from Vietnam|moved in next door to us>moved in next door
+world5:2|To welcome them>In order to welcome them|wrote a card>wrote them a card
+world6:1|writer>author|came to our class>visited our class
+world6:2|pet>touch|the dog>his guide dog
+world7:1|customers>shoppers|just as much rice as they need>only the amount of rice they need
+world7:2|bring their own containers>bring containers of their own|can use>will be able to use
+world8:1|usually>generally|those without shade>unshaded streets
+world8:2|residents>local residents|city government>municipal government
+world9:1|donated clothes>donated garments|suitable for wearing again>fit to be worn again
+world9:2|Before donating clothes>Before we donate clothes|in good condition>undamaged
+world10:1|Over the past>In the last|narrower and narrower>increasingly narrow
+world10:2|find it hard>find it difficult|suitable places>suitable spots
+world11:1|To help>To assist|who do not understand>who cannot understand
+world11:2|With these signs>With the help of these signs|find>locate
+world12:1|Every year>Each year|for an hour>for one hour
+world12:2|purpose>aim|everyone>everybody
+world13:1|throwing away>discarding|things>items
+world13:2|buy>purchase|what they need>the things they need
+world14:1|The roof of this building>This building's roof|was designed to>was designed so that it could
+world14:2|the plants in the garden>the garden plants|and wash>and to wash
+world15:1|wheelchair users>people who use wheelchairs|may prevent them from entering>can keep them from entering
+world15:2|a ramp was installed>a ramp was added|have benefited too>have also benefited
+world16:1|a piece of clothing>an item of clothing|making>producing
+world16:2|a new item of clothing>a new piece of clothing|we might want to>we could
+world17:1|recording devices>recording equipment|to study>in order to study
+world17:2|surprised>amazed|at night>during the night
+world18:1|stable>reliable|students in remote areas>students living in remote areas
+world18:2|Providing computers>Supplying computers|ensuring>guaranteeing
+world19:1|once heavily polluted>once severely polluted|for fish to return>to allow fish to return
+world19:2|had given up>had given up trying|such a change>this kind of change
+world20:1|Our views of>Our opinions about|shaped by>influenced by
+world20:2|different voices>different points of view|prejudices>biases
+world21:1|some people doubt whether>some people question whether|individual efforts>the efforts of individuals
+world21:2|seemingly small>apparently minor|when added together>when combined
+world22:1|everyone>everybody|every opinion>each opinion
+world22:2|class leader>class president|voting anonymously>holding a secret ballot
+world23:1|stop speaking>no longer speak|disappearing>dying out
+world23:2|To keep it alive>To keep the language alive|in school>at school
+world24:1|each month>every month|walks to school>goes to school on foot
+world24:2|want to>would like to|reduce>decrease
+world25:1|There is a box in the office>The office has a box|that has been used>which has been used
+world25:2|When we need to>Whenever we need to|we take a sheet>we get a sheet
+world26:1|put solar panels>had solar panels installed|on the roof>on the rooftop
+world26:2|Now we can>We can now|each day>daily
+world27:1|return>come back|to lay their eggs>to lay eggs
+world27:2|To protect them>To keep them safe|visitors>tourists
+world28:1|collected>gathered|children in the mountains>children living in mountainous areas
+world28:2|these coats were not>none of these coats were|each one>every one of them
+world29:1|In the past>In earlier times|in this stream>in this creek
+world29:2|the people who live nearby>nearby residents|we can now see>it is now possible for us to see
+world30:1|put a world map>hung a world map|find where>find out where
+world30:2|I was surprised>It surprised me|so far away>such a distant place
+world31:1|decided>made the decision|eating utensils>cutlery
+world31:2|This way>By doing this|disposable>single-use
+world32:1|some fruit>some of their fruit|even in winter>even during the winter
+world32:2|wildlife>wild animals|making money>earning money
+world33:1|often>frequently|cross the street>cross the road
+world33:2|suggested>proposed|near the school>close to the school
+world34:1|road>highway|runs through>passes through
+world34:2|To allow animals to>To enable animals to|built>constructed
+world35:1|the power went out>there was a power outage|daily lives>everyday lives
+world35:2|Since that day>Ever since that day|when I leave>whenever I leave
+world36:1|In recent years>Over the past few years|free drinking fountains>drinking fountains that are free to use
+world36:2|visitors>tourists|still do not know>are still unsure
+world37:1|less land becomes available>there is less and less land available|on rooftops>on the roofs of buildings
+world37:2|small>little|a chance>an opportunity
+world38:1|the people living on this island>the residents of this island|a distant problem>a far-off problem
+world38:2|have to>must|the damaged houses>the houses that were damaged
+world39:1|The same words>The same sentence|can have>may have
+world39:2|When you are not sure>If you are not sure|ask them for an example>ask them to give an example
+world40:1|that was once>which was once|covered in>covered with
+world40:2|stopped coming>stopped showing up|notice>become aware of
+world41:1|When buying>When we buy|who made them>the people who made them
+world41:2|knowing>understanding|choices>decisions
+world42:1|are thousands of kilometers apart>are separated by thousands of kilometers|exchanging letters>writing to each other
+world42:2|often>frequently|talk about>discuss
+world43:1|at night>after dark|see>spot
+world43:2|changing the direction of streetlights>changing the direction in which streetlights shine|reducing their number>reducing the number of streetlights
+world44:1|a library has>a library holds|meet>satisfy
+world44:2|wrote to>sent a letter to|began to increase>started increasing
+world45:1|flows through>runs through|the most important>the single most important
+world45:2|find out>determine|the pollution comes from>the pollution originates
+world46:1|Even when>Even if|a job can be done>work can be done
+world46:2|When making these rules>When drawing up these rules|may be>can be
+world47:1|no one>nobody|the history we read>the history that we read
+world47:2|keeping>preserving|what happened>what took place
+world48:1|Every winter>Each winter|a group of>a team of
+world48:2|homeless people>people without homes|where they can>where to
+world49:1|many birds>a large number of birds|fly into>collide with
+world49:2|To prevent>In order to prevent|have put>have placed
+world50:1|each household>every household|cut its water use>reduce its water consumption
+world50:2|often depends on>is often determined by|how many people live there>the number of people living there

@@ -420,21 +420,12 @@ dialog .compare .answer,dialog .issue p,dialog .uncertain p{color:inherit}
  .bars small{font-size:.64rem}
 }
 
-.teacher{background:var(--tint);border:1px solid var(--rim);padding:0 16px;border-radius:13px;margin:12px 0}
-.teacher>summary{display:flex;align-items:center;gap:9px;list-style:none}
-.teacher>summary::-webkit-details-marker{display:none}
-.teacher>summary svg:last-child{margin-left:auto}
-.teacher[open]>summary svg:last-child{transform:rotate(90deg)}
-.handoff{overflow-wrap:anywhere}
-.handoff p{margin:0 0 12px;font-size:.875rem;color:var(--ink)}
-.handoff .row{gap:8px}
-.handoff summary{padding:6px 0}
-.handoff textarea{width:100%;font-size:16px;overflow-wrap:anywhere}
-.handoff .btn{white-space:normal;text-align:center}
-.handoff details{border:0;margin:6px 0;padding:0}
-.handoff small{display:block}
-.handoff [role=status]:not(:empty){color:var(--ac);font-size:.9rem;margin-top:10px;font-weight:600}
-@media(max-width:480px){.handoff .btn{flex:1 1 100%}}
+.lessonNote{border-left:3px solid var(--ac);padding:3px 12px;line-height:1.65;font-size:.95rem}
+.alignment>div{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:10px;overflow:hidden}
+.alignment>div>*{padding:8px 12px;overflow-wrap:anywhere;font-size:.9rem}
+.alignment>div span{border-top:1px solid var(--line)}
+.alignment>div b{color:var(--ac)}
+.alignment p{font-size:.9rem;color:var(--sub)}
 
 /* Practice */
 main[data-page=practice]{padding-top:24px}

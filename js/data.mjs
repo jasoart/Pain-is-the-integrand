@@ -3,7 +3,8 @@ import {makePlan} from './teacher-rules.mjs';
 export const topics = { school:'校園教育', tech:'科技創意', local:'在地文化', world:'全球議題', life:'生活與承諾' };
 export const levels = ['基礎','進階','挑戰'];
 const groups = [...Object.keys(topics), 'source', 'exams'];
-export const files = [...groups, 'lessons', 'guides', 'teaching'];
+const swapFiles=[...Object.keys(topics),'other'].map(name=>name+'-swaps');
+export const files = [...groups, 'lessons', 'guides', 'teaching', 'contrasts', ...swapFiles];
 const lines = t => t.trim().split(/\r?\n/);
 const norm = t => t.toLowerCase().replace(/[\s，。！？、'’\-]/g, '');
 const searchTerms={
@@ -14,6 +15,43 @@ const searchTerms={
   with:'with o oc 附帶狀況',purpose:'so that in order to',time:'時間副詞子句'
 };
 export function compile(raw) {
+  // Each substitution belongs to one specific sentence and one exact span.
+  const substitutions=new Map();
+  for(const key of swapFiles)for(const line of lines(raw[key])){
+    const [id,...rules]=line.split('|');
+    if(!id||!rules.length||rules.length>4||substitutions.has(id))throw Error('替換資料格式錯誤 '+id);
+    substitutions.set(id,rules);
+  }
+  const contrasts=new Map();
+  for(const line of lines(raw.contrasts)){
+    const [id,fix,original,code,tag,why,...extra]=line.split('|');
+    if(!id||!fix||!original||fix===original||!code||!why||!tag||extra.length||contrasts.has(id))
+      throw Error('錯例資料格式錯誤 '+id);
+    contrasts.set(id,{original,fix,code,tag,why});
+  }
+  function prepare(item,id){
+    const rules=substitutions.get(id);
+    if(!rules)throw Error('缺少替換資料 '+id);
+    substitutions.delete(id);
+    const swaps=[];
+    for(const rule of rules){
+      const [from,to,...extra]=rule.split('>');
+      const pos=item.basic.indexOf(from),end=pos+from.length;
+      if(!from||!to||from===to||extra.length||pos<0||pos!==item.basic.lastIndexOf(from)||
+          /[a-z0-9]/i.test(item.basic.charAt(pos-1)+item.basic.charAt(end))||
+          swaps.some(s=>s.pos<end&&s.end>pos))throw Error('替換未對齊 '+id+' '+rule);
+      swaps.push({from,to,pos,end});
+    }
+    item.swaps=swaps.sort((a,b)=>b.pos-a.pos);
+    const contrast=contrasts.get(id);
+    if(contrast){
+      const {fix,original,tag}=contrast,pos=item.basic.indexOf(fix);
+      if(!lessons.has(tag)||pos<0||pos!==item.basic.lastIndexOf(fix))throw Error('錯例未對齊 '+id);
+      item.contrast={...contrast,pos,wrong:item.basic.replace(fix,()=>original)};
+      contrasts.delete(id);
+    }
+    item.plan=makePlan(item,id);
+  }
   function drill(quiz) {
     const [,before, good, bad, after] = quiz.match(/^(.*?)\[([^\]/]+)\/([^\]]+)\](.*)$/);
     return {before,good,bad,after,example:before+good+after};
@@ -43,7 +81,7 @@ export function compile(raw) {
     lesson.contrast={bad,fix,why};
     // A shallow copy avoids a circular lesson → exercise → lesson structure.
     lesson.drill={...example,lesson:{...lesson},practice:true};
-    lesson.drill.plan=makePlan(lesson.drill,'drill:'+id);
+    prepare(lesson.drill,'drill:'+id);
   }
   if([...lessons.values()].some(l=>!l.drill))throw Error('缺少單句練習');
   const teaching=new Map();
@@ -82,7 +120,7 @@ export function compile(raw) {
         q.exam=examInfo(q.year);
         q.items.forEach((item,index)=>Object.assign(item,{year:q.year,index}));
       }
-      q.items.forEach((item,j)=>{item.plan=makePlan(item,q.id+':'+(j+1))});
+      q.items.forEach((item,j)=>prepare(item,q.id+':'+(j+1)));
       q.kind=source?'source':actual?'exam':'mock';
       q.featured=q.kind==='mock'&&n>=48&&n<=50;
       q.label=source?'原檔示例':actual?year+' 學測原題':'仿擬題';
@@ -95,6 +133,8 @@ export function compile(raw) {
     }
   }
   if(teaching.size)throw Error('解題資料題號不存在');
+  if(contrasts.size)throw Error('錯例題號不存在');
+  if(substitutions.size)throw Error('替換題號不存在');
   sets.sort((a,b)=>a.no-b.no);
   return {sets, lessons, byId:new Map(sets.map(q=>[q.id,q]))};
 }

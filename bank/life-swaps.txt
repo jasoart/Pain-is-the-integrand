@@ -1,0 +1,102 @@
+life0:1|promised my friend>gave my friend my word|go running with him>join him for a run
+life0:2|wanted to>really wanted to|sleep a little longer>get a bit more sleep
+life1:1|my father>my dad|the whole family>the entire family
+life1:2|decided>made up my mind|get up early>rise early
+life2:1|accidentally>inadvertently|my neighbor's yard>a neighbor's yard
+life2:2|get the ball>retrieve the ball|asked my neighbor for permission>sought my neighbor's permission
+life3:1|is crowded>is packed|may bump into>might hit
+life3:2|Holding>Carrying|give other passengers>leave other passengers
+life4:1|the new student>our new classmate|alone>by herself
+life4:2|So I>That is why I|would like to>wanted to
+life5:1|everyone>each of us|share the housework>do a share of the household chores
+life5:2|the garbage>the rubbish|is in charge of>is responsible for
+life6:1|reached the checkout>got to the checkout counter|realized>discovered
+life6:2|a woman>a lady|in line>standing in line
+life7:1|very interesting>really interesting|a friend>a friend of mine
+life7:2|as soon as>the instant|finished the book>finished reading the book
+life8:1|you find funny>that you think is funny|may make your friend feel embarrassed>might embarrass your friend
+life8:2|sharing a photo>sharing a picture|get permission from>obtain permission from
+life9:1|simply>just|someone>a person
+life9:2|give advice>offer advice|let them>allow them to
+life10:1|started swimming>took up swimming|stopping to rest>stopping for a break
+life10:2|several months>a few months|without stopping>without a break
+life11:1|was late>showed up late|kept my friend waiting>made my friend wait
+life11:2|apologizing to him>saying sorry to him|leave home>head out
+life12:1|learned>heard|contest>competition
+life12:2|entered>taken part in|contest>competition
+life13:1|got>received|was knitted>was knit
+life13:2|a little>a bit|gifts>presents
+life14:1|will become>will be|a doctor>a physician
+life14:2|After listening to>After hearing|decision>choice
+life15:1|clerk>cashier|got home>returned home
+life15:2|decided>chose|return the money to him>give the money back to him
+life16:1|Admitting>Acknowledging|made a mistake>made an error
+life16:2|take responsibility>accept responsibility|the trust of others>other people's trust
+life17:1|compare yourself with>compare yourself to|your own progress>the progress you have made
+life17:2|results>outcomes|writing down>jotting down
+life18:1|just>only|upset my friend so much>make my friend so unhappy
+life18:2|If I had>Had I|such a thing>anything like that
+life19:1|volunteering>working as a volunteer|older people>senior citizens
+life19:2|even in the face of difficulties>even when facing difficulties|share their stories>tell their stories
+life20:1|sincere>heartfelt|the person you hurt>the person you have hurt
+life20:2|saying sorry>apologizing|may be more helpful>might be more useful
+life21:1|Grandpa>my grandfather|realized>came to realize
+life21:2|make time>set aside time|call him>phone him
+life22:1|cannot do>are unable to do|disappointing others>letting others down
+life22:2|say no politely>decline politely|keeping>honoring
+life23:1|kept>honored|still matter>are still important
+life23:2|feel like giving up>want to give up|started>began
+life24:1|Dad>My father|missed dinner>did not get to eat dinner
+life24:2|saved>set aside|got home>returned home
+life25:1|waiting in line>standing in line|stepped in front of me>moved in front of me
+life25:2|politely told him>informed him politely|everyone>everybody
+life26:1|At six>At six o'clock|go running>go for a run
+life26:2|To avoid waking me up>So as not to wake me|the night before>the previous night
+life27:1|buy my aunt a gift>buy a gift for my aunt|called>phoned her
+life27:2|said>said that|she had received>that she had received
+life28:1|saw>noticed|carrying>who was carrying
+life28:2|held>held down|elevator>lift
+life29:1|Our family has a rule>We have a rule in our family|cannot>are not allowed to
+life29:2|gives us>allows us|how our day went>how our day was
+life30:1|a friend>a friend of mine|take pictures>take photos
+life30:2|Before returning>Before I returned|fully charged the battery>charged the battery fully
+life31:1|While learning>While he was learning|little brother>younger brother
+life31:2|fifth try>fifth attempt|was finally able to>finally managed to
+life32:1|An hour>One hour|realized>discovered
+life32:2|older sister's>elder sister's|bring me the ticket>bring the ticket to me
+life33:1|replying>responding|angry with you>mad at you
+life33:2|Instead of>Rather than|it is better to>it is better for us to
+life34:1|my younger sister>my little sister|the pool>the swimming pool
+life34:2|wants to give up>feels like giving up|try one more time>give it another try
+life35:1|discovered>realized|old home>previous home
+life35:2|no longer useful>no longer of use|throw it away>discard it
+life36:1|have guests over>have guests at our house|argue about>argue over
+life36:2|decided>agreed|would dry them>would wipe them dry
+life37:1|the whole afternoon>all afternoon|a perfect picture>a perfect photo
+life37:2|put down my camera>set my camera down|noticed the sky>noticed that the sky
+life38:1|tell>determine|a listener>someone to listen
+life38:2|often>frequently|offering an immediate solution>immediately proposing a solution
+life39:1|Not everyone>Not everybody|in advance>ahead of time
+life39:2|discussing>talking about|check that>make sure that
+life40:1|As team captain>As the captain of the team|end every practice>bring every practice to an end
+life40:2|keep this promise>honor this promise|plan the time for>allocate time to
+life41:1|Of those>Among those|join the picnic>go on the picnic
+life41:2|took the food>brought the food|had our picnic>picnicked
+life42:1|close friends>good friends|depends on>hinges on
+life42:2|However>Nevertheless|other people's feelings>the feelings of others
+life43:1|If that stranger had not>Had that stranger not|the clerk>the cashier
+life43:2|returning>giving back|the extra money>the excess change
+life44:1|boxes>cardboard boxes|collected>accumulated
+life44:2|before every purchase>before I buy anything|whether>if
+life45:1|my actions>what I did|sounded>read
+life45:2|deleted>removed|planned>intended
+life46:1|For first-time marathon runners>For those running their first marathon|an achievement>an accomplishment
+life46:2|unforgettable for me>impossible for me to forget|along the route>all along the course
+life47:1|believe>think|a sign of courage>an indication of courage
+life47:2|admitting>acknowledging|made a mistake in judgment>misjudged the situation
+life48:1|Every day after school>Each day after school|younger sister>little sister
+life48:2|Before we cross the street>Before we walk across the street|look both ways>look left and right
+life49:1|very friendly>really friendly|everyone>everybody
+life49:2|walk him>take him for a walk|people passing by>passersby
+life50:1|care for>look after|realized>understood
+life50:2|a word of thanks>an expression of gratitude|what she wants>whatever she likes

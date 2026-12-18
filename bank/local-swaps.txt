@@ -1,0 +1,102 @@
+local0:1|many residents>many locals|go jogging>go for a jog
+local0:2|along the lake>along the lakeshore|start the day>begin the day
+local1:1|opens>opens for business|at five>at five o'clock
+local1:2|remembers>recalls|each regular customer>every regular
+local2:1|on the east coast>on the eastern coast|for two weeks>for a fortnight
+local2:2|drew a picture of>made a drawing of|that had taken me in>who had taken me in
+local3:1|often>frequently|went with my grandmother>accompanied my grandmother
+local3:2|It was there>It was right there|ask about prices>ask how much things cost
+local4:1|raining heavily>pouring|crowded with>packed with
+local4:2|green onion pancakes>scallion pancakes|waited in line>queued
+local5:1|bike path>cycle path|along this river>beside this river
+local5:2|While riding>As you ride|you can see>you can spot
+local6:1|the children in our community>our community's children|make lanterns>craft lanterns
+local6:2|decided to>made up their minds to|make lanterns>create lanterns
+local7:1|bookstore>bookshop|holds>hosts
+local7:2|Anyone who>Anybody who|join for free>take part free of charge
+local8:1|over a hundred>more than a hundred|turned into>converted into
+local8:2|Through>By looking at|used to look like>looked like in the past
+local9:1|After the rice harvest>After the rice was harvested|perform>play music
+local9:2|the concert>the musical performance|attracted>drew
+local10:1|To encourage>In order to encourage|drink shop>beverage shop
+local10:2|the policy took effect>this measure came into effect|by a third>by one third
+local11:1|the weather is good>the weather is fine|can guarantee>can promise
+local11:2|The guide>The tour guide|so that we would not disturb them>to avoid disturbing them
+local12:1|local residents>the locals|take them on>give them
+local12:2|along the way>on the way|the history of the area>the area's history
+local13:1|my grandmother>my grandma|hard>difficult
+local13:2|To preserve>In order to preserve|how she cooks>the way she cooks
+local14:1|was placed>was put|less boring>less dull
+local14:2|the travel guides>the guidebooks|nearby attractions>attractions in the area
+local15:1|performed>staged|on both sides>on either side
+local15:2|viewers>audience members|follow the plot>follow the storyline
+local16:1|For local residents>To local residents|the value>the worth
+local16:2|the house>this house|will lose>will no longer have
+local17:1|grows more popular>becomes more and more popular|harder and harder>increasingly difficult
+local17:2|attract tourists>draw visitors|meeting residents' needs>taking care of the needs of residents
+local18:1|moved to>relocated to|the rice fields>the rice paddies
+local18:2|go home>return home|when I feel homesick>when I miss home
+local19:1|first learned to>first started learning to|cutting>slicing
+local19:2|later learned>later discovered|a strong basket>a sturdy basket
+local20:1|If I had not missed>Had I not missed|take this slow train>ride this slow train
+local20:2|will never forget>will always remember|outside the window>I saw through the window
+local21:1|Few visitors>Few tourists|this town>this small town
+local21:2|To help>In order to help|older residents>local elders
+local22:1|guesthouses>guest houses|have been visible>can be seen
+local22:2|visitors>tourists|a sky full of stars>a sky filled with stars
+local23:1|I lived abroad>I lived in a foreign country|from my hometown>from back home
+local23:2|I made the dish myself>I cooked it myself|produce>yield
+local24:1|Sanxing in Yilan>Sanxing Township in Yilan|pick>harvest
+local24:2|After we got home>Once we were home|green onion pancakes>scallion pancakes
+local25:1|When the weather is nice>In fine weather|ride around>cycle around
+local25:2|We always stop>We always pause|on the lake>on the surface of the lake
+local26:1|at this fishing port>in this fishing harbor|opens>opens for business
+local26:2|want to buy>wish to buy|it is best to>you would do best to
+local27:1|This barbershop>This barber's shop|for fifty years>for half a century
+local27:2|Many customers>Many clients|get a haircut>have their hair cut
+local28:1|worked together to paint>jointly painted|on a white wall>onto a white wall
+local28:2|Now>Nowadays|like to have>enjoy having
+local29:1|when I was little>when I was a child|Grandpa>my grandfather
+local29:2|has closed>has shut down|the smell of the popcorn>the aroma of the popcorn
+local30:1|is coming>is just around the corner|scented bags>sachets
+local30:2|my first scented bag>the first sachet I make|my grandmother>my grandma
+local31:1|an old man>an elderly man|near my home>near where I live
+local31:2|It took him only>It took him just|my favorite pair of shoes>my favorite shoes
+local32:1|more seats were added to the night market>the night market added more seats|a place to rest>somewhere to rest
+local32:2|Before leaving>Before you leave|remember to>do not forget to
+local33:1|find out>learn|local residents>people who live nearby
+local33:2|used to be>was once|children>kids
+local34:1|bus stops are announced>the names of bus stops are announced|in three languages>in three different languages
+local34:2|I am reminded of>I think of|as she told stories>when she told stories
+local35:1|After the rice is harvested>After the rice harvest|grow flowers>plant flowers
+local35:2|attract>draw|visitors>tourists
+local36:1|this small restaurant>this little eatery|could not read>could not understand
+local36:2|the name of each dish>each dish's name|to let customers know>to show customers
+local37:1|there is a temple festival>a temple festival takes place|practicing the drums>practicing drumming
+local37:2|older people>elderly residents|this way>by doing so
+local38:1|to the sea>to the seashore|half an hour>thirty minutes
+local38:2|the new steps were completed>the new steps were finished|the time needed>the time required
+local39:1|Every winter>Each winter|attracts>draws
+local39:2|To avoid disturbing them>In order not to disturb them|the guide>the tour guide
+local40:1|trade>exchange|things they need>items they need
+local40:2|the greatest appeal>the main attraction|chat with>have a chat with
+local41:1|connecting>linking|was built>was constructed
+local41:2|only a few minutes>just a few minutes|when they waited>when they used to wait
+local42:1|narrow lane>narrow alley|local residents>locals
+local42:2|should remember>should keep in mind|may also be>might also be
+local43:1|this teapot>this teapot of ours|three generations of our family>three generations in our family
+local43:2|the day we moved>the day we moved house|had made it by hand>had handcrafted it herself
+local44:1|On the question of whether>As to whether|have different views>are divided
+local44:2|the vendors>the stallholders|what this place meant to the residents>the significance of this place to the residents
+local45:1|we are used to>we are accustomed to|first-time visitors>people visiting for the first time
+local45:2|what these customs mean>the meaning behind these customs|show respect>demonstrate respect
+local46:1|has fallen>has declined|almost>nearly
+local46:2|get home>return home|the last bus leaves>the last bus departs
+local47:1|learned to make>learned how to make|beautiful designs>beautiful patterns
+local47:2|months of practice>practicing for months|required>took
+local48:1|go to a market>visit a market|buy mangoes>purchase mangoes
+local48:2|often>frequently|which kind>which variety
+local49:1|many old trees>numerous old trees|small signs>little signs
+local49:2|showing>indicating|a local resident>one of the locals
+local50:1|a good place>a suitable place|quickly>rapidly
+local50:2|If it had not been for>Had it not been for|most famous>most well-known

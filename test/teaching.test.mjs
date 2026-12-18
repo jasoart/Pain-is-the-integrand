@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {compile,files,filterSets} from '../js/data.mjs';
 import {grade,liveIssue} from '../js/grade.mjs';
-import {drillView,reviewText,references,analysis} from '../js/feedback.mjs';
+import {drillView,references,analysis} from '../js/feedback.mjs';
 import {cleanRecords} from '../js/store.mjs';
 import {cleanSamples,feedback} from '../js/learning.mjs';
 
@@ -164,16 +164,11 @@ test('grammar feedback is minimal, fixes the correct word and respects valid inf
   }
 });
 
-test('a local review preview includes original answers only, never other records or the reference answers',()=>{
-  const answers=['I see <img src=x> today.',''];
-  const r=grade(exam,answers);
-  const text=reviewText({...exam,notes:'student secrets'},r.parts);
-  assert.ok(text.includes(answers[0]));
-  assert.ok(text.includes(exam.items[0].zh));
-  assert.match(text,/尚未作答/);
-  assert.ok(!text.includes(exam.items[0].basic));
-  assert.doesNotMatch(text,/student secrets/);
-  assert.doesNotMatch(analysis(r.parts[0],0,{}),/<img/);
+test('local feedback escapes the answer and excludes unrelated records',()=>{
+  const r=grade(exam,['I see <img src=x> today.','']);
+  const html=analysis(r.parts[0],0,{...exam.items[0],notes:'student secrets'});
+  assert.ok(html.includes(exam.items[0].zh));
+  assert.doesNotMatch(html,/student secrets|<img/);
   assert.doesNotMatch(drillView(db.lessons.get('past'),r.parts[0]),/<img/);
   assert.equal(r.score,null);
 });

@@ -1,0 +1,102 @@
+tech0:1|Today>Nowadays|their phones>their mobile phones|their daily lives>their everyday lives
+tech0:2|focus only on>concentrate solely on|the beautiful scenery>the beautiful view
+tech1:1|My grandfather>My grandpa|while he takes a walk>while out for a walk
+tech1:2|his eyesight>his vision|enjoy the pleasure of reading>take pleasure in reading
+tech2:1|Customers>Diners|their phones>their cell phones
+tech2:2|not used to>not accustomed to|are still important>remain important
+tech3:1|stop working>pause my work|check>look at
+tech3:2|So I decided>That is why I decided|put my phone on silent>switch my phone to silent mode
+tech4:1|a foreign visitor>a traveler from abroad|the train station>the railway station
+tech4:2|opened>launched|which route was the shortest>the shortest route
+tech5:1|One of my classmates>A student in my class|to make>to construct
+tech5:2|allows us to>enables us to|watch>view
+tech6:1|photograph>take photos of|only from the ground>only from ground level
+tech6:2|with a drone>using a drone|photograph>take pictures of|from the air>from above
+tech7:1|Last summer>During my summer vacation last year|a digital postcard>an electronic postcard
+tech7:2|printed out>printed|put them on>stuck them on|her bedroom wall>the wall of her room
+tech8:1|have relied on>have depended on|artificial intelligence>AI
+tech8:2|smooth>fluent|seems>appears|check whether>verify whether|keeps>preserves
+tech9:1|This photo>This photograph|widely shared online>circulating widely on the Internet|ten years ago>a decade ago
+tech9:2|Before sharing it>Before passing it on|the photo>the photograph
+tech10:1|broke>stopped working|went online to find out>looked online to see
+tech10:2|a tutorial video>a how-to video|did not have to>did not need to
+tech11:1|captions>subtitles|people with hearing difficulties>people who are hard of hearing|understand>grasp
+tech11:2|speak>talk|the captions>the subtitles|sometimes contain errors>are sometimes inaccurate
+tech12:1|allowed employees to>let employees|online meetings>virtual meetings
+tech12:2|To avoid>In order to avoid|those who are not speaking>people who are not speaking
+tech13:1|a fun game>an entertaining game|I first thought>I originally imagined
+tech13:2|consider>think about|react>respond
+tech14:1|tells me>shows me|short videos>short video clips
+tech14:2|figures>numbers|half an hour>thirty minutes
+tech15:1|there are no cashiers>there are no checkout clerks|items>purchases
+tech15:2|who have problems>who run into difficulties|only need to>just have to|press>push
+tech16:1|online>on the Internet|often>frequently
+tech16:2|Over time>As time goes by|notice>realize|points of view>viewpoints
+tech17:1|apps>applications|seem free>appear to be free|personal information>personal data
+tech17:2|Before downloading them>Before we download them|considering>thinking about
+tech18:1|more often>more frequently|replace our phones>switch to new phones|we have lying around>we accumulate
+tech18:2|Instead of>Rather than|people who need them>those who need them
+tech19:1|visit the museum>go to the museum|were able to see>could view
+tech19:2|Today>These days|no matter where>regardless of where|enjoy>appreciate
+tech20:1|getting used to>growing accustomed to|less and less patient>increasingly impatient
+tech20:2|It is easy for us to forget>We can easily forget|take time to think through>require time to think through
+tech21:1|If my friend had not>Had my friend not|noticed>realized|edited>altered
+tech21:2|what we see>what we see with our own eyes|is not necessarily real>may not be real
+tech22:1|makes this voice assistant special>sets this voice assistant apart|its ability to recognize>that it can recognize
+tech22:2|The team>The research and development team|collecting>gathering|from different age groups>from people of different ages
+tech23:1|begin to>start to|is changing too>is also changing
+tech23:2|who wrote>who composed|knowing>understanding
+tech24:1|Dad>My father|bought>purchased|lights up>gets brighter
+tech24:2|he can>he is able to|without waking Mom>without disturbing Mom's sleep
+tech25:1|My older brother>My elder brother|that can be used>that people can use
+tech25:2|the paper gets wet>the paper becomes wet|the words on it are still>the writing on it is still
+tech26:1|my phone>my mobile phone|Grandma's stories>my grandmother's stories
+tech26:2|I want to>I would like to|who live abroad>living abroad
+tech27:1|a long time>for a long time|I used to have to>I would have to
+tech27:2|this app>this application|tells me>shows me|will arrive>is going to arrive
+tech28:1|often>frequently|someone>somebody
+tech28:2|So I made>That is why I made|flowerpot>plant pot|that can>which can
+tech29:1|I spent three hours designing>it took me three hours to design|on a computer>with the help of a computer
+tech29:2|With my teacher's help>With the help of my teacher|a model of it>a model of the bridge
+tech30:1|Whenever>Any time|bake a cake>make a cake
+tech30:2|The first>The first one|the second>the second one|turn off>switch off
+tech31:1|little sister>younger sister|has>owns|with every step>whenever she takes a step
+tech31:2|loves>likes|at home>when she is at home
+tech32:1|share photos>share photographs|online>on the Internet|what is in the pictures>what the pictures show
+tech32:2|people who cannot see the image>those who cannot see the picture|what the photo shows>what is in the photo
+tech33:1|more and more people>a growing number of people|home appliances>household appliances|videos online>online videos
+tech33:2|Learning>Acquiring|reduce waste>decrease the amount of waste
+tech34:1|stopping>pausing|on my phone>on my cell phone
+tech34:2|started>began|in another room>in a different room
+tech35:1|Visitors>Tourists|choose>select
+tech35:2|want to>would like to|take a closer look at>look more closely at
+tech36:1|At this concert>During this concert|change with>change in time with
+tech36:2|audience members>people in the audience|feel>sense
+tech37:1|my phone was almost out of power>my phone was about to die|realize>discover|remember>recall
+tech37:2|numbers>phone numbers|a piece of paper>a sheet of paper
+tech38:1|comes with>includes|enough time>sufficient time
+tech38:2|the trial ends>the trial period is over|must>have to
+tech39:1|Each page>Every page|when pressed>when you press it
+tech39:2|As children>As kids|on their own>independently
+tech40:1|your phone suggests>suggested by your phone|meant to>intended to
+tech40:2|rely on>depend on|a typo>a typing error|before sending>before you send
+tech41:1|When I buy clothes>When I shop for clothes|judge>determine
+tech41:2|a virtual fitting room>a virtual dressing room|how the clothes look>what the clothes look like|the fabric>the texture of the fabric
+tech42:1|fastest>quickest|recommended by>suggested by
+tech42:2|taken stairs into account>considered the stairs|such a long detour>such a lengthy detour
+tech43:1|a photo>a photograph|matters to me>is important to me
+tech43:2|hearing>listening to|understand>realize|all along>all this time
+tech44:1|is free>charges no fee|does not mean>does not imply
+tech44:2|signing up>registering|personal information>personal data
+tech45:1|These students have designed>This group of students has designed|that turns white>that becomes white
+tech45:2|need>require|exactly>precisely
+tech46:1|How many accents>The number of accents|which voices>what voices|during training>while it was being trained
+tech46:2|a few people>a small number of people|difficult>hard|correctly>accurately
+tech47:1|failed to>was unable to|realized>understood
+tech47:2|one more minute>an additional minute|start over>start from scratch
+tech48:1|my phone>my mobile phone|a box of fruit>a fruit box
+tech48:2|This way>By doing this|find out>learn
+tech49:1|have started using>have started to use|deliver meals>bring meals
+tech49:2|have trouble>have difficulty|spaces>areas
+tech50:1|imitate>mimic|tell>determine|by voice alone>just by the sound of their voice
+tech50:2|No matter how>However|check their identity>confirm who they are|transferring>you transfer

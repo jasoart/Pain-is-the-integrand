@@ -1,0 +1,102 @@
+school0:1|set up>installed|book exchange shelf>book swap shelf
+school0:2|Students can>Students may|leave>drop off|interests them>appeals to them
+school1:1|spends ten minutes reading>devotes ten minutes to reading|the newspaper>the paper
+school1:2|understand>make sense of|around the world>across the globe
+school2:1|To reduce>To cut down on|how much rice they want>how much rice they want to eat
+school2:2|they are still hungry>they still feel hungry|they can>they may
+school3:1|students can>students may|at the school gate>at the entrance to the school
+school3:2|As long as>Provided that|the next day>the following day|the service>this service
+school4:1|I went on stage>I took the stage|I forgot>I could not remember
+school4:2|my classmates' applause>the applause from my classmates|helped me calm down>calmed me down
+school5:1|two exchange students from Japan>two students on exchange from Japan|joined>became part of
+school5:2|spoke different languages>did not speak the same language|soon>quickly
+school6:1|a set of keys>a bunch of keys|gave it to>turned it over to
+school6:2|have lost>lost|describe what they look like>describe their appearance
+school7:1|Our school radio club>Our school's broadcasting club|every Friday>each Friday
+school7:2|Students can>Students may|someone who has helped them>someone who has given them a hand
+school8:1|often>frequently|that have no single right answer>with no single correct answer
+school8:2|discussing>talking about|see things>look at things
+school9:1|Many>A large number of|schoolwork>their studies
+school9:2|Planning ahead>Making a plan in advance|exams>tests
+school10:1|the school garden>the garden on campus|who care for>who tend
+school10:2|grew vegetables myself>grew vegetables with my own hands|how much effort it takes to produce food>how much effort goes into producing food
+school11:1|Because of>Due to|cannot>are unable to
+school11:2|has decided>has chosen|until nine in the evening>until nine at night
+school12:1|have to>must|offer suggestions>give feedback on how to improve them
+school12:2|mistakes>errors|the hardest>the most difficult
+school13:1|Because of>Due to|scheduled for>planned for
+school13:2|confirms>finalizes|immediately>promptly
+school14:1|improves>enhances|trains us to listen>helps us develop our listening skills
+school14:2|disagree with our opponents>do not share our opponents' views|their right to speak>their right to express their opinions
+school15:1|are unfamiliar with>do not know their way around|often>frequently
+school15:2|find>locate|main buildings>major buildings
+school16:1|afraid>fearful|in class>during class
+school16:2|respond to>react to|wrong>incorrect|try again>make another attempt
+school17:1|rural school>school in a rural area|enough>sufficient
+school17:2|college students>university students|put a laboratory on>move a laboratory onto
+school18:1|recite an entire article>recite an entire article from memory|truly understand>really grasp
+school18:2|the main points>the key points|what you missed>what you overlooked
+school19:1|asked us to>had us|our future selves ten years from now>ourselves ten years in the future
+school19:2|look back on>reflect on|predict>foresee
+school20:1|the person who>the individual who|contributes the most>makes the greatest contribution
+school20:2|Without>Had it not been for|finished>completed
+school21:1|were made>were drawn up|were rarely consulted>were rarely asked for their opinions
+school21:2|Today>Nowadays|affected by>who is affected by
+school22:1|are digitized>are converted to digital form|have begun>have started
+school22:2|offer>provide|not just>not only
+school23:1|If a female student in a higher grade had not reminded me>Had a female student in a higher grade not reminded me|the deadline for applying for this course>the application deadline for this course
+school23:2|taught me>showed me|knowing what the courses cover>understanding the course content
+school24:1|the first class>the first period|the board>the blackboard
+school24:2|reminds us which>helps us remember which|are due today>we need to turn in today
+school25:1|from Canada>who comes from Canada|on the school field>on our school's playing field
+school25:2|not very good>rather poor|to play ball with us>to join us for a ball game
+school26:1|look in a mirror>look at ourselves in a mirror|draw ourselves>draw self-portraits
+school26:2|noticed>realized|was higher than>was positioned higher than
+school27:1|used to practice>used to train|after school>after classes
+school27:2|Now>These days|choose one day a week to rest>pick one day each week to take off
+school28:1|are afraid to>are scared to|the whole class>all their classmates
+school28:2|after each class>after every class|stays>remains
+school29:1|small>little|the school store>the school shop
+school29:2|are a few dollars short>are short a few dollars|can borrow>may borrow
+school30:1|Every Friday>Each Friday|to clean>to clean up
+school30:2|work together>pitch in|the job>the task
+school31:1|found>came across|in an old textbook>inside an old textbook
+school31:2|the note>this note|the next reader>the next person to read the book
+school32:1|our math teacher>our mathematics teacher|the steps we get wrong>the steps in which we make mistakes
+school32:2|different solutions>different ways of solving the problem|where we went wrong>at which we made a mistake
+school33:1|started>began|their views>their opinions
+school33:2|result>outcome|the group's decision>what the group decides
+school34:1|write a question>come up with a question|correct answer>right answer
+school34:2|Coming up with>Thinking of|I had expected>I had originally thought
+school35:1|signing up for>enrolling in|has not gotten any bigger>has remained the same size
+school35:2|To give>In order to give|dividing>splitting
+school36:1|taking notes>writing down notes|in class>during class
+school36:2|understand>grasp|main points>key points
+school37:1|Every Wednesday>Each Wednesday|to school>to the school
+school37:2|are also beginning>are also starting|value>appreciate
+school38:1|were made>were established|are still in use>are still being used
+school38:2|hope to have>hope to get|meet>satisfy
+school39:1|the time before class>the time we spend waiting for class to start|work in pairs>pair up
+school39:2|the photo>the photograph|which one it is>which photo it is
+school40:1|our papers>our test papers|no grades>no scores
+school40:2|To my surprise>Surprisingly|how to improve>how I could improve
+school41:1|Because>Since|can practice>is able to practice
+school41:2|in advance>ahead of time|a chance>an opportunity
+school42:1|summarizing>summing up|main points>key points
+school42:2|no one>nobody|suggested>proposed
+school43:1|often>frequently|standing>who are standing
+school43:2|the students working>the students who work|run smoothly>go smoothly
+school44:1|news story>news report|may>might
+school44:2|exactly>precisely|drawing a conclusion>reaching a conclusion
+school45:1|does not mean>does not imply|every student can>all students can
+school45:2|graded>assessed|language skills>language proficiency
+school46:1|discovered>realized|the deadline for applying for the scholarship>the scholarship application deadline
+school46:2|If I had packed>Had I packed|a day earlier>one day sooner
+school47:1|views>opinions|a chance>an opportunity
+school47:2|However strongly>No matter how strongly|find out>determine
+school48:1|Every Wednesday>Each Wednesday|on campus>on the school grounds
+school48:2|saw>observed|out of grass>with grass
+school49:1|stopped holding>did away with|join the choir>become members of the choir
+school49:2|admitted>acknowledged|singing alone>singing solo
+school50:1|the water temperature>the temperature of the water|a student>one of the students
+school50:2|seemingly minor>seemingly insignificant|the results of our experiment>our experimental results

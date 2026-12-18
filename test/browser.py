@@ -4,7 +4,7 @@ import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import sync_playwright, expect, Error
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = '/Pain-is-the-integrand/'
@@ -17,6 +17,43 @@ class Handler(SimpleHTTPRequestHandler):
 
     def log_message(self, *args):
         pass
+
+def portable(browser, path):
+    context=browser.new_context(offline=True, viewport={'width':375,'height':812})
+    t=context.new_page()
+    t.set_default_timeout(7000)
+    requests=[]
+    errors=[]
+    mock='https://portable.invalid/yixi-offline.html'
+    t.on('request',lambda r: requests.append(r.url) if r.url.startswith(('http:', 'https:')) and r.url!=mock else None)
+    t.on('pageerror',lambda e: errors.append(str(e)))
+    t.on('console',lambda m: errors.append(m.text) if m.type=='error' else None)
+    try:
+        t.goto(path.as_uri())
+    except Error as e:
+        if 'ERR_BLOCKED_BY_ADMINISTRATOR' not in str(e):
+            raise
+        # Managed Chromium may forbid file URLs. Supply just the HTML from
+        # memory on a synthetic origin with all networking still disabled.
+        print('file: unavailable, testing standalone bytes in memory.')
+        t.route(mock,lambda route: route.fulfill(body=path.read_bytes(),content_type='text/html; charset=utf-8'))
+        t.goto(mock)
+    expect(t.locator('#offline')).to_have_text('離線可用')
+    t.fill('#ans0','Last month, our school installed a book swap shelf at the entrance to the library.')
+    t.fill('#ans1','Students may drop off books that they have read and take one that appeals to them.')
+    t.click('[data-do=grade]')
+    expect(t.locator('#grade .score')).to_contain_text('8 / 8')
+    t.fill('#ans0','My cat likes to eat fish.')
+    t.click('[data-do=grade]')
+    expect(t.locator('#grade .score')).to_contain_text('4 / 8')
+    expect(t.locator('#grade')).to_contain_text('找不到能連到原題')
+    t.locator('.alignment summary').first.click()
+    assert t.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    t.reload()
+    expect(t.locator('#ans0')).to_have_value('My cat likes to eat fish.')
+    assert not requests and not errors,(requests,errors)
+    context.close()
+    print('Portable HTML cold start, local grades and reload without networking passed.')
 
 def exercise(browser, base):
     errors = []
@@ -34,41 +71,8 @@ def exercise(browser, base):
         if os.getenv('YIXI_SCREENSHOTS'):
             t.screenshot(path=os.path.join(os.environ['YIXI_SCREENSHOTS'],name+'.png'))
 
-    def check_review(blocked=False):
-        before=t.url
-        review=sel('#grade details.teacher')
-        if not review.evaluate('el=>el.open'):
-            review.locator(':scope > summary').click()
-        panel=review.locator('.handoff')
-        field=panel.locator('textarea[readonly]')
-        prompt=field.input_value()
-        assert all(sel('#ans'+str(i)).input_value() in prompt for i in range(2))
-        assert not any(s in prompt for s in ('外掛','KB01','plugin','Draft in progress.','A new draft.'))
-        link=panel.locator('a')
-        expect(link).to_have_count(1)
-        expect(link).to_have_attribute('href','https://chatgpt.com/')
-        if blocked:
-            t.evaluate("""Object.defineProperty(navigator.clipboard,'writeText',{
-                configurable:true,value:()=>Promise.reject(new DOMException('Denied','NotAllowedError'))
-            })""")
-        else:
-            context.grant_permissions(['clipboard-read','clipboard-write'],origin=t.evaluate('location.origin'))
-        try:
-            panel.locator('[data-do=copyReview]').click()
-            expect(panel.locator('[role=status]')).to_contain_text('已選取' if blocked else '已複製')
-            if blocked:
-                expect(field).to_be_visible()
-                expect(field).to_be_focused()
-                assert field.evaluate('el=>el.value.slice(el.selectionStart,el.selectionEnd)')==prompt
-            else:
-                assert t.evaluate('navigator.clipboard.readText()')==prompt
-            assert t.url==before and len(context.pages)==1
-        finally:
-            if blocked:
-                t.evaluate('delete navigator.clipboard.writeText')
-            else:
-                context.clear_permissions()
-
+    external=[]
+    t.on('request',lambda req: external.append(req.url) if not req.url.startswith(base) else None)
     t.goto(base+'#practice')
     expect(sel('#offline')).to_have_text('離線可用',timeout=12000)
     expect(sel('.titleline')).to_contain_text('共享書架')
@@ -120,7 +124,9 @@ def exercise(browser, base):
     expect(sel('#grade .score')).to_contain_text('2 處待核對')
     expect(sel('#goal')).to_contain_text('1 / 2')
     shot('result')
-    check_review()
+    expect(sel('#grade .score')).to_contain_text('7 / 8')
+    expect(sel('#grade .uncertain')).to_have_count(2)
+    expect(sel('#grade .alignment')).to_have_count(1)
     sel('#grade .uncertain [data-v=miss]').first.click()
     expect(sel('#grade .score')).to_contain_text('1 處待核對')
     initial=stored('attempts')[0]['when']
@@ -146,8 +152,8 @@ def exercise(browser, base):
     sel('#ans0').press('Control+Enter')
     expect(sel('#grade .score')).to_contain_text('8 / 8')
     assert len(stored('attempts'))==2 and stored('attempts')[1]['help']
-    check_review(blocked=True)
-    print('Standalone ChatGPT prompt, full clipboard copy and manual fallback passed.')
+    assert not external,external
+    print('Offline estimates, local corrections and no external requests passed.')
     t.reload()
     click('grade')
     assert len(stored('attempts'))==2
@@ -239,6 +245,8 @@ if __name__=='__main__':
         Thread(target=server.serve_forever,daemon=True).start()
         browser=p.chromium.launch(executable_path=os.getenv('CHROME_BIN'))
         try:
+            if (ROOT/'yixi-offline.html').exists():
+                portable(browser,ROOT/'yixi-offline.html')
             exercise(browser,'http://127.0.0.1:'+str(server.server_port)+PREFIX)
         finally:
             browser.close()

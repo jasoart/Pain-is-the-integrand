@@ -2,7 +2,7 @@ import {acceptedFor,additionalErrors,compileLattice,qualifierPlans} from './prec
 import {vocabulary} from './vocab-levels.mjs';
 // Per-prompt deterministic rubric. Teaching estimates, not official scores.
 // Sources: 學測中譯英名師 KB01/03/08; 英文名師 KB3 (word usage and collocations).
-export const rubricVersion='teacher-rules-5';
+export const rubricVersion='teacher-rules-6';
 export const teacherCodes=Object.freeze({M1:'M',M2:'M',M3:'M',M4:'M',M5:'M',T1:'T',T2:'T',T3:'T',T4:'T',V1:'F',V2:'F',V3:'SV',V4:'F',V5:'F',V6:'SV',V7:'F',V8:'F',V9:'STR',V10:'F',V11:'F',V12:'F',V13:'F',V14:'F',N1:'A',N2:'N',N3:'N',N4:'N',N5:'N',P1:'P',P2:'PUNC',P3:'P',P4:'P',P5:'P',P6:'P',P7:'P',P8:'W',C1:'CAP',C2:'CAP',C3:'CAP',S1:'SP',S2:'SP',A1:'F',G1:'STR'});
 export const stages=Object.freeze(['語意','句構','時態語態','名詞與代名詞','介系詞與搭配','拼字與標點']);
 // KB01/03: classify authored contrasts by their diagnosed root.
@@ -71,8 +71,23 @@ export function makePlan(item,id){
     const minor=kind==='程度／範圍'||kind==='時間／頻率'||/^(?:今天早上|昨天晚上|去年夏天|上週|上星期|每天早上|每週|每年|在週末|在課堂上|在學校|有時候|不久前|最近|到目前為止|事實上|其實|然而|因此|此外|例如)$/.test(clean);
     return {id:id+':'+i,source:clean,example:item.parts[i],kind,majorEligible:!minor,recommended:minor?.5:1};
   });
-  const accepted=acceptedFor(item,id);
-  const scoped=[...scopedVariants(accepted,item),...additionalErrors(accepted)].filter((r,i,arr)=>arr.findIndex(x=>x.wrong===r.wrong&&x.pos===r.pos&&x.fix===r.fix)===i);
+  // Apply right-to-left so earlier offsets never shift. Only compose the
+  // non-overlapping substitutions written and checked together for this item.
+  const replacements=[...(item.swaps||[])];
+  if(item.alternative){
+    const {from,to}=item.alternative,pos=item.basic.indexOf(from);
+    replacements.push({from,to,pos,end:pos+from.length});
+  }
+  const rewrites=[{sentence:item.basic,start:item.basic.length}];
+  for(const {pos,end,to} of replacements.sort((a,b)=>b.pos-a.pos)){
+    const compatible=rewrites.filter(r=>r.start>=end);
+    for(const {sentence} of compatible){
+      rewrites.push({start:pos,sentence:sentence.slice(0,pos)+to+sentence.slice(end)});
+    }
+  }
+  const accepted=[...new Set([...acceptedFor(item,id),...rewrites.map(r=>r.sentence)])];
+  if(item.contrast&&accepted.includes(item.contrast.wrong))throw Error('錯例與接受譯法重複 '+id);
+  const scoped=[...scopedVariants(accepted,item),...additionalErrors(accepted),...(item.contrast?[item.contrast]:[])].filter((r,i,arr)=>arr.findIndex(x=>x.wrong===r.wrong&&x.pos===r.pos&&x.fix===r.fix)===i);
   const vocab=[...new Set((item.basic+' '+item.advanced).toLowerCase().match(/[a-z]+/g)||[])].filter(w=>Object.hasOwn(vocabulary,w)).sort((a,b)=>vocabulary[b][1]-vocabulary[a][1]||b.length-a.length).slice(0,4).map(word=>({word,pos:vocabulary[word][0],level:vocabulary[word][1]}));
   return {id,version:rubricVersion,units,focus:item.lesson.title+'：'+item.lesson.rule,note:item.note||item.lesson.contrast?.why||'',accepted,stages,vocab,scoped,lattice:compileLattice(accepted,scoped),qualifiers:qualifierPlans(item),omissions:units.map((u,j)=>({unit:j,example:item.parts.filter((_,k)=>k!==j).join(' ').trim()})).filter(x=>x.example)};
 }

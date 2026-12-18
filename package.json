@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
+    "portable": "npm run build && node scripts/portable.mjs",
     "test": "node --test test/*.test.mjs",
     "check": "node scripts/build.mjs --check && npm test"
   },

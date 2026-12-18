@@ -141,13 +141,13 @@ test('offline cache covers every dependency and is under the size budget',()=>{
   for(const f of files)assert.ok(assets.includes('bank/'+f+'.txt'));
   // Keep a separate bound on the application shell as the authored corpus grows.
   const materials=files.map(f=>readFileSync(file('bank/'+f+'.txt')).length).reduce((a,b)=>a+b,0);
-  // 522 explanations and scoped substitutions, plus 96 writing drills.
-  assert.ok(materials<245000);
+  // 522 explanations, 96 writing drills and their per-sentence phrase sets.
+  assert.ok(materials<302000);
   // Includes the offline profile, per-prompt lattice, vocabulary lookup and
   // four-stage remedial exercises. Allow for 15 new sets and vector artwork.
-  assert.ok(bytes-materials<270000);
-  assert.ok(bytes<512000);
-  assert.ok(compressed<218000);
+  assert.ok(bytes-materials<280000);
+  assert.ok(bytes<582000);
+  assert.ok(compressed<248000);
   console.log({files:new Set(assets).size,bytes,compressed});
 });
 test('targeted constructions are corrected without rewriting acceptable alternatives',()=>{

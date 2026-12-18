@@ -1,0 +1,108 @@
+drill:past|returned the book>gave the book back|my teacher>the teacher
+drill:present|My younger sister>My little sister|takes the bus to school>rides the bus to school
+drill:perfect|So far>To date|written>penned
+drill:pastPerfect|When we reached>By the time we got to|left>departed
+drill:passive|built>constructed|ten years>a decade
+drill:part|Seeing>On seeing|slowed down>slowed our pace
+drill:reduced|written by students>that students wrote|appeared in>were published in
+drill:relative|who live nearby>living close by|often>frequently
+drill:where|where>in which|met for the first time>first met each other
+drill:what|will never forget>will always remember|what she said>her words
+drill:whether|depends on>hinges on|whether it rains tomorrow>whether or not it rains tomorrow
+drill:question|do not know>am unaware of|where the exit is>the location of the exit
+drill:time|arrive at>reach|call you>phone you
+drill:if|it rains>there is rain|cancel>call off
+drill:would|If I had left home>Had I set out|caught the bus>made it in time for the bus
+drill:until|got home>returned home|realize my mistake>realize that I had made a mistake
+drill:only|working together>cooperating|solve>resolve
+drill:cleft|It was that letter that>That letter was what|changed my decision>made me change my mind
+drill:as|get>grow|outdoors>outside
+drill:while|like>enjoy|prefers running>prefers to run
+drill:although|Although we were tired>Despite being tired|kept walking>continued to walk
+drill:even|it snows>we get snow|we will still go>we will go anyway
+drill:however|No matter how>However|eat breakfast>have breakfast
+drill:because|stayed indoors>remained inside|because>since
+drill:thanks|your help>your assistance|finished>completed
+drill:why|broke down>had a breakdown|which is why>so
+drill:soResult|often>frequently|take the train>travel by train
+drill:so|It was such a loud noise>The sound was so loud|everyone woke up>it woke everyone up
+drill:purpose|louder>more loudly|everyone>everybody
+drill:both|reads poetry but also writes it>reads poems but also writes them
+drill:contrast|goal>aim|blame anyone>place blame on anyone
+drill:partial|enjoys>likes|competitions>contests
+drill:necessarily|mean>indicate|better quality>higher quality
+drill:mean|Making a mistake>Making an error|does not mean>does not imply
+drill:more|you practice>practice you get|it gets>it becomes
+drill:compare|much cheaper>far less expensive|a taxi>a cab
+drill:equal|My younger sister>My little sister|runs as fast as>runs at the same speed as
+drill:super|I have ever read>that I have read
+drill:one|one of my favorite places>one of the places I like best
+drill:number|The number of visitors has>Visitor numbers have|increased>gone up
+drill:few|now>currently|before>we did in the past
+drill:uncount|gave>offered|pieces of advice>suggestions
+drill:agreement|Everyone>Everybody|has to>must
+drill:parallel|enjoy>like|writing>composing
+drill:gerund|helps me>can help me|relax>unwind
+drill:let|let us>permitted us to|choose>pick
+drill:make|made me laugh>got me laughing
+drill:allow|allowed>permitted|use>consult
+drill:help|helps me>helps me to|find my way home>find the way back home
+drill:keep|keeps us warm>keeps us from getting cold|at night>during the night
+drill:find|difficult>hard|on trains>on the train
+drill:prevent|The heavy rain>The downpour|prevented>kept
+drill:ask|asked me to>requested that I|arrive>get there
+drill:suggest|suggested>recommended|leave>set off
+drill:avoid|our phones>our cell phones|during meals>while eating
+drill:remember|remember>do not forget|student ID>student ID card
+drill:stop|entered>came into|stopped talking>fell silent
+drill:promise|promised to>promised I would|return the book>give the book back
+drill:borrow|a classmate>one of my classmates
+drill:spend|an hour>one hour|this article>this piece
+drill:take|Every day>Each day|to walk to the station>to get to the station on foot
+drill:used|am used to>am accustomed to|getting up>rising
+drill:with|With the sun setting>As the sun went down|headed home>started for home
+drill:without|left>exited|saying goodbye>saying farewell
+drill:instead|fixed>repaired|bike>bicycle
+drill:besides|In addition to>Apart from|she also sings>she sings as well
+drill:worth|visiting again>another visit
+drill:difficulty|have difficulty>have trouble|understanding>following
+drill:enough|is old enough>is now old enough|alone>by himself
+drill:willing|help>assist|people in need>those in need
+drill:able|finally>at last|on my own>by myself
+drill:remind|reminds me of>makes me think of|my childhood>my childhood days
+drill:surprise|everyone>everybody|arrived on time>arrived punctually
+drill:expect|arrive>get in|six>six o'clock
+drill:notice|him put>that he put|in>inside
+drill:modal|check>verify|sharing>passing on
+drill:noLonger|no longer lives here>does not live here any longer
+drill:best|We had better>It would be best for us to|leave>set out
+drill:by|save>conserve|turning off>switching off
+drill:there|There are three books>Three books are lying|on the table>on top of the table
+drill:lie|The value of this book>This book's value|lies in>comes from
+drill:imperative|Hurry up>Hurry|or>or else
+drill:form|younger>little|practice speaking English>practice our spoken English
+drill:article|waited for an hour>waited an hour|got on>boarded
+drill:spell|received>got|a friend>one of my friends
+drill:strategy|near>beside|my classmate>in my class
+drill:mixed|left>set off|home>at home
+drill:divide|The teacher>Our teacher|divided>split
+drill:respect|show respect for>respect|different opinions>different points of view
+drill:progress|This semester>This term|great progress>a lot of progress
+drill:sight|saw>watched|street>road
+drill:cause|lead to>cause|serious>severe
+drill:unless|Unless you>If you do not|leave now>set off right now
+drill:progressive|line>queue|becoming>getting
+drill:degree|To me>For me|extremely>exceptionally
+drill:sequence|entered>walked into|one by one>in succession
+source0:1|Keeping>Owning|a short-term life experience>a brief experience in life
+source0:2|While enjoying>As we appreciate|forget>overlook
+source1:1|against our will>against our own wishes|please our friends>make our friends happy
+source1:2|face>are under|stick to>adhere to
+exam115:1|senior high school English teachers>teachers of English at senior high schools|the percentage of English use in class>the proportion of class time they spend using English
+exam115:2|based on their English ability>according to their command of English|conduct various>run a variety of
+exam114:1|creativity>inventiveness|the greatest driving force behind>the most powerful force driving
+exam114:2|Amazing objects>Marvelous objects|appeared in science fiction movies in the past>used to be seen in science fiction films
+exam113:1|Every election season>Whenever it is election season|in different places>in various locations
+exam113:2|good election results>favorable results at the polls|show respect for>express their regard for
+exam112:1|shown time and again>demonstrated on numerous occasions|cause extremely terrible disasters>bring about utterly horrific disasters
+exam112:2|ensuring world peace>making sure the world remains at peace|that all people pursue>that everyone strives to achieve

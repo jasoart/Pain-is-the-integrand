@@ -1,0 +1,113 @@
+tech1:2|Even though|Even despite|STR|even|後面是完整子句，讓步連接詞用 even though，despite 後通常接名詞。
+local1:1|opens|open|SV|present|主詞 shop 是單數，描述每天的營業時間用 opens。
+tech2:2|using|use|F|used|這裡表示「習慣」，be used to 的 to 是介系詞，後面接 using。
+world2:2|who|whom|PR|relative|關係詞在子句中作 need 的主詞，指需要食物的家庭，用 who。
+life2:1|kicked|kick|T|past|Yesterday afternoon 指昨天已發生的事，kick 用過去式 kicked。
+life2:2|going|go|F|part|Before 後省去主詞 I，表示進去之前用 going in。
+tech3:1|working|to working|F|stop|表示停止手上的工作用 stop working，後面的 to check 才是停下來的目的。
+local3:1|went|goed|T|past|As a child 引出童年往事，go 的過去式是不規則的 went。
+local3:2|that|what|STR|cleft|強調地點用 It was there that，後面的 I learned 已有完整主幹。
+tech4:1|to get|get|F|question|how 後省略主詞時，用 how to get 表示如何抵達。
+local4:1|Although|Despite|STR|although|後面有主詞 it 和動詞 was，完整讓步子句用 Although 引導。
+life4:1|ate|eaten|T|notice|noticed that 後是完整子句，過去的習慣用 ate，eaten 不能單獨當謂語。
+local5:1|connects|connect|SV|present|沿河的是一條自行車道，主詞 path 是單數，用 connects。
+world5:1|moved|moving|T|past|Last month 指過去的搬家事件，句子需要過去式 moved 作謂語。
+world6:1|came|comed|T|past|Yesterday 指已經發生的事，come 的過去式是 came。
+life6:1|left|leave|F|pastPerfect|把錢包留在家裡發生在察覺之前，had 後接過去分詞 left。
+school7:1|plays|playing|F|present|每週播放音樂是固定活動，句中需要動詞 plays，playing 不能單獨作謂語。
+tech7:1|sent|sended|T|past|Last summer 指去年夏天，寄明信片的 send 要改成過去式 sent。
+tech7:2|put|putting|F|parallel|and 並列兩個已完成的動作，printed 和 put 都用過去式。
+world8:1|cooler|more cooler|F|compare|cooler 已經是比較級，前面不用再加 more。
+world8:2|to plant|plant|F|ask|要求市政府種樹，用 ask 加受詞，再接 to plant。
+local9:1|to perform|perform|F|ask|邀請音樂家表演用 invite someone to perform，受詞後要有 to。
+local9:2|surprise|surprised|F|surprise|their 後要用名詞 surprise，To their surprise 表示「令他們驚訝的是」。
+world9:1|are|is|SV|partial|Not all 表示並非全部，主詞 clothes 仍是複數，搭配 are。
+tech10:1|to find|to finding|F|purpose|上網的目的是查明修理方法，表示目的用 to 加原形 find。
+life12:1|so|such|STR|so|excited 是形容詞，表示興奮到睡不著用 so excited that。
+life12:2|Although|Despite|STR|although|I had also entered 是完整子句，表達讓步用 Although 引導。
+school13:1|postponed|postpone|V|passive|校外教學是被迫延期，had to be 後用過去分詞 postponed。
+world13:1|throwing|throw|F|instead|instead of 後接動名詞，用 throwing away 表示丟棄。
+life13:1|knitted|knitting|V|passive|圍巾是被織出來的，was 後接過去分詞 knitted，by 引出織圍巾的人。
+local14:1|become|became|F|perfect|Since 引出變化的起點，主句用現在完成式，has 後接過去分詞 become。
+local14:2|popular|popularly|F|super|最高級 most popular 修飾名詞 books，這裡要用形容詞 popular。
+world14:1|designed|design|V|passive|屋頂是被設計來收集雨水的，was 後接過去分詞 designed。
+life14:2|listening|listen|F|part|聽取意見的人和主句的 they 相同，省略主詞時用 After listening。
+school15:2|easier|more easier|F|make|make it easier 表示讓事情變得更容易，easier 已是比較級，不必加 more。
+tech15:1|are|is|SV|there|存在句裡的 cashiers 是複數，正式書寫用 there are no cashiers。
+tech15:2|have|has|SV|relative|who 指複數 Customers，關係子句的動詞也要用複數形式 have。
+local15:1|performed|perform|V|passive|戲劇是被演出的，was 後接過去分詞 performed。
+world15:2|benefited|benefit|F|perfect|從斜坡道裝好後到現在都受益，have 後接過去分詞 benefited。
+world17:2|What|That|STR|what|「讓研究團隊驚訝的事」用 What 引導，並由 What 充當 surprised 的主詞。That 無法補上這個主詞。
+tech18:2|letting|let|F|instead|instead of 的 of 是介系詞，後接動作時用 letting。
+school19:2|easier|more easier|F|compare|easier 已是比較級，前面用 much 加強程度即可，無須再加 more。
+life19:2|What|That|STR|what|「令我感動的事」用 What 表達，兼作 touched 的主詞。That 無法填補這個位置。
+school21:1|consulted|consult|V|passive|學生是被徵詢意見的人，were 後用過去分詞 consulted 表示被動。
+tech21:1|noticed|notice|F|would|推想過去沒發生的結果，用 would have 加過去分詞 noticed。
+local21:1|visitors|visitor|N|few|Few 表示「很少幾位」，後接複數可數名詞 visitors。
+tech22:1|What|That|STR|what|「使語音助理特別的因素」用 What 引導，What 同時是 makes 的主詞。
+local22:2|that|then|STR|until|用 It was not until 強調時間，後面由 that 引出真正發生的事，不能用副詞 then 連接。
+tech24:1|lights|light|SV|relative|that 指前面的單數名詞 an alarm clock，描述鬧鐘的功能用 lights up。
+local24:1|took|taked|T|past|Last Sunday 指過去，take 的過去式是不規則變化 took。
+local24:2|picked|pick|F|pastPerfect|採蔥在回家做餅之前，過去完成式用 had 加過去分詞 picked。
+world24:1|walks|walking|F|present|主詞 my whole family 後需要主要動詞。描述全家每月的習慣可用 walks，不能單用 walking。
+local25:2|watch|watching|F|stop|表示停下來看鴨子，用 stop to watch，目的用法的 to 後接原形動詞。
+world25:1|is|are|SV|there|存在句的名詞是單數 a box，所以用 There is。
+life25:1|waiting|wait|F|progressive|昨天插隊事件發生時，我正在排隊。過去進行式用 was 加 waiting。
+tech26:1|used|use|T|past|Last night 指已經過去的時間，記述當晚用手機的動作用 used。
+local26:1|opens|open|SV|present|主詞核心 market 是單數，描述固定開市時間用 opens。
+world26:1|put|putted|T|past|表示去年安裝太陽能板，put 的過去式仍是 put。putted 表示高爾夫球的推桿動作。
+life26:1|gets|get|SV|present|my roommate 是第三人稱單數，描述每天起床的習慣用 gets up。
+life26:2|waking|to wake|F|avoid|avoid 後接動名詞，表示避免吵醒我用 avoid waking me up。
+tech27:2|the next bus will|will the next bus|ORD|question|when 引導的間接問句用直述語序，先寫主詞 the next bus 再寫 will。
+world27:1|lay|laying|F|purpose|海龜回到沙灘的目的是產卵，表示目的的 to 後接原形動詞 lay。
+world27:2|not to turn|not turn|F|ask|請遊客不要開燈用 ask visitors not to turn on，否定的不定詞仍要保留 to。
+school28:1|are|is|SV|present|主詞 Some students 是複數，表示害怕用 are afraid。
+local28:1|worked|work|T|past|Last summer 指去年夏天已完成的合作，work 要用過去式 worked。
+world28:1|collected|collect|T|past|arrived 將時間定在過去，記述入冬前已完成的募集也用過去式 collected。
+world28:2|each one|but each one|STR|although|Although 已經引導讓步子句，後面直接接主句 each one was clean and warm。
+life28:1|carrying|to carry|F|sight|主動句 saw 後接人和正在進行的動作，用 carrying，不能用 to carry。
+life28:2|stepped|step|T|time|按住電梯按鈕一直到她走進來，兩個動作都發生在過去，until 後用 stepped。
+tech29:2|teacher's|teacher|N|with|表示「老師的幫忙」要用所有格，單數 teacher 後加 's。
+local29:1|took|taked|T|past|回憶小時候爺爺常帶我去看電影，take 的過去式為 took。
+world29:1|were|was|SV|there|a lot of plastic bags 指很多個塑膠袋，正式書寫用複數的 there were。
+local30:1|teaching|teach|F|progressive|媽媽正在教我做香包，現在進行式用 is 加 teaching。
+world30:2|surprised|surprise|F|surprise|表達自己感到驚訝用 be surprised，不能直接把原形動詞 surprise 接在 was 後。
+life30:2|returning|return|F|part|Before 後省略與主句相同的主詞 I 時，主動歸還相機用 returning。
+world32:1|eat|eating|F|purpose|「有東西吃」用 have something to eat，修飾 something 的不定詞用 to 加原形動詞。
+school33:1|been|be|T|perfect|自從改採不記名投票以來，意願的變化延續至今，have 後接 be 的過去分詞 been。
+tech33:1|learned|learn|T|perfect|近年來已學會的技能用現在完成式，have 後接過去分詞 learned，也可用 learnt。
+tech33:2|reduce|reducing|F|both|save 和 reduce 共用助動詞 can，but also 後也要接原形動詞。
+local33:2|where|which|STR|where|孩子在池塘裡游泳，地點用 where 或 in which 引導。
+world33:1|to cross|to crossing|F|enough|說明時間是否足夠過馬路時，用 enough time to 加原形動詞 cross。
+world33:2|keep|keeping|F|suggest|這裡是提出建議，that 子句可用主詞加原形動詞 keep，也可寫 should keep。
+tech34:1|stopping|to stop|F|find|表示發現自己正在做某事，用 find oneself 加現在分詞 stopping。
+world34:1|where|which|STR|where|動物住在森林裡，live 後沒有受詞缺口，地點用 where 或 in which 連接。
+local35:1|harvested|harvest|V|passive|稻米是收割的對象，被動語態用 is 加過去分詞 harvested。
+local35:2|provide|providing|F|both|not only 和 but also 連接兩個動作，provide 要與 attract 平行。
+life35:1|moved|move|T|past|last year 指明已過去的時間，搬家用過去式 moved。
+tech36:1|change|changes|SV|agreement|主詞核心是複數 lights，on stage 只說明位置，動詞用 change。
+tech36:2|to feel|feel|F|allow|who 引導的子句修飾觀眾，回到主幹後用 allow 加受詞再接 to feel。
+life36:2|dry|dried|F|parallel|兩人分工的動作分別用 would wash 和 would dry，would 後接原形。
+local37:1|practicing|to practice|F|sight|看到年輕人正在練鼓，用 see 加受詞再接 practicing，不加 to。
+world37:1|becomes|become|SV|agreement|as 子句的主詞 land 指土地，是不可數名詞，動詞用 becomes。
+life37:1|trying|to try|F|spend|表示花了一下午嘗試拍照，用 spend 加時間再接 trying。
+local39:1|migrating|migrate|F|reduced|句中已有主要動詞 attracts，主動遷徙的鳥用 migrating 修飾，也可寫 that migrate。
+school40:1|that|than|STR|until|強調直到發回考卷才發現，It was not until 後接時間子句，再用 that 引出發現的事。
+tech40:1|necessarily|necessary|F|necessarily|表達「未必是」用副詞 necessarily，搭配 is not necessarily。
+world40:1|turned|turn|V|passive|空地被改成停車場，was recently 後接過去分詞 turned。
+school43:1|standing|stand|F|reduced|remembers 是主要動詞，修飾站在舞台中央的人可用 standing 或 who stand。
+local43:2|that|than|STR|until|強調直到搬家那天才得知，It was not until 後放時間，再用 that 引出主句內容。
+world44:2|that|than|STR|until|It was not until 引出寫信的時間點，後面用 that 接圖書館開始做的事。
+tech45:1|rises|rise|SV|agreement|as 子句描述氣溫上升，單數主詞 the temperature 搭配 rises。
+local45:2|show|showing|F|respect|one way to 後接原形動詞，表達尊重用 show respect。
+school46:1|passed|pass|T|pastPerfect|在我發現申請表之前期限就已過，had already 後接過去分詞 passed。
+tech46:1|a program can|can a program|ORD|question|How many 引導的名詞子句作主詞，主詞 a program 放在 can 前面。
+life46:1|being|be|F|worth|worth 後接動名詞，把 be proud of 的 be 改為 being。
+life46:2|What|That|STR|what|表示「使比賽難忘的事物」用 What 引導名詞子句，What 同時是 made 的主詞。
+local47:2|did I realize|I realized|ORD|only|Only after 加時間片語放句首，主句需倒裝，用 did 加主詞再接原形 realize。
+life47:1|believe|believing|F|used|表示過去曾經相信，用 used to 加原形 believe，表示習慣才用 be used to 加動名詞。
+life47:2|did I realize|I realized|ORD|only|Only later 放句首強調時間，主句需倒裝，用 did I realize。
+school48:2|building|to build|F|sight|表示看見鳥正在築巢，saw a bird 後接 building，也可用原形 build 表達看見整個動作。
+tech49:2|moving|move|F|difficulty|表示在擁擠的空間中移動有困難，用 have trouble 加動名詞 moving。
+local49:1|fitted|fitting|V|passive|老樹是被裝上牌子的對象，完成式被動用 have been 加過去分詞 fitted。
+world50:1|asking|ask|F|gerund|要求每戶節水這件事是整句主詞，可用動名詞 asking 引導。

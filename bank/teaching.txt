@@ -64,7 +64,7 @@ tech14|every week>each week|each day>every day|花多少時間是間接問句，
 tech15|store>shop|get help>get assistance|沒有收銀員用 there are no cashiers，themselves 強調顧客自己操作。|who have problems 修飾需要協助的人，only 表示按鈕即可求助。
 tech16|in the past>before|points of view>perspectives|what we see online 整體作主詞，動詞用 depends，後面保留 on。|留意 may not even 的語氣，missed 的受詞是不同的觀點。
 tech17|a great deal of>a lot of|really>actually|seem 後用形容詞 free。個資用 information，不加複數字尾。|worth 後面接 considering，是否真的需要用 whether 引出。
-tech18|phones we have>phones that we have|gather dust>collect dust|第一個 more often 比更換的頻率，第二個 more 比舊手機的數量。|instead of 接 letting。捐贈用 donate things to people。
+tech18|lying around at home>lying around the house|gather dust>collect dust|第一個 more often 比更換的頻率，第二個 more 比舊手機的數量。|instead of 接 letting。捐贈用 donate things to people。
 tech19|those who>people who|with Internet access>who has access to the Internet|能親自到場的人才看得到，用 only those who 限定人，in person 表親自。|no matter where 保留地點不限的意思，anyone with Internet access 指能上網的人。
 tech20|instant>immediate|some problems worth solving>some problems that are worth solving|適應即時回答用 get used to，後面可接名詞。find themselves 後接 becoming。|worth solving 修飾 problems，take time 說明思考需要時間。
 tech21|the photo>the photograph|This reminded me>This served as a reminder to me|假設朋友當時沒提醒，用 had not pointed out。照片在發現前就被修過了。|what we see 整體當主詞，not necessarily 表示未必。
@@ -72,7 +72,7 @@ tech22|several>a number of|reaching>achieving|what 引出特別之處，is 後�
 tech23|compose>write|moves me>touches me|機器開始作曲是背景，is changing 表示創意的定義仍在改變。|比較在意的是歌曲為何動人，要區分 who wrote 和 why it moves。
 tech24|slowly>gradually|without waking Mom>without waking Mom up|that 指鬧鐘，在子句中作主詞，lights up 記得用單數動詞。|without 後用 waking，別把爸爸起床和叫醒媽媽混為一談。
 tech25|that can>which can|easy to read>legible|筆記本是被使用的東西，can 後接 be used。|even if 表示即使紙張弄濕，words 是複數，後面用 are。
-tech26|Grandma's stories about her childhood>my grandmother's childhood stories|abroad>overseas|錄下的是祖母講的童年故事。注意 Grandma's 和 her 指同一人。|分享某物給某人用 share A with B，live abroad 不加介系詞。
+tech26|Grandma's stories about her childhood>my grandmother's stories about her early years|abroad>overseas|錄下的是祖母講的童年故事。注意 Grandma's 和 her 指同一人。|分享某物給某人用 share A with B，live abroad 不加介系詞。
 tech27|Every morning>Each morning|when the next bus will arrive>what time the next bus will arrive|used to 表示過去經常如此，後面的 have to 表達當時不得不等。|when 引導想知道的到站時間，可用 will arrive。這裡是間接問句。
 tech28|When I travel>When I go on trips|on its own>by itself|forget to water 是忘記去澆水，這句還要保留請別人幫忙的 ask someone to。|that 指花盆，on its own 表示不需要人動手。
 tech29|on a computer>using a computer|on a 3D printer>using a 3D printer|昨天花時間用 spent，三小時後接 designing 表示設計的活動。|with 引出老師的幫忙，it 代替上一句設計的橋。

@@ -2,6 +2,10 @@
 // Never infer a grammar penalty from a word overlap or a missing keyword.
 const authored={
  'school0:1':[
+   'Last month, we set up a shelf for exchanging books at the entrance to our school library.',
+   'Last month, our school put a bookshelf for sharing books at the entrance to the library.',
+   'Our school installed a book swap shelf at the entrance to the library last month.',
+   'A book-sharing shelf was installed at the entrance to our school library last month.',
    'Last month, our school set up a shared bookshelf at the entrance to the library.',
    'Last month, our school set up a shared bookshelf at the library entrance.',
    'Our school put up a book-sharing shelf at the entrance to the library last month.',

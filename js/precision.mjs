@@ -152,6 +152,57 @@ const equivalents=[
  [/\bwell-known\b/g,'famous'],
  [/\bin the classroom\b/g,'in class']
 ];
+
+// These alternatives are evaluated against a complete translation for this
+// item. The Chinese cue disambiguates uses such as additive "besides".
+const localEquivalents=[
+ [/每次|每當|每逢|每一回/,/\b(?:every time|each time|whenever)(?= (?:[a-z]+ ){1,}[a-z])/i,['every time','each time','whenever']],
+ [/一[^，。；]{1,22}(?:，)?(?:就|便|立刻|馬上)/,/\b(?:as soon as|the moment)(?= [a-z])/i,['as soon as','the moment']],
+ [/雖然|儘管|即使|縱使/,/^(?:although|even though|though)(?= )/i,['although','even though','though']],
+ [/雖然|儘管|即使|縱使/,/\b(?:despite|in spite of)(?= [a-z])/i,['despite','in spite of']],
+ [/除了.+(?:還|也)/,/^(?:besides|in addition to)(?= [a-z])/i,['besides','in addition to']],
+ [/因此|所以|結果|這樣一來/,/^(?:as a result|consequently|therefore)(?=, )/i,['as a result','consequently','therefore']],
+ [/有時|偶爾/,/^(?:sometimes|occasionally|at times)(?=[, ])/i,['sometimes','occasionally','at times']],
+ [/一再|反覆|一次又一次/,/\b(?:time and again|again and again|time after time)\b/i,['time and again','again and again','time after time']],
+ [/逐一|一個接一個/,/\b(?:one by one|one after another|one at a time)\b/i,['one by one','one after another','one at a time']]
+];
+
+// Moving an initial time phrase is safe in a simple main clause. A second
+// clause or an infinitive can change which event the time phrase describes.
+const movableTime=[
+ [/^上個月[，,]$/,/^Last month, /],
+ [/^上(?:週|星期)[，,]$/,/^Last week, /],
+ [/^昨晚[，,]$/,/^Last night, /],
+ [/^昨天[，,]$/,/^Yesterday, /],
+ [/^每到週末[，,]$/,/^(?:Every weekend|Each weekend), /],
+ [/^每天早上[，,]$/,/^(?:Every morning|Each morning), /],
+ [/^每天[，,]$/,/^(?:Every day|Each day), /]
+];
+const otherClause=/[,:;!?]|\b(?:and|or|but|as|if|because|before|after|while|since|that|where|when|which|who|to|said|thought|told|asked|promised|believed|expected|reported|mentioned|noticed|suggested)\b/i;
+
+function localRewrites(item,reference){
+ const candidates=[];
+ for(const [cue,pattern,phrases] of localEquivalents){
+   if(!cue.test(item.zh))continue;
+   const match=pattern.exec(reference);
+   if(!match)continue;
+   for(const phrase of phrases){
+     const word=/^[A-Z]/.test(match[0])?phrase[0].toUpperCase()+phrase.slice(1):phrase;
+     candidates.push(reference.slice(0,match.index)+word+reference.slice(match.index+match[0].length));
+   }
+ }
+ for(const [cue,front] of movableTime){
+   if(!cue.test(item.chunks[0]))continue;
+   const prefix=front.exec(reference);
+   if(!prefix)continue;
+   const clause=reference.slice(prefix[0].length);
+   if(!/^[a-z]/i.test(clause)||!/\.$/.test(clause)||otherClause.test(clause))continue;
+   const time=prefix[0].slice(0,-2).toLowerCase();
+   candidates.push(clause[0].toUpperCase()+clause.slice(1,-1)+' '+time+'.');
+ }
+ return candidates;
+}
+
 export function acceptedFor(item,id){
  const base=[item.basic,item.advanced,item.alternative?.sentence].filter(Boolean);
  const extra=authored[id]||[];
@@ -162,6 +213,19 @@ export function acceptedFor(item,id){
    if(t!==s)out.add(t);
  }
  const first=[...out];for(const s of first){for(const [re,repl] of equivalents){if(out.size>=18)break;const v=s.replace(re,repl);if(v!==s)out.add(v)}if(out.size>=18)break}
+ // Keep the older candidates and allow a pair of independently safe rewrites.
+ const limit=out.size+12;
+ let frontier=[...out];
+ for(let round=0;round<2&&frontier.length;round++){
+   const next=[];
+   for(const reference of frontier)for(const candidate of localRewrites(item,reference)){
+     if(out.has(candidate))continue;
+     out.add(candidate);
+     if(out.size>=limit)return [...out];
+     next.push(candidate);
+   }
+   frontier=next;
+ }
  return [...out];
 }
 // Additional context-bound mistakes. Each rule is generated only when its

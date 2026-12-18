@@ -23,26 +23,54 @@ export function examInfo(year){
 }
 
 // Full-sentence patterns only. Do not replace words across unrelated prompts.
+const sentence=(...parts)=>new RegExp('^'+parts.join(' ')+'$');
+const film='(?:science fiction|sci fi) (?:films|movies)';
+const objects='(?:the )?(?:amazing|fantastic|magical|wonderful) (?:objects|things|items)';
+const shown='(?:shown|seen|featured|depicted)';
+const fromFilm=`(?:(?:that|which) were )?(?:once ${shown} in ${film}|${shown} in ${film} in the past)`;
+const growingReal='are now (?:becoming (?:a reality|reality|real)|turning into reality)';
+const inOrder='(?:one by one|one after (?:another|the other)|one at a time)';
 const accepted={
   115:[
-    /^(?:now|nowadays|today|currently) (?:more and more|an increasing number of|a growing number of) (?:senior )?high school english teachers have (?:already )?(?:increased|raised) the (?:percentage|proportion) of (?:english use|using english|english used|english (?:that )?they (?:use|speak)|time spent using english|time (?:that )?they (?:spend using|use) english) in (?:class|the classroom)$/,
-    /^they (?:divide|split) (?:their |the )?students into different groups (?:based on|according to) (?:their|the students') (?:english (?:ability|proficiency|level)|level of english(?: proficiency)?|proficiency in english) and (?:conduct|carry out|organize|hold) (?:various|diverse|a (?:wide )?(?:variety|range) of) listening and speaking activities$/
+    [sentence('(?:(?:now|nowadays|today|currently|these days) )?(?:more and more|an increasing number of|a growing number of)',
+      '(?:senior )?high school english teachers have (?:(?:already|now) )?(?:increased|raised)',
+      'the (?:percentage|proportion|share) of (?:english use|using english|english used|english (?:that )?they (?:use|speak)|time spent using english|time (?:that )?they (?:spend using|use) english)',
+      'in (?:class|the classroom|(?:their )?classes)')],
+    [sentence('they (?:(?:divide|split) (?:their |the )?students into (?:different )?groups|group (?:their |the )?students)',
+      "(?:based on|according to|by) (?:(?:their|the students') )?(?:english (?:ability|proficiency|level)|level of english(?: proficiency)?|proficiency in english)",
+      'and (?:conduct|carry out|organize|hold) (?:various|diverse|a (?:wide )?(?:variety|range) of)',
+      '(?:(?:listening and speaking|speaking and listening) activities|activities for (?:listening and speaking|speaking and listening))')]
   ],
   114:[
-    /^(?:human|mankind's) imagination and creativity (?:are|is(?! .* forces )) the (?:greatest|biggest|strongest|most powerful) driving (?:forces?|power) (?:behind|for|of) technological (?:progress|advances|advancement|advance)$/,
-    /^(?:the )?(?:amazing|fantastic|magical|wonderful) (?:objects|things|items) (?:that|which) (?:appeared in (?:science fiction|sci fi) (?:films|movies) in the past|(?:once appeared|used to appear) in (?:science fiction|sci fi) (?:films|movies)) are now becoming (?:a reality|reality|real) one by one$/
+    [sentence("(?:human|mankind's|humanity's) imagination and creativity are",
+      'the (?:greatest|biggest|strongest|most powerful) driving (?:forces?|power) (?:behind|for|of)',
+      '(?:technological (?:progress|advances|advancement|advance)|advances? in technology)'),
+    sentence('the (?:greatest|biggest|strongest|most powerful) driving force behind',
+      '(?:technological (?:progress|advances|advancement)|advances? in technology)',
+      "is (?:human|mankind's|humanity's) imagination and creativity")],
+    [sentence(objects, `(?:that|which) (?:appeared in ${film} in the past|(?:once appeared|used to appear) in ${film})`,growingReal,inOrder),
+    sentence(objects,fromFilm,growingReal,inOrder),
+    sentence(inOrder,objects,fromFilm,growingReal)]
   ],
   113:[
-    /^(?:every election season|during (?:the )?election season|whenever election season comes(?: around)?) (?:we (?:can )?always see politicians visit(?:ing)?|politicians (?:are always|can always be) seen visiting) (?:famous|well known) temples (?:in (?:various|different) (?:places|areas)|across the country|throughout the country)$/,
-    /^(?:besides|apart from|aside from|in addition to) praying for (?:good|favorable) election results they (?:also )?hope to (?:show|demonstrate) (?:their )?respect (?:for|to) local culture and customs$/
+    [sentence('(?:every election season|during (?:the |every )?election season|whenever election season (?:comes(?: around)?|arrives)|at election time)',
+      '(?:we (?:can )?(?:always|invariably) see politicians visit(?:ing)?|politicians (?:are always|can always be) seen visiting)',
+      '(?:famous|well known|renowned) temples',
+      '(?:in (?:various|different) (?:places|areas|parts of the country)|(?:across|throughout|all over) the country)')],
+    [sentence('(?:besides|apart from|aside from|in addition to) praying for',
+      '(?:(?:good|favorable) election results|a (?:good|favorable) election outcome|(?:good|favorable) results in the election)',
+      'they (?:also )?(?:hope|wish) to (?:show|demonstrate|express) (?:their )?respect for local culture and (?:customs|traditions)')]
   ],
   112:[
-    /^history (?:has (?:shown|proven|proved) (?:time and again|time and time again|repeatedly)|has repeatedly (?:shown|proved|proven)|repeatedly (?:shows|proves)|(?:shows|proves) (?:time and again|repeatedly)) (?:that )?(?:wars? (?:can |will )|wars )(?:cause|lead to|bring about) (?:extremely|very|truly) (?:terrible|horrible|horrific) disasters$/,
-    /^avoiding conflicts? and ensuring world peace should be (?:the goal|(?:the )?goals) (?:that |which )?all (?:people|human beings|humans) (?:should )?(?:pursue|strive for)$/
+    [sentence('(?:history (?:has (?:shown|proven|proved|demonstrated) (?:time and again|time and time again|repeatedly)|has repeatedly (?:shown|proved|proven|demonstrated)|repeatedly (?:shows|proves|demonstrates)|(?:shows|proves|demonstrates) (?:time and again|repeatedly))|(?:time and again|time and time again|repeatedly) history has (?:shown|proven|proved|demonstrated))',
+      '(?:that )?(?:wars? (?:can |will )(?:cause|lead to|bring about)|wars (?:cause|lead to|bring about)|war (?:causes|leads to|brings about))',
+      '(?:(?:extremely|very|truly|exceptionally) (?:terrible|horrible|horrific) disasters|(?:horrific|devastating|catastrophic) disasters)')],
+    [/^(?:avoiding|preventing) conflicts? and (?:ensuring|safeguarding|preserving) (?:world|global) peace (?:should|ought to) be (?:the goal|(?:the )?goals) (?:(?:that |which )?all (?:people|human beings|humans) (?:should )?(?:pursue|strive for)|for everyone to pursue)$/,
+    /^(?:everyone|all (?:people|human beings|humans)) (?:should|ought to) strive to (?:avoid|prevent) conflicts? and (?:ensure|safeguard|preserve) (?:world|global) peace$/]
   ]
 };
 export function matchesExam(item,text){
-  return !!accepted[item.year]?.[item.index]?.test(text);
+  return accepted[item.year]?.[item.index]?.some(pattern=>pattern.test(text))??false;
 }
 
 // A word match in most of a phrase can hide the missing qualifier.

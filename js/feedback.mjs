@@ -94,12 +94,14 @@ export function analysis(p,i,hints,drill=false,history=false){
   const first=p.checks.find(c=>!c.state);
   const action=history?'inspectDecide':drill?'drillDecide':'decide';
   const labels=[p.strength,!p.zero&&!p.same&&p.found.length?'找到相關用詞 · '+p.found.join('、'):''].filter(Boolean);
+  const displayed=new Set([hints?.basic,hints?.advanced,hints?.alternative?.sentence]);
+  const equivalents=hints?p.plan?.accepted.filter(sentence=>!displayed.has(sentence)):[];
   return `<section class="compare">
     <div class="between"><h3>${drill?'單句批改':'第 '+(i+1)+' 句'}</h3><strong>${p.score==null?'待核對':p.score+' / 4'}</strong></div>
     ${!drill&&hints?.zh?`<p class="muted">${esc(hints.zh)}</p>`:''}
     <p class="en answer" lang="en">${markedAnswer(p)}</p>
     ${p.score==null&&p.range?`<p class="muted">目前核對區間：${p.range[0]}–${p.range[1]} / 4（只按已列核對項試算，非最終分數）</p>`:''}
-    ${p.same&&p.score===4?'<p class="good">譯文符合本題收錄的寫法。</p>':''}
+    ${p.same&&p.score===4?'<p class="good">本句已通過逐題批改，語意完整。</p>':''}
     ${labels[0]?`<div class="found">${I('checkring',17)}<span>${esc(labels[0])}</span></div>`:''}
     ${p.score!=null&&p.deduction&&!p.zero&&!p.severe?`<p class="muted">4 − ${p.deduction} ＝ ${p.score} 分（只計有效扣分）</p>`:''}
     ${p.zero?'<p class="bad">整句未達意 · 已自行記為 0 分</p>':''}${p.severe?'<p class="bad">嚴重偏離原意：本句最高 1.5 分（教學估分）</p>':''}
@@ -109,6 +111,7 @@ export function analysis(p,i,hints,drill=false,history=false){
     ${p.checks.length?`<button data-do="${action}" data-key="${i}z" data-v="${p.zero?'':'miss'}" class="link edit">${p.zero?'恢復分項核對':'整句未達意，記 0 分'}</button>`:''}
     ${p.checks.length&&!p.zero?`<button data-do="${action}" data-key="${i}z" data-v="${p.severe?'':'severe'}" class="link edit">${p.severe?'取消嚴重偏離上限':'多數語意偏離（最高 1.5 分）'}</button>`:''}
     ${p.plan?`<details><summary>查看本句評分重點</summary><p>${esc(p.plan.focus)}</p><p>${esc(p.plan.note)}</p>${p.plan.units.map(u=>`<p><b>${esc(u.source)}</b> — <span lang="en">${esc(u.example)}</span>（${esc(u.kind)}；整段漏譯核對建議 ${u.recommended} 分，合理改寫不扣）</p>`).join('')}<p>依序檢查語意、句構、時態語態、名詞、搭配、拼字標點。參考譯法並非唯一答案。</p><p>本題已收錄 ${p.plan.accepted.length} 種可接受譯法、${p.plan.scoped.length} 個限定錯法，另有 ${p.plan.qualifiers?.length||0} 個語意限定詞核對點。</p>${p.plan.vocab?.length?`<p>參考譯文詞彙（查表確認；不作扣分依據）：${p.plan.vocab.map(v=>`${esc(v.word)} ${esc(v.pos)} L${v.level}`).join('、')}</p>`:''}<p>用字診斷：語意、搭配、及物性與受詞、詞形、近義強度與語氣。</p></details>`:''}
+    ${equivalents?.length?`<details><summary>看本句其他可接受的譯法</summary><ul>${equivalents.map(sentence=>`<li class="en" lang="en">${esc(sentence)}</li>`).join('')}</ul></details>`:''}
     ${drill||history?'':`<div class="between">
       <button class="link edit" data-do="focus" data-i="${i}">${I('pen',15)}修改第 ${i+1} 句</button>
       <button class="link edit" data-do="keepSentence" data-i="${i}">${I('notebook',15)}存成筆記</button>

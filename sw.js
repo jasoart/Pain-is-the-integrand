@@ -1,5 +1,5 @@
 const PREFIX='yixi-'+new URL(self.registration.scope).pathname+'-';
-const VERSION=PREFIX+'578c0073e256';
+const VERSION=PREFIX+'578e9f32969d';
 const ASSETS=[
   'index.html','mark.svg','app.webmanifest','style.css','hills.svg','release.mjs',
   'bank/exams.txt','bank/school.txt','bank/local.txt','bank/life.txt','bank/world.txt','bank/tech.txt','bank/source.txt','bank/lessons.txt','bank/guides.txt','bank/teaching.txt'

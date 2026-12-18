@@ -24,8 +24,8 @@ const contraction = new Map(Object.entries({
 export function words(input) {
   // Preserve possessive s' before a noun. Dropping this apostrophe can
   // otherwise make "my classmates applause" an exact, full-credit match.
-  return (input.toLowerCase().normalize('NFKC').replace(/[’‘]/g,"'").match(/[a-z0-9]+(?:'[a-z]+)*(?:(?<=s)'(?=\s+[a-z]))?/g)||[])
-    .flatMap(w=>(variants.get(w)||contraction.get(w)||w.replace(/n't$/,' not').replace(/'ve$/,' have').replace(/'re$/,' are').replace(/'ll$/,' will')).split(' '));
+  return (input.toLowerCase().normalize('NFKC').replace(/[’‘]/g,"'").match(/\b\d{1,3}(?:,\d{3})+\b|[a-z0-9]+(?:'[a-z]+)*(?:(?<=s)'(?=\s+[a-z]))?/g)||[])
+    .flatMap(w=>(variants.get(w)||contraction.get(w)||w.replaceAll(',','').replace(/n't$/,' not').replace(/'ve$/,' have').replace(/'re$/,' are').replace(/'ll$/,' will')).split(' '));
 }
 const alias = new Map();
 for(const line of [
@@ -255,12 +255,38 @@ for(const [i,w] of ['thirty','forty','fifty','sixty','seventy','eighty','ninety'
 function cleanSentence(s) {
   return words(s).join(' ')
     .replace(/\b(?:[2-9]|[1-9]\d|1(?= (?:hour|minute|day|week|year|kilometer|meter)\b))\b/g,n=>numbers[n]||n)
+    .replace(/\b(?:ten thousand|(?:a|one) hundred)\b/g,n=>n==='ten thousand'?'10000':'100')
     .replace(/\b(think|thought|know|knew|realize|realized|hope|hoped|say|said|notice|noticed|learn|learned|remember|understand|sure|guarantee|mean|means) that (?=(?:i|we|she|he|they|it|the|our|you)\b)/g,'$1 ')
     .replace(/\b(promised|taught|told|reminded) (him|her|me|us|them|my friend) that (?=(?:i|we|she|he|they|it|the|our|you|paying)\b)/g,'$1 $2 ')
     .replace(/\bset up a (?:book sharing|shared book|book exchange) shelf\b/g,'set up a book exchange shelf')
     .replace(/\bstick to (?:our|their) (?:own )?principles\b/g,m=>m.replace('own ',''))
     .replace(/\b(?:stand by|hold on to|adhere to) (our|their) principles\b/g,'stick to $1 principles')
     .replace(/\b(?:in fact|actually)\b/g,'actually').trim();
+}
+
+function sentenceBoundaries(s){
+  // Terminal punctuation is scored separately. Internal breaks must appear
+  // in the same place as in the particular accepted sentence we matched.
+  const body=s.normalize('NFKC').replace(/[…。]/g,x=>x==='…'?'...':'.').replace(/[.!?]["'”’)]*\s*$/,'');
+  return Array.from(body.matchAll(/[.!?;:]+/g),m=>cleanSentence(body.slice(0,m.index))+m[0]).join('|');
+}
+
+const referenceMatchers=new WeakMap();
+function referenceMatcher(item,plan){
+  if(referenceMatchers.has(plan))return referenceMatchers.get(plan);
+  const byWords=new Map();
+  for(const example of plan.accepted){
+    const key=cleanSentence(example);
+    if(!byWords.has(key))byWords.set(key,new Set());
+    byWords.get(key).add(sentenceBoundaries(example));
+  }
+  const matches=(source,key=cleanSentence(source))=>{
+    const boundaries=sentenceBoundaries(source);
+    return byWords.get(key)?.has(boundaries)||(!boundaries&&matchesExam(item,key));
+  };
+  const matcher={byWords,matches};
+  referenceMatchers.set(plan,matcher);
+  return matcher;
 }
 // A changed number or time can hide inside an otherwise well-matched
 // meaning unit. Ask ONE specific question only if the rest matches a full
@@ -334,9 +360,8 @@ function analyze(item,answer,i,choices,seen) {
   const base=cleanSentence(item.basic), adv=cleanSentence(item.advanced);
   const raw=cleanSentence(text);
   const alt=item.alternative&&cleanSentence(item.alternative.sentence);
-  const accepted=new Set(plan.accepted.map(cleanSentence));
-  const matches=t=>accepted.has(t)||matchesExam(item,t);
-  const match=matches(raw);
+  const {byWords:accepted,matches}=referenceMatcher(item,plan);
+  const match=matches(text,raw);
   const list=text?edits(text,match,item):[];
   const marks=list.map((e,j)=>{
     const id=i+'e'+j;
@@ -351,12 +376,12 @@ function analyze(item,answer,i,choices,seen) {
     minimal=minimal.slice(0,e.pos)+fix+minimal.slice(e.pos+e.orig.length);
   }
   const stable=cleanSentence(minimal);
-  const hardStops=s=>(s.replace(/[.!?]["'”’)]*\s*$/,'').match(/[.!?;:]/g)||[]).length;
-  const extraStop=hardStops(minimal)>Math.max(...plan.accepted.map(hardStops));
+  const boundaries=sentenceBoundaries(minimal);
   const extraSymbols=/[^a-zA-Z0-9\s.,!'’‘"“”()?:;\-–—]/.test(minimal.normalize('NFKC'));
-  const structuralPunctuation=matches(stable)&&extraStop;
-  const same=!extraStop&&!extraSymbols&&matches(stable);
-  const near=text&&!same&&!extraStop&&!extraSymbols&&!marks.some(m=>m.waived)&&singleDifferences(stable,accepted);
+  const known=matches(minimal,stable);
+  const same=!extraSymbols&&known;
+  const structuralPunctuation=!known&&(accepted.has(stable)||matchesExam(item,stable));
+  const near=text&&!same&&!structuralPunctuation&&!boundaries&&!extraSymbols&&!marks.some(m=>m.waived)&&singleDifferences(stable,accepted.keys());
   const change=near&&meaningChange(near);
   const spelling=near&&!change&&spellingCandidate(near);
   const vocab=new Set();
@@ -385,7 +410,8 @@ function analyze(item,answer,i,choices,seen) {
     const word=change?change.a:spelling.word;
     const suggestion=change?change.b:spelling.suggestion;
     const n=change?numbers.indexOf(word):-1;
-    const re=new RegExp('\\b(?:'+word+(n>=0?'|'+n:'')+')\\b','gi');
+    const grouped=/^\d{4,}$/.test(word)?Number(word).toLocaleString('en-US'):'';
+    const re=new RegExp('\\b(?:'+word+(n>=0?'|'+n:grouped?'|'+grouped:'')+')\\b','gi');
     const hits=[...text.matchAll(re)];
     const shown=hits.length===1?hits[0][0]:word;
     const check=change
@@ -394,7 +420,10 @@ function analyze(item,answer,i,choices,seen) {
     if(spelling)check.key='SP:spell:'+word+':'+suggestion;
     if(hits.length===1&&minimal.match(re)?.length===1){
       const pos=hits[0].index,orig=hits[0][0];
-      const replacement=/^\d+$/.test(orig)&&numbers.includes(suggestion)?String(numbers.indexOf(suggestion)):suggestion;
+      const numericSuggestion=numbers.includes(suggestion)?numbers.indexOf(suggestion):Number(suggestion);
+      const replacement=/^\d[\d,]*$/.test(orig)&&Number.isFinite(numericSuggestion)
+        ?orig.includes(',')?numericSuggestion.toLocaleString('en-US'):String(numericSuggestion)
+        :suggestion;
       const weekday=/^(?:mon|tues|wednes|thurs|fri|satur|sun)day$/.test(replacement);
       const fix=preserveCase(weekday?'A':minimal.match(re)[0],replacement);
       Object.assign(check,{pos,orig,fix,why:change?check.detail:'確認過的拼字修正為 '+fix+'。'});
@@ -413,7 +442,7 @@ function analyze(item,answer,i,choices,seen) {
       else ask(k,label,part,coverage,undefined,k,true);
     });
     if(!same){
-      if(structuralPunctuation)ask('extra','句子斷點與標點','字詞符合接受譯法，但句中多了句號、分號或冒號。請確認沒有把主詞、動詞或子句拆開；合法分句可保留。',1,'form');
+      if(structuralPunctuation)ask('extra','句子斷點與標點','字詞符合接受譯法。請核對句中句號、分號或冒號的位置，確認主詞、動詞和子句仍然完整；合法分句可保留。',1,'form');
       for(const v of qualifierHits){
         // Exact removal from the reference: replace a broad chunk alert with
         // the more precise modifier alert, not a second deduction.
@@ -478,8 +507,9 @@ function analyze(item,answer,i,choices,seen) {
 // Do not diagnose missing punctuation or the word still being typed.
 export function liveIssue(item,input){
   const s=input.trimStart().slice(0,700);
-  if(!s||s===item.basic||s===item.advanced||s===item.alternative?.sentence)return null;
-  return edits(s,false,item).find(e=>e.code!=='P2'&&e.pos+e.orig.length<s.length)||null;
+  if(!s)return null;
+  const {matches}=referenceMatcher(item,planFor(item));
+  return edits(s,matches(s.trimEnd()),item).find(e=>e.code!=='P2'&&e.pos+e.orig.length<s.length)||null;
 }
 
 export function grade(q,answers,choices={}) {

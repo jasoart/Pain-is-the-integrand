@@ -1,3 +1,5 @@
+import {slotMatcher,normalizeSyntax} from './global-syn.mjs';
+import {lintUniversal} from './lint-universal.mjs';
 import {compareTranslation,estimatePart,contextCheck} from './evidence.mjs';
 import {matchLattice,baseVerb} from './precision.mjs';
 import {matchesExam,examCues} from './exams.mjs';
@@ -87,8 +89,8 @@ const irregularPast={went:'go',came:'come',forgot:'forget',gave:'give',grew:'gro
 const beVerbs={is:'be',are:'be',was:'be',were:'be',has:'have',had:'have',does:'do',goes:'go',went:'go',makes:'make',made:'make',takes:'take',took:'take',learns:'learn',uses:'use',helps:'help',keeps:'keep',leaves:'leave',gets:'get',giving:'give',gave:'give',says:'say',sees:'see',becomes:'become',brings:'bring',avoids:'avoid',knows:'know',finds:'find',tries:'try',spends:'spend',eats:'eat',wants:'want',needs:'need',thinks:'think',cares:'care'};
 // Detect on a single-spaced copy but always mark and repair the submitted text.
 // Offsets are UTF-16 indices, like textarea selections and String.slice().
-function edits(source,exact,item){
-  if(!/ {2}|[^\S ]/.test(source))return detectEdits(source,exact,item);
+function edits(source,exact,item,sentIdx=item.index){
+  if(!/ {2}|[^\S ]/.test(source))return detectEdits(source,exact,item,sentIdx);
   let s='';
   const offsets=[];
   for(const m of source.matchAll(/\s+|\S/g)){
@@ -96,13 +98,13 @@ function edits(source,exact,item){
     s+=/\s/.test(m[0])?' ':m[0];
   }
   offsets.push(source.length);
-  return detectEdits(s,exact,item).map(e=>{
+  return detectEdits(s,exact,item,sentIdx).map(e=>{
     const pos=offsets[e.pos],end=offsets[e.pos+e.orig.length];
-    return {...e,pos,orig:source.slice(pos,end)};
+    return {...e,pos,orig:source.slice(pos,end),...(e.source==='L1'?{start:pos,end}:{})};
   });
 }
 
-function detectEdits(s,exact,item) {
+function detectEdits(s,exact,item,sentIdx) {
   const out=[];
   const quoted=/^"[^"]+"$|^“[^”]+”$/.test(s);
   function add(pos,orig,fix,code,tag,why,token=orig.toLowerCase()) {
@@ -169,15 +171,6 @@ function detectEdits(s,exact,item) {
       const fix=baseVerb(v)||(Object.hasOwn(irregularPast,v)?irregularPast[v]:null);
       if(fix)add(m.index+m[0].length-v.length,m[1],fix,'F','modal','否定句已有助動詞，後面的主要動詞要用原形。');
     });
-    scan(/\b(a|an)\s+([a-z]+)\b/gi,m=>{
-      const w=m[2];
-      if(/^[A-Z]/.test(w)||/^(?:herb|historic|one|once|eu|ouija|honou?r|united|uni|use|u[ks]|ut|usu|heir|hour|honest)/i.test(w) &&
-        !/^(?:one$|once$|euro|honou?r|university|unit$|uniform|unique|united|user|useful|use$|usual|heir|hour|honest)/i.test(w))return;
-      if(/^u/.test(w)&&!/^university|^unit$|^uniform|^unique|^united|^user|^useful|^use$|^usual|^umbrella|^unusual/.test(w))return;
-      const consonant=/^(?:one$|once$|euro|university|unit$|uniform|unique|united|user|useful|use$|usual)/i.test(w);
-      const target=!consonant && /^(?:[aeiou]|honou?r|heir|hour|honest)/i.test(w)?'an':'a';
-      if(target!==m[1].toLowerCase()) add(m.index,m[1],preserveCase(m[1],target),'N1','article','依下一個字的開頭發音選擇 a 或 an。',m[0].toLowerCase());
-    });
     scan(/\b([a-z]+)\b/gi,m=>{
       const w=m[0].toLowerCase();
       if(!Object.prototype.hasOwnProperty.call(typo,w))return;
@@ -204,8 +197,6 @@ function detectEdits(s,exact,item) {
       if(/^disc/i.test(m[1])!==/^about$/i.test(m[2]))return;
       add(m.index,m[0].trim(),m[1],'P1','strategy','這裡的動詞能直接接受詞，不必再加介系詞。');
     });
-    scan(/\b(enjoy(?:ed|s)?|avoid(?:ed|s)?|finish(?:ed|es)?|mind(?:ed|s)?)\s+to\s+(read|walk|play|eat|help|watch|work|learn|do|travel|listen|talk|visit|wait|buy|spend|go|study)\b/gi,m=>
-      add(m.index,m[0],m[1]+' '+m[2]+'ing','V4','avoid','這個動詞後接另一個動作時要用動名詞。'));
     scan(/\b(let|lets|made|make|makes)\s+(us|them|him|her|students|me|you)\s+to\s+(?=go|do|use|keep|read|write|take|leave|learn|decide|wait|play|choose|work)\b/gi,m=>
       add(m.index,m[0].trim(),m[1]+' '+m[2],'V5',m[1].toLowerCase().startsWith('let')?'let':'make','主動使役用法後面接受詞和原形動詞，省去 to。'));
     scan(/\b(one of (?:the |my |our |his |her |your |their )?)(student|classmate|friend|book|teacher|neighbor|reason|member|parent|school|problem|rule|visitor|day)\b(?=\s+(?:is|has|was|will|had|can|who|that|in|from|to|at)\b|[.,!?])/gi,m=>
@@ -230,6 +221,12 @@ function detectEdits(s,exact,item) {
           /[,;:]|\b(?:i|we|he|she|they|you|it was|since|before|after|until|when|that|who|which|as|and|but|in|over|during|for|within|the last)\b/i.test(tail)))return;
       add(m[0].length-m[1].length,m[1],m[1].replace(/ (?:has|have) /i,' '),'T1','past','明確結束的過去時間通常搭配簡單過去式。');
     });
+    }
+    const id=planFor(item).id.split(':')[0];
+    for(const e of lintUniversal(s,{zh:item.zh,id,sentIdx},out)){
+      // Adapt design labels to the existing 15 teaching categories (V = voice).
+      e.code=({A:'N1',S:'STR',V:'SV'})[e.code]||e.code;
+      out.push(e);
     }
   }
   const first=s.search(/[a-zA-Z0-9]/);
@@ -276,14 +273,31 @@ const referenceMatchers=new WeakMap();
 function referenceMatcher(item,plan){
   if(referenceMatchers.has(plan))return referenceMatchers.get(plan);
   const byWords=new Map();
-  for(const example of plan.accepted){
+  for(const example of [...plan.accepted,...(item.more||[])]){
     const key=cleanSentence(example);
     if(!byWords.has(key))byWords.set(key,new Set());
     byWords.get(key).add(sentenceBoundaries(example));
   }
+  // Compile on the first L0 miss, without adding any inferred answers to
+  // the evidence used by omission, typo and grammar diagnostics.
+  let free,normalized;
   const matches=(source,key=cleanSentence(source))=>{
     const boundaries=sentenceBoundaries(source);
-    return byWords.get(key)?.has(boundaries)||(!boundaries&&matchesExam(item,key));
+    if(byWords.get(key)?.has(boundaries)||(!boundaries&&matchesExam(item,key)))return true;
+    if(!key||source.length>700)return false;
+    if(item.free&&(free??=slotMatcher(item.free,words))(source))return true;
+    if(boundaries)return false;
+    if(!normalized){
+      normalized=new Set([...byWords].filter(([,b])=>b.has('')).map(([k])=>normalizeSyntax(k)));
+      // Normalize each authored alternative of a single slot. Multiple slots
+      // stay on the finite-state path above, without a Cartesian expansion.
+      const slots=item.free?.match(/\[[^\]]+\]/g);
+      if(slots?.length===1)for(const phrase of slots[0].slice(1,-1).split('|')){
+        const text=item.free.replace(slots[0],()=>phrase);
+        if(!sentenceBoundaries(text))normalized.add(normalizeSyntax(cleanSentence(text)));
+      }
+    }
+    return normalized.has(normalizeSyntax(key));
   };
   const matcher={byWords,matches};
   referenceMatchers.set(plan,matcher);
@@ -397,7 +411,7 @@ function analyze(item,answer,i,choices,seen) {
   const alt=item.alternative&&cleanSentence(item.alternative.sentence);
   const {byWords:accepted,matches}=referenceMatcher(item,plan);
   const match=matches(text,raw);
-  const list=text?edits(text,match,item):[];
+  const list=text?edits(text,match,item,i):[];
   const marks=list.map((e,j)=>{
     const id=i+'e'+j;
     return {...e,id,teacherCode:teacherCodes[e.code]||e.code,waived:choices[id]==='ok',cost:.5};
@@ -528,7 +542,7 @@ function analyze(item,answer,i,choices,seen) {
     }
   }
   const zero=!!text && !same && choices[i+'z']==='miss';
-  const severe=!!text&&!same&&choices[i+'z']==='severe';
+  const severe=!!text&&!same&&['severe','major'].includes(choices[i+'z']);
   const missing=zero?0:checks.filter(c=>!c.state).length;
   // Deduplicate only deductions actually applied. A zeroed sentence must
   // not consume the other sentence's allowance for the same error.

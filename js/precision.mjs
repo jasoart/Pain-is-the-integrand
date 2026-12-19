@@ -1,3 +1,4 @@
+import {best,worth,withIndices} from './rules-catalog.mjs';
 // KB01-03: bounded, deterministic matching against an individual prompt.
 // Never infer a grammar penalty from a word overlap or a missing keyword.
 const authored={
@@ -235,11 +236,8 @@ export function acceptedFor(item,id){
 // Additional context-bound mistakes. Each rule is generated only when its
 // correct pattern occurs in this prompt's reference. A match is not a guess.
 const expansions=[
-
- [/\b(?:a|an|the) (information|advice|equipment|furniture|homework|traffic|knowledge|progress|evidence|luggage|weather)\b/gi,m=>m[1]+'s','N','uncount','這裡是不可數名詞，不加複數字尾。'],
  [/\b(much) (?:information|advice|homework|equipment|traffic|knowledge|progress|evidence)\b/gi,()=> 'many','N','uncount','不可數名詞用 much，不用 many。'],
  [/\b(?:a piece of|some|useful|valuable|enough|more|the) (information|advice|equipment|homework|furniture|luggage)\b/gi,m=>m[1]+'s','N','uncount','這裡是不可數名詞，不加 s。'],
- [/\b(?:the|a|an) (most [a-z]+) (?=[a-z])/gi,m=>m[1]+'est','F','super','most 與最高級字尾不能疊用。'],
  [/\b(?:It|it) (is|was) (?:important|necessary|essential|difficult|easy|possible|impossible) for (?:us|them|me|him|her|you|students|people|children)\b/g,m=>m[1]==='is'?'are':'were','SV','agreement','虛主詞 it 配單數動詞。'],
  [/\b(?:is|was|are|were) (?:important|necessary|essential|difficult|easy|possible|impossible) (for) (?:us|them|me|him|her|you|students|people|children) to\b/gi,()=> 'of','P','purpose','描述做某事的難易或必要性用 for + 人 + to V。'],
  [/\b(?:is|was|are|were) (said|reported|believed|considered|expected) to\b/gi,m=>({said:'say',reported:'report',believed:'believe',considered:'consider',expected:'expect'})[m[1].toLowerCase()],'V','passive','此處被動結構須用過去分詞。'],
@@ -253,16 +251,10 @@ const expansions=[
  [/\b(?:apologize|apologizes|apologized|apologizing) (to) (?:him|her|them|us|you|me)\b/gi,()=> 'for','P','strategy','向某人道歉用 apologize to 人。'],
  [/\b(?:look|looks|looked|looking) forward (to) (?=[a-z]+)/gi,()=> 'for','P','strategy','期待某事用 look forward to。'],
  [/\b(?:in addition to|besides) (learning|reading|working|studying|helping|doing|using|visiting|praying|taking|playing|sharing)\b/gi,m=>({learning:'learn',reading:'read',working:'work',studying:'study',helping:'help',doing:'do',using:'use',visiting:'visit',praying:'pray',taking:'take',playing:'play',sharing:'share'})[m[1].toLowerCase()],'F','besides','介系詞後接動作時用 V-ing。'],
- [/\b(?:had better|would rather) (go|do|study|stay|leave|work|help|read|write|take|choose|wait|try|make|use)\b/gi,m=>'to '+m[1],'F','best','had better / would rather 後接原形動詞。'],
- [/\b(?:worth) (reading|watching|visiting|learning|trying|doing|seeing|considering|exploring|solving|saving|sharing)\b/gi,m=>'to '+({reading:'read',watching:'watch',visiting:'visit',learning:'learn',trying:'try',doing:'do',seeing:'see',considering:'consider',exploring:'explore',solving:'solve',saving:'save',sharing:'share'})[m[1].toLowerCase()],'F','worth','worth 後接動名詞。'],
- [/\b(?:look forward to|be used to|is used to|are used to|was used to|were used to) (getting|going|taking|working|living|studying|speaking|reading|writing|doing)\b/gi,m=>({getting:'get',going:'go',taking:'take',working:'work',living:'live',studying:'study',speaking:'speak',reading:'read',writing:'write',doing:'do'})[m[1].toLowerCase()],'F','used','這裡的 to 是介系詞，後接 V-ing。'],
- [/\b(?:the reason) (?:is|was) (that) (?=[a-z]+)/gi,()=> 'because','STR','why','the reason is that 後接說明原因的子句。'],
- [/\b(?:the place|the city|the town|the village) (where) (?=[a-z]+)/gi,()=> 'which','STR','where','這個關係子句缺地點副詞，使用 where。'],
+ best.example,
+ worth.example,
  [/\b(?:the more|the less|the better|the harder|the longer|the earlier) [^,.!?]+,\s*(the) (?=more|less|better|worse|harder|longer|earlier|higher|lower)/gi,()=> 'a','STR','more','雙重比較級兩邊都用 the。'],
- [/\b(?:not only) [^,.!?]+ (but also) (?=[a-z]+)/gi,()=> 'and also','STR','both','此處對等連接使用 not only ... but also。']
 ];
-// Remove constructions whose grammaticality can legitimately depend on
-// broader context: "and also", reason is because, adjective choice, etc.
 // Generate inflection errors only at known verb positions in this translation.
 // Restrict the lexicon so adverbs after can/should (e.g. "still") and nouns
 // after do are not mistaken for verbs.
@@ -309,18 +301,19 @@ const precise=[
  [/\b(?:is|are|was|were) (becoming|changing|increasing|growing|developing|getting|improving|learning|working|studying)\b/gi,m=>({becoming:'become',changing:'change',increasing:'increase',growing:'grow',developing:'develop',getting:'get',improving:'improve',learning:'learn',working:'work',studying:'study'})[m[1].toLowerCase()],'T','progressive','進行式使用 be + V-ing。'],
  [/\b(?:many|several|different|various|a few) (opportunities|communities|families|cities|responsibilities|experiences|methods|resources|opinions|traditions|customs|solutions)\b/gi,m=>({opportunities:'opportunity',communities:'community',families:'family',cities:'city',responsibilities:'responsibility'})[m[1].toLowerCase()]||m[1].slice(0,-1),'N','few','此處數量詞後需複數可數名詞。']
 ];
-const safeExpansions=expansions.filter((_,i)=>![0,3,19,20,21,23].includes(i)).concat([
+const errors=expansions.concat([
  [/\b(a) (?=book|student|teacher|school|group|friend|problem|decision|good|great|new|small|large|long|short|big|different|beautiful|useful|university|unique|young|wonderful|safe|simple|difficult|clear|strong|public|local|special|common|personal|healthy|real|single|whole|world|day|year|week|month|place|plan|chance|choice|way|reason|goal|lesson|language|picture|photo)\b/gi,()=> 'an','A','article','冠詞依後方單字的發音選擇，此處使用 a。'],
  [/\b(an) (?=apple|idea|animal|activity|event|example|experience|opportunity|important|interesting|excellent|easy|old|ordinary|unusual|umbrella|honest|hour|English|effort|environment|answer|article|adult|exercise|accident|advantage|effect|issue|organization)\b/gi,()=> 'a','A','article','冠詞依後方單字的發音選擇，此處使用 an。'],
  [/\b(?:have|has|had) (been) (?:working|learning|studying|waiting|living|using|trying|doing|taking|helping|making)\b/gi,()=> 'be','T','perfect','完成進行式使用 have/has/had been + V-ing。'],
  [/\b(?:be|is|are|was|were) (able) to\b/gi,()=> 'ability','F','able','be able to 後接原形動詞，able 是形容詞。'],
  [/\b(?:be|is|are|was|were) (willing) to\b/gi,()=> 'will','F','willing','be willing to 表示意願，使用 willing。'],
  [/\b(?:the) (first|second|third) (?=time|day|week|year|step|place|thing|person|student)\b/gi,m=>({first:'one',second:'two',third:'three'})[m[1].toLowerCase()],'F','strategy','此處需要序數，而不是基數。'],
-]);
+],precise);
+for(const rule of errors)rule[0]=withIndices(rule[0]);
 export function additionalErrors(accepted){
  const out=[];
- for(const reference of accepted)for(const [re,make,code,tag,why] of [...safeExpansions,...precise]){
-  for(const m of reference.matchAll(new RegExp(re.source,re.flags+'d'))){
+ for(const reference of accepted)for(const [re,make,code,tag,why] of errors){
+  for(const m of reference.matchAll(re)){
    const pos=m.indices[1][0],fix=m[1];let original=make(m);
    if(!original||original===fix)continue;
    if(/^[A-Z]/.test(fix))original=original[0].toUpperCase()+original.slice(1);
@@ -341,44 +334,50 @@ export function compileLattice(accepted,scoped){
  }
  return [...by].map(([reference,rules])=>({reference,rules}));
 }
+// All paths through a single lattice repair to the same reference. For any
+// pair of offsets, the shallower path dominates. Break ties by edit width.
 export function matchLattice(text,lattice,max=4){
  if(!text||text.length>700)return null;
- const candidates=[];
- // Strip only the terminal period to allow the existing punctuation checker.
- const input=text.endsWith('.')?text.slice(0,-1):text;
+ const input=text.replace(/\.$/,'');
+ let best=null,ambiguous=false;
  for(const {reference,rules} of lattice){
-   const ref=reference.endsWith('.')?reference.slice(0,-1):reference;
-   if(input===ref)continue;
-   const at=new Map();
-   for(const r of rules){
-     if(r.pos+r.fix.length>ref.length)continue;
-     if(!at.has(r.pos))at.set(r.pos,[]);
-     at.get(r.pos).push(r);
+   const ref=reference.replace(/\.$/,'');
+   if(!rules.length||input===ref)continue;
+   const at=new Map(),seen=new Map();
+   for(const rule of rules){
+     if(rule.pos+rule.fix.length>ref.length)continue;
+     if(!at.has(rule.pos))at.set(rule.pos,[]);
+     at.get(rule.pos).push(rule);
    }
-   const stack=[{p:0,q:0,edits:[]}],seen=new Set();
-   let visited=0;
-   while(stack.length&&visited++<2500){
-     const {p,q,edits}=stack.pop();
-     const key=p+':'+q+':'+edits.map(e=>e.pos+':'+e.orig+':'+e.fix).join('|');
-     if(seen.has(key))continue;seen.add(key);
-     if(p===ref.length&&q===input.length){if(edits.length)candidates.push(edits);continue}
-     if(p>=ref.length||q>=input.length)continue;
-     if(edits.length<max)for(const r of at.get(p)||[]){
-       if(input.startsWith(r.original,q))stack.push({p:p+r.fix.length,q:q+r.original.length,edits:[...edits,{pos:q,orig:r.original,fix:r.fix,code:r.code,tag:r.tag,why:r.why}]});
+   let layer=[{p:0,q:0,edits:[],width:0}];
+   for(let depth=0;layer.length&&depth<=max&&depth<=(best?.edits.length??max);depth++){
+     const next=[];
+     for(let {p,q,edits,width} of layer){
+       // Matching characters are zero-cost edges in this same BFS layer.
+       for(;;p++,q++){
+         const key=p*(input.length+1)+q,prev=seen.get(key);
+         if(prev&&(prev.depth<depth||prev.width<=width))break;
+         seen.set(key,{depth,width});
+         if(p===ref.length||q===input.length){
+           if(p===ref.length&&q===input.length){
+             if(!best||depth<best.edits.length){best={ref,edits,width};ambiguous=false}
+             else if(ref!==best.ref)ambiguous=true;
+             else if(width<best.width)best={ref,edits,width};
+           }
+           break;
+         }
+         if(depth<(best?.edits.length??max)&&at.has(p))for(const r of at.get(p)){
+           if(!input.startsWith(r.original,q))continue;
+           const edit={pos:q,orig:r.original,fix:r.fix,code:r.code,tag:r.tag,why:r.why};
+           next.push({p:p+r.fix.length,q:q+r.original.length,edits:[...edits,edit],width:width+r.fix.length+r.original.length});
+         }
+         if(ref[p]!==input[q])break;
+       }
      }
-     if(ref[p]===input[q])stack.push({p:p+1,q:q+1,edits});
+     layer=next;
    }
  }
- if(!candidates.length)return null;
- candidates.sort((a,b)=>a.length-b.length);
- const best=candidates[0];
- const corrected=es=>[...es].sort((a,b)=>b.pos-a.pos).reduce((s,e)=>s.slice(0,e.pos)+e.fix+s.slice(e.pos+e.orig.length),input);
- const target=corrected(best);
- const equallyGood=candidates.filter(es=>es.length===best.length);
- // Different corrected sentences are ambiguous. When spans differ but the
- // correction is identical, prefer smaller, more specific spans.
- if(equallyGood.some(es=>corrected(es)!==target))return null;
- return equallyGood.sort((a,b)=>a.reduce((n,e)=>n+e.orig.length+e.fix.length,0)-b.reduce((n,e)=>n+e.orig.length+e.fix.length,0))[0];
+ return ambiguous?null:best?.edits??null;
 }
 const qualifierSpecs=[
  ['每次／每逢',/每次|每逢|每當|每一回/,/\b(?:every time|whenever|each time)\b/i,'頻率','sequence'],

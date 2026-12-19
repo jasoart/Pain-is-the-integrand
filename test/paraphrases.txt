@@ -1,0 +1,100 @@
+school0:1|Our school put up a book exchange shelf at the entrance to the library last month.
+tech0:1|Nowadays, many people document their daily lives with their smartphones.
+tech0:2|However, if we focus only on taking photographs, we may miss the beautiful scenery right in front of us.
+local0:1|On weekends, a great number of local people go for a jog in Luodong Sports Park.
+life0:1|I made a promise to my friend last week that I would join him for a run every morning.
+life0:2|In spite of wanting a bit more sleep this morning, I arrived at the park on time.
+school1:1|Our class spends ten minutes reading the newspaper every morning.
+school1:2|This habit helps us to understand what is happening across the globe.
+local1:1|The breakfast shop opens for business at five every morning.
+world1:1|People all over the world celebrate the New Year in different ways.
+world1:2|What matters most to many families is the opportunity to be together.
+tech2:1|Customers at this restaurant can make use of their phones to order food and pay for it.
+tech2:2|Printed menus still matter to the people who are not accustomed to using smartphones.
+world2:1|Each evening, this bakery sends its leftover bread to a food bank.
+school3:1|Each time it rains, umbrellas are available for students to borrow from the volunteers at the school gate.
+tech3:1|Each time my phone makes a sound, I put my work aside and read my messages.
+tech3:2|That is why I decided to silence my phone to focus on my studies.
+world3:2|By caring for these plants, children have a chance to connect with nature.
+school4:2|Luckily, my classmates' applause helped me to calm down.
+tech4:1|A traveler from abroad asked me for directions to the train station yesterday.
+local4:1|In spite of last night's heavy rain, the night market was packed with tourists.
+school5:2|In spite of speaking different languages, we soon became good friends.
+world5:2|My younger sister and I wrote a welcome card for them in Vietnamese.
+tech6:2|With a drone, we can now photograph the whole campus from above.
+local6:1|Each year, local children get together to make lanterns ahead of the Lantern Festival.
+tech7:1|I sent my younger sister an electronic postcard from each city I visited last summer.
+local7:1|Each month, the little bookstore near the station holds a book club meeting.
+tech8:1|Over the past few years, a growing number of students have relied on artificial intelligence to translate articles.
+life9:2|Before jumping in with suggestions, we should give them an opportunity to finish speaking.
+world10:1|Over the last ten years, this beach has become narrower and narrower.
+world10:2|If the situation gets worse, sea turtles may find it difficult to find suitable places to lay their eggs.
+school11:1|Construction work in the neighborhood makes it hard for some students to concentrate on studying at home.
+tech11:1|People who have trouble hearing can follow videos more easily with the aid of automatic captions.
+tech11:2|Mistakes may appear in the captions, however, when several people talk simultaneously.
+life11:2|Besides offering him an apology, I gave him my word that I would set out earlier next time.
+tech12:2|To avoid interrupting others, the people who are not speaking should turn off their microphones.
+local12:1|Instead of leaving visitors to read a map on their own, local inhabitants decided to take them on a walking tour of the old street.
+world12:1|Residents in many cities are urged each year to turn off the lights for one hour.
+life12:2|In spite of having competed in the same event, I felt truly delighted for her.
+tech13:2|In addition to programming, I need to think about how players will respond to challenges.
+local13:1|When my grandmother cooks, she rarely uses a measuring cup, so it is difficult to follow her method.
+local13:2|Each time I visit, I film my grandmother cooking so that our family recipes can be passed down.
+life13:1|My younger sister knitted the scarf she gave me for my birthday with her own hands.
+life13:2|Even though it is a little short, it is one of the most precious gifts I have ever received.
+tech14:1|Every week my phone shows me how long I have spent watching short clips.
+local15:1|Even though the performance was in Taiwanese, Chinese subtitles appeared on either side of the stage.
+local16:1|For local inhabitants, the value of this old house lies in the memories they share of it.
+tech17:1|Although some applications appear to cost nothing, they require users to supply a large amount of personal information.
+local18:2|Each time I go home, I record these sounds so that I can listen to them when I feel homesick.
+world18:1|It is hard for students living in remote areas to take classes online without reliable Internet access.
+tech19:1|In the past, only the people who could visit the museum in person were able to see these paintings.
+local20:1|Had I caught the express that day, I would have missed the chance to ride this local train.
+life20:2|It may help more to demonstrate your willingness to change through action than to apologize again and again.
+world21:1|Each time climate change comes up, some people doubt whether individual efforts can make a difference.
+school22:1|With a growing number of books being digitized, some people have started questioning the need for school libraries.
+local22:2|Only when the owners agreed to turn off their lights earlier were visitors able to admire the starry sky again.
+world22:1|Giving everyone an opportunity to speak does not mean that every opinion will be heard.
+life23:2|Every time I am tempted to quit, I think back to the reason I began.
+source1:1|At times we do certain things against our will just to please our friends.
+exam115:1|These days, a growing number of high school English teachers have increased the percentage of English use in class.
+exam115:2|They divide students into different groups based on their English ability and conduct various speaking and listening activities.
+exam114:1|Human creativity and imagination are the greatest driving force behind advances in technology.
+exam114:2|Amazing objects which appeared in science fiction films in the past are now becoming a reality one after another.
+exam113:1|Each time election season comes around, politicians are always seen visiting well-known temples in various parts of the country.
+exam113:2|In addition to praying for good election results, they also hope to show respect for local customs and culture.
+exam112:1|History has repeatedly shown that war can bring about truly horrific disasters.
+world24:1|My family and I walk to school together on the first Monday of each month.
+school25:2|In spite of my limited English, I asked him to join us for a ball game.
+world26:2|Now we can see in our classroom how much electricity they produce every day.
+school27:1|In the past, our team spent two hours practicing after school every day.
+world27:2|To protect them, the villagers ask visitors not to switch on lights at night.
+school28:1|Asking questions in front of the whole class frightens some students.
+world28:2|Although these coats were not new, each one was warm and clean.
+local29:1|Each time it rained when I was little, Grandpa took me to the movie theater in town.
+world29:2|Thanks to those who live nearby, we can now see fish swimming in the water again.
+tech30:2|One timer tells me when to check the cake and the other when to turn off the oven.
+life30:1|Last weekend, a friend lent me a camera to take photos of birds.
+life31:1|My little brother fell off his bicycle four times while he was learning to ride it.
+tech33:1|A growing number of people have taught themselves to fix household appliances with the aid of online videos in recent years.
+tech34:2|Since I started leaving my phone in another room, I have found it easier to focus on my reading.
+life34:1|My little sister and I have been visiting the pool twice a week since I made a promise to teach her how to swim.
+school35:2|To give everyone an opportunity to cook, the teacher suggested dividing the class into two groups.
+local35:2|In addition to drawing tourists, the flowers serve as a source of food for bees.
+world35:2|Since that day, I have made it a habit to switch off the lights when I leave a room.
+world36:1|Over the last few years, the number of free drinking fountains in the city has doubled.
+life36:2|Later we decided that one of us would do the dishes and the other would dry them.
+world37:2|These small farms not only provide fresh food but also give neighbors an opportunity to work together.
+world38:2|Every time a storm passes, they must decide if the homes it damaged should be rebuilt.
+life38:1|At times, it is hard for us to know if others are looking for suggestions or simply want to be heard.
+school41:2|We can make sure that each band gets a turn in the room only if we coordinate our schedules ahead of time.
+local42:2|Visitors should remember that the place where they take pictures may also be someone's doorstep.
+tech44:2|Before signing up, we should find out what personal data we are agreeing to share.
+local46:1|Over the last ten years, the number of bus trips to and from this mountain village has fallen by almost half.
+world47:2|The purpose of keeping these records is to give future generations an opportunity to judge for themselves what happened at the time.
+life48:1|My little sister and I walk home together after school each day.
+tech49:2|Although these robots can carry several plates at a time, moving around in crowded spaces may still be difficult for them.
+school50:1|A student at the science fair asked if we had taken the temperature of the water at the same time each day.
+drill:equal|My little sister and I run equally fast.
+drill:find|It is difficult for me to fall asleep on trains.
+drill:difficulty|I find it difficult to understand him.

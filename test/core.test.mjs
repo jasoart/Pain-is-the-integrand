@@ -1,3 +1,4 @@
+import {unpack} from '../js/pack.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
@@ -138,13 +139,11 @@ test('offline cache covers every dependency and is under the size budget',()=>{
     assert.ok(existsSync(file(f)),f);
     const b=readFileSync(file(f));bytes+=b.length;compressed+=gzipSync(b).length;
   }
-  for(const f of files)assert.ok(assets.includes('bank/'+f+'.txt'));
-  // Keep a separate bound on the application shell as the authored corpus grows.
-  const materials=files.map(f=>readFileSync(file('bank/'+f+'.txt')).length).reduce((a,b)=>a+b,0);
-  // 522 explanations, 96 writing drills and their per-sentence phrase sets.
+  assert.ok(assets.includes('bank/core.yx')&&assets.includes('bank/vocab.txt'));
+  const bank=JSON.parse(new TextDecoder().decode(unpack(readFileSync(file('bank/core.yx')))));
+  for(const f of [...files,'words'])assert.equal(bank[f],readFileSync(file('bank/'+f+'.txt'),'utf8'));
+  const materials=['bank/core.yx','bank/vocab.txt'].reduce((a,f)=>a+readFileSync(file(f)).length,0);
   assert.ok(materials<302000);
-  // Includes the offline profile, per-prompt lattice, vocabulary lookup and
-  // four-stage remedial exercises. Allow for 15 new sets and vector artwork.
   assert.ok(bytes-materials<280000);
   assert.ok(bytes<582000);
   assert.ok(compressed<248000);

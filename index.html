@@ -2,17 +2,18 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.xethub.hf.co; img-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="練習學測英文中譯英。112～115 年原題、255 組仿擬題、雙版本譯文與錯題複習，在本機完成批改。">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="練習學測英文中譯英。112～115 年原題、255 組仿擬題、自由譯法、詞彙練習與錯題複習，在本機完成批改。">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#192b28">
   <title>譯習室｜學測英文中譯英</title>
   <link rel="manifest" href="app.webmanifest">
   <meta name="apple-mobile-web-app-title" content="譯習室">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0d791216e306">
-  <script type="module" src="release.mjs?v=0d791216e306"></script>
+  <link rel="stylesheet" href="style.css?v=253c26dc0113">
+  <script type="module" src="release.mjs?v=253c26dc0113"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>

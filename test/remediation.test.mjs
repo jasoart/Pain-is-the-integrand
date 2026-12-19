@@ -1,3 +1,6 @@
+import {readFileSync as readBank} from 'node:fs';
+import {installVocab} from '../js/vocab-coach.mjs';
+installVocab(...['vocab','words'].map(k=>readBank(new URL('../bank/'+k+'.txt',import.meta.url),'utf8')));
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {tasksFor,contextQuiz,correctionMatches,cleanProgress,updateProgress,diagnosis,mergeProgress} from '../js/remediation.mjs';

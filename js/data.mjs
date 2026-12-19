@@ -4,7 +4,7 @@ export const topics = { school:'校園教育', tech:'科技創意', local:'在�
 export const levels = ['基礎','進階','挑戰'];
 const groups = [...Object.keys(topics), 'source', 'exams'];
 const swapFiles=[...Object.keys(topics),'other'].map(name=>name+'-swaps');
-export const files = [...groups, 'lessons', 'guides', 'teaching', 'contrasts', ...swapFiles];
+export const files = [...groups, 'lessons', 'guides', 'teaching', 'contrasts', 'free', 'more', ...swapFiles];
 const lines = t => t.trim().split(/\r?\n/);
 const norm = t => t.toLowerCase().replace(/[\s，。！？、'’\-]/g, '');
 const searchTerms={
@@ -14,7 +14,21 @@ const searchTerms={
   until:'否定倒裝 not until',agreement:'主動詞一致',more:'雙重比較級',perfect:'現在完成式',
   with:'with o oc 附帶狀況',purpose:'so that in order to',time:'時間副詞子句'
 };
-export function compile(raw) {
+export function compile(raw,{validateAll=false}={}) {
+  const extra=new Map(),free=new Map();
+  for(const line of lines(raw.more)){
+    const [id,text,...rest]=line.split('|');
+    const versions=extra.get(id)||[];
+    if(rest.length||!text||!id||versions.includes(text))throw Error('增補譯法錯誤 '+id);
+    versions.push(text);
+    extra.set(id,versions);
+  }
+  for(const line of lines(raw.free)){
+    const cut=line.indexOf('|'),id=line.slice(0,cut),sentence=line.slice(cut+1);
+    if(cut<=0||free.has(id)||!sentence||/[|[\]]/.test(sentence.replace(/\[[^|[\]]+(?:\|[^|[\]]+)+\]/g,'')))
+      throw Error('自由譯法格式錯誤 '+id);
+    free.set(id,sentence);
+  }
   // Each substitution belongs to one specific sentence and one exact span.
   const substitutions=new Map();
   for(const key of swapFiles)for(const line of lines(raw[key])){
@@ -50,7 +64,14 @@ export function compile(raw) {
       item.contrast={...contrast,pos,wrong:item.basic.replace(fix,()=>original)};
       contrasts.delete(id);
     }
-    item.plan=makePlan(item,id);
+    item.more=extra.get(id)||[];extra.delete(id);
+    item.free=free.get(id);
+    if(!free.delete(id))throw Error('缺少自由譯法 '+id);
+    // Keep the public .plan API. Reading or grading one item never prepares
+    // its neighbours, and serializing a question cannot trigger compilation.
+    let plan;
+    Object.defineProperty(item,'plan',{get:()=>plan??=makePlan(item,id)});
+    if(validateAll)void item.plan;
   }
   function drill(quiz) {
     const [,before, good, bad, after] = quiz.match(/^(.*?)\[([^\]/]+)\/([^\]]+)\](.*)$/);
@@ -133,6 +154,8 @@ export function compile(raw) {
     }
   }
   if(teaching.size)throw Error('解題資料題號不存在');
+  if(extra.size)throw Error('未知增補譯法');
+  if(free.size)throw Error('自由譯法題號不存在');
   if(contrasts.size)throw Error('錯例題號不存在');
   if(substitutions.size)throw Error('替換題號不存在');
   sets.sort((a,b)=>a.no-b.no);

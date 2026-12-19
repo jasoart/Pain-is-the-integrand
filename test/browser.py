@@ -39,6 +39,9 @@ def portable(browser, path):
         t.route(mock,lambda route: route.fulfill(body=path.read_bytes(),content_type='text/html; charset=utf-8'))
         t.goto(mock)
     expect(t.locator('#offline')).to_have_text('離線可用')
+    t.locator('[data-do=settings]').first.click()
+    expect(t.locator('#aiToggle')).to_have_count(0)
+    t.locator('dialog [data-do=close]').click()
     t.fill('#ans0','Last month, our school installed a book swap shelf at the entrance to the library.')
     t.fill('#ans1','Students may drop off books that they have read and take one that appeals to them.')
     t.click('[data-do=grade]')
@@ -61,6 +64,7 @@ def exercise(browser, base):
     t = context.new_page()
     t.set_default_timeout(4500)
     t.on('pageerror',lambda error: errors.append(str(error)))
+    t.on('pageerror',lambda error: print(error.stack))
     t.on('response',lambda r: errors.append((r.status,r.url)) if r.status>=400 else None)
     sel = t.locator
     def click(action, scope=''):
@@ -84,6 +88,7 @@ def exercise(browser, base):
     sel('#level').select_option('挑戰')
     expect(sel('#list .listrow')).to_have_count(5)
     click('select','#list')
+    expect(sel('main')).to_have_attribute('data-page','practice')
     expect(sel('.qid')).to_have_text('#257')
     click('next','.actions')
     expect(sel('.qid')).to_have_text('#258')
@@ -92,6 +97,7 @@ def exercise(browser, base):
     click('reset')
     click('previewBank')
     click('select','#list')
+    expect(sel('main')).to_have_attribute('data-page','practice')
     expect(sel('.qid')).to_have_text('#001')
     print('Featured questions, Chinese preview and filtered navigation passed.')
     click('goal')
@@ -201,7 +207,7 @@ def exercise(browser, base):
     sel('#file').set_input_files({'name':'backup.json','mimeType':'application/json','buffer':path.read_bytes()})
     click('merge','dialog')
     expect(sel('#goal')).to_contain_text('1 / 2')
-    expect(sel('.vocab small')).to_have_text('1 / 10 題')
+    expect(sel('.vocab small')).to_have_text('1 / 110 題')
     print('Explicit retry, repeated submit, accounts, backup and vocabulary passed.')
     t.click('nav a[href="#bank"]')
     sel('[data-do=category][data-v=exam]').click()
@@ -239,6 +245,81 @@ def exercise(browser, base):
     context.close()
     print('Filtered print and 45 large-text dark layouts passed.')
 
+
+def extended(browser, base):
+    context=browser.new_context(viewport={'width':390,'height':844})
+    context.add_init_script("Object.defineProperty(navigator,'gpu',{value:undefined})")
+    calls=[]
+    errors=[]
+    t=context.new_page()
+    t.set_default_timeout(5000)
+    t.on('pageerror',lambda e: errors.append(str(e)))
+    t.on('request',lambda r: calls.append(r.url))
+    loc=t.locator
+    def click(action):
+        loc('[data-do="'+action+'"]').first.click()
+    t.goto(base+'#vocab')
+    expect(loc('#vocabSet option')).to_have_count(11)
+    loc('#vocabSet').select_option('10')
+    expect(loc('dialog .free')).to_have_count(0)
+    click('vocabPick')
+    expect(loc('dialog .free p')).to_have_count(1)
+    expect(loc('dialog')).to_contain_text('歷屆解題方法')
+    t.reload()
+    click('vocabStart')
+    expect(loc('#vocabSet')).to_have_value('10')
+    expect(loc('dialog h3').first).to_contain_text('第 2 / 10')
+    loc('#vocabSet').select_option('0')
+    expect(loc('dialog h3').first).to_contain_text('第 1 / 10')
+    loc('dialog [data-do=close]').click()
+    t.fill('#ans0','Our school put up a shelf for exchanging books by the library entrance last month.')
+    t.fill('#ans1','Students can bring in books they have finished reading and take home a book that catches their interest.')
+    click('grade')
+    expect(loc('#grade .score')).to_contain_text('8 / 8')
+    expect(loc('#refs .free')).to_have_count(2)
+    t.fill('#ans0','Last month, our school set up an book exchange shelf at the library entrance.')
+    click('grade')
+    loc('#grade [data-do=repairStart]').first.click()
+    t.fill('#repairAnswer','Last month, our school set up a book exchange shelf at the library entrance.')
+    click('repairSubmit')
+    expect(loc('dialog')).to_contain_text('完整正確句子')
+    loc('dialog [data-do=close]').click()
+    t.fill('#ans0','I have an idea.')
+    click('grade')
+    expect(loc('.diffChip').first).to_be_visible()
+    expect(loc('[data-do=aiCheck]')).to_have_count(0)
+    assert not [u for u in calls if '/ai/' in u]
+    click('settings')
+    loc('#aiToggle').check()
+    expect(loc('#aiStatus')).to_contain_text('不支援')
+    loc('dialog [data-do=close]').click()
+    click('aiCheck')
+    expect(loc('#grade .aiBox').first).to_contain_text('差異卡')
+    assert not [u for u in calls if not u.startswith(base) or 'vendor' in u or 'worker.mjs' in u]
+    assert not errors,errors
+    print('New rounds, independent scores, free translations, repair and GPU fallback passed.')
+    t.evaluate("""() => {
+      const r={};
+      for(const group of ['school','local','life','world'])for(let i=0;i<25;i++){
+        const entry={a:['They also wants food.',''],score:3.5,when:Date.now()-100+i,choices:{}};
+        r[group+i]={last:entry,wrong:entry,review:true};
+      }
+      localStorage.setItem('yixi.translation.v1.records',JSON.stringify(r));
+    }""")
+    t.reload()
+    expect(loc('#ans0')).to_be_visible()
+    t.wait_for_timeout(2000)
+    elapsed=t.evaluate("""() => {
+      const start=performance.now();
+      history.replaceState(null,'','#review');
+      dispatchEvent(new HashChangeEvent('hashchange'));
+      return performance.now()-start;
+    }""")
+    expect(loc('main')).to_contain_text('近 15 題反覆失分')
+    assert not errors,errors
+    print('100 wrong answers, cached review (ms):',elapsed)
+    context.close()
+
 if __name__=='__main__':
     os.chdir(ROOT)
     with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server, sync_playwright() as p:
@@ -247,6 +328,7 @@ if __name__=='__main__':
         try:
             if (ROOT/'yixi-offline.html').exists():
                 portable(browser,ROOT/'yixi-offline.html')
+            extended(browser,'http://127.0.0.1:'+str(server.server_port)+PREFIX)
             exercise(browser,'http://127.0.0.1:'+str(server.server_port)+PREFIX)
         finally:
             browser.close()

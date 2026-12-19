@@ -1,0 +1,618 @@
+school0:1|Our school put up a shelf for [sharing|exchanging] books by the library entrance last month.
+school0:2|Students can bring in books [they have already read|they have finished reading] and take home a book that catches their interest.
+school1:1|Our class [sets aside|takes] ten minutes every morning to read the paper.
+school1:2|With this routine, we can better understand [current events|what is going on] around the world.
+school2:1|To [cut down on|reduce] food waste, the school leaves it up to students to decide how much rice to eat.
+school2:2|They can [go back for seconds|go back for another serving of rice] if they are still hungry.
+school3:1|On rainy days, volunteers at the school gate [lend umbrellas to students|let students borrow umbrellas].
+school3:2|The service can [continue|keep running] if students just remember to return the umbrellas the next day.
+school4:1|I was nervous enough to forget my own name the first time I [went|stepped] on stage.
+school4:2|[Luckily|Fortunately], I calmed down when my classmates applauded.
+school5:1|This year, our basketball team was joined by two [exchange students from Japan|Japanese exchange students].
+school5:2|We [quickly|soon] became good friends even though we spoke different languages.
+school6:1|Someone [picked up|found] a set of keys on the school field and turned it in to a teacher.
+school6:2|If you have lost your keys, please [come to|stop by] the office to describe them.
+school7:1|Every Friday at lunchtime, the radio club at our school [plays|broadcasts] music.
+school7:2|Students can thank someone who has [helped them|lent them a hand] by requesting a song.
+school8:1|Ever since this term began, our teacher has often [encouraged|urged] us to ask questions with no one right answer.
+school8:2|We have learned to [look at|view] things from different angles through our discussions of these questions.
+school9:1|Many high school students [find it difficult|struggle] to make time for both their studies and their club activities.
+school9:2|A plan made [ahead of time|in advance] can save them from having to stay up late before exams.
+school10:1|There are now twice as many students [tending|taking care of] the vegetables as there were when the school garden opened.
+school10:2|I never realized how much [work|effort] it takes to produce food until I grew vegetables myself.
+school11:1|Nearby construction [keeps|prevents] some students from concentrating on their schoolwork at home.
+school11:2|That is why the school [decided|has decided] to leave the study room open until nine at night.
+school12:1|We must read one another's first drafts and [offer|make] suggestions before we turn in our reports.
+school12:2|Our classmates often point out the mistakes we have the most trouble [spotting|finding] on our own.
+school13:1|The field trip we had [planned|scheduled] for this Thursday had to be put off because of heavy rain.
+school13:2|The teacher will [notify|inform] all parents the moment the new date is confirmed.
+school14:1|Competing in debates can [improve|sharpen] our speaking skills and teach us to listen as well.
+school14:2|Our opponents have a right to speak, and we should respect that right even if we [disagree with their views|see things differently].
+school15:1|Some new students often [lose their way|get lost] in the first week because they do not know the campus well.
+school15:2|We drew a map and marked the [main|major] buildings on it to help them find their classrooms more easily.
+school16:1|As students grow more afraid of [making mistakes|getting things wrong], they become less willing to ask questions in class.
+school16:2|Teachers' [reactions|responses] to incorrect answers often influence how willing students are to try again.
+school17:1|At some rural schools, there is not enough equipment for students to [conduct|carry out] experiments themselves.
+school17:2|This led a group of [university|college] students to decide to move a lab onto a bus.
+school18:1|You may be able to recite the whole article without [really|truly] understanding what it means.
+school18:2|To find out what you have missed, try explaining the article's [main ideas|key points] in your own words.
+school19:1|Our teacher asked each of us to [write a letter to|address a letter to] the person we would be in ten years.
+school19:2|What surprised me was how much easier it was for me to [reflect on|look back on] the past than to predict the future.
+school20:1|The person who [contributes the most|makes the biggest contribution] to a group presentation is not always the one who speaks the most.
+school20:2|If our classmates had not quietly [gathered|collected] the information, we could not have finished our report on time.
+school21:1|In the past, the school [seldom|rarely] asked students for their views before making school rules.
+school21:2|At the meeting, all students affected by a new rule can now [express|voice] their concerns.
+school22:1|The growing number of books being digitized has led some people to [ask|wonder] whether schools still need libraries.
+school22:2|But libraries give students a place to [share|exchange] ideas as well as access to books.
+school23:1|Without a reminder from a [girl|female student] in a higher grade, I would have missed the deadline to apply for this course.
+school23:2|This experience showed me that when choosing courses, it is just as important to [keep track of|pay attention to] dates as to know what the courses cover.
+school24:1|Every day, the student on duty [writes|puts] the date on the blackboard before the first period begins.
+school24:2|This small routine reminds us which assignments we have to [hand in|submit] today.
+school25:1|On the school field last week, I met a [new classmate from Canada|new classmate who had come from Canada].
+school25:2|I asked him to [play ball with us|join us for a ball game] even though my English was not very good.
+school26:1|Today our art teacher [asked|told] us to draw ourselves as we looked in a mirror.
+school26:2|I had never noticed before that my left ear [sat|was] higher than my right.
+school27:1|Our team used to [have|hold] a two-hour practice after school every day.
+school27:2|Now we can [pick|choose] one day off each week with our coach's permission.
+school28:1|Some students [fear|are scared of] asking questions with the whole class listening.
+school28:2|For that reason, our teacher [remains|stays] in the classroom for an extra five minutes every time class ends.
+school29:1|On the counter of the school store is a [small|little] box full of coins.
+school29:2|You can borrow [a few dollars|some money] from the box for now if you are a few dollars short.
+school30:1|Our class cleans the classroom every Friday by [splitting|dividing] into four groups.
+school30:2|With everyone [helping out|pitching in], we can finish the job in only fifteen minutes.
+school31:1|I [came across|found] a small note inside an old textbook yesterday.
+school31:2|The note was written by a student wishing [the next reader|whoever read the book next] good luck.
+school32:1|This term, our math teacher has [encouraged|urged] us to draw circles around the steps we get wrong rather than erase them.
+school32:2|We find it easier to spot which step we got wrong when we compare [different solutions|different approaches to the problem].
+school33:1|Ever since our class began using a secret ballot to choose off-campus activities, more of us have been willing to [speak up|share our opinions].
+school33:2|I will respect what the group decides even if the [outcome|result] differs from what I expect.
+school34:1|Once we had finished reading the story, our teacher asked us each to [think up|come up with] a question with no single right answer.
+school34:2|It was [harder|more difficult] to think of a good question than I had expected.
+school35:1|More students have [signed up for|enrolled in] cooking classes, but the kitchen is still the same size.
+school35:2|The teacher [suggested|proposed] splitting the class in two to give everyone a chance to try cooking.
+school36:1|Some students miss the teacher's explanations because they are so busy [taking|copying down] notes during class.
+school36:2|It is better to listen and [grasp|understand] the main ideas first than to write down every word.
+school37:1|At noon every Wednesday, a group of parents comes to school to help students [repair|mend] their uniforms.
+school37:2|Students are learning to sew on buttons and are also beginning to [appreciate|value] the clothes they already have.
+school38:1|Some of the rules made at school over thirty years ago [remain in effect|are still in use].
+school38:2|Students hope they will get to [discuss|talk about] whether these rules still meet their needs.
+school39:1|We put the time we spend waiting for class to good use by working in pairs and taking turns describing a [photo|photograph] in English.
+school39:2|I find it easier to guess which [picture|photo] it is when my partner describes it in greater detail.
+school40:1|We did not realize our test papers had comments but no [scores|grades] until the teacher handed them back.
+school40:2|I was surprised that I actually spent more time thinking about [how to improve|ways to improve] this time.
+school41:1|Some bands cannot [rehearse|practice] after school because clubs have access to so few classrooms.
+school41:2|Unless we coordinate our schedules [in advance|ahead of time], we cannot make sure every band has a chance to use the space.
+school42:1|Ever since a classmate of ours fell ill and went into the hospital, we have taken turns [summarizing|writing up] the key points of our lessons for her.
+school42:2|Without that suggestion, we might never have [realized|found out] how difficult it is to explain things clearly.
+school43:1|The audience often forgets everyone except those [standing at center stage|in the middle of the stage].
+school43:2|But it is our classmates working quietly [backstage|behind the scenes] who keep the performance running smoothly.
+school44:1|Changing the headline of a news story can give readers a [completely|totally] different impression of the same story.
+school44:2|That is precisely why our teacher [requires|asks] us to read the whole article before we draw any conclusions.
+school45:1|Just because a class is taught in English does not mean all the students can [express|convey] their thoughts clearly in English.
+school45:2|For students, it matters a lot whether teachers can [evaluate|assess] content and language skills separately when grading reports.
+school46:1|The scholarship application deadline had already passed when I [realized|discovered] the form was still in my schoolbag.
+school46:2|I would not have missed this [chance|opportunity] if I had sorted out my schoolbag one day earlier.
+school47:1|The school magazine is valuable because it gives students who [disagree|hold different views] a chance to understand each other.
+school47:2|We should first [find out|make sure we understand] what the writer is trying to say, however much we disagree with the views in the article.
+school48:1|On Wednesdays, our biology teacher takes us [birdwatching|to watch birds] around campus during our lunch break.
+school48:2|We saw a bird [making|building] a nest with grass last week.
+school49:1|The number of students [hoping|wanting] to join the choir has doubled since our school did away with auditions.
+school49:2|Some students [admitted|acknowledged] that singing solo in front of others used to frighten them.
+school50:1|At the science fair, a student asked us if we had checked the temperature of the water at the same time [each day|every day].
+school50:2|We did not realize until then that such a [seemingly small|seemingly insignificant] detail might have affected our experimental results.
+tech0:1|Many people today [record|document] their daily lives on their phones.
+tech0:2|But we may miss the beautiful [scenery|sights] right before our eyes if all we think about is taking pictures.
+tech1:1|When my grandfather goes for a walk, he [likes|enjoys] listening to audiobooks.
+tech1:2|He can still [enjoy reading|take pleasure in reading] even though his vision has worsened.
+tech2:1|Diners at this restaurant can [order and pay for their meals|place and pay for their orders] using their phones.
+tech2:2|Paper menus remain important to people who are [unaccustomed to|not used to] using smartphones.
+tech3:1|I [stop what I am doing|pause in my work] to check my messages every time my phone goes off.
+tech3:2|To [concentrate on my studies|focus on my schoolwork], I therefore decided to set my phone to silent mode.
+tech4:1|Yesterday, a tourist from [abroad|another country] asked me the way to the train station.
+tech4:2|I opened up a map app and pointed out the shortest [route|way] to him.
+tech5:1|One student in my class turned an old cardboard box into a [small|little] projector.
+tech5:2|We can [watch|view] videos on a wall with the help of this invention.
+tech6:1|We used to have to take [photos|pictures] of our school from ground level.
+tech6:2|We can now use a drone to take aerial [photos|pictures] of the whole campus.
+tech7:1|Each time I arrived in a city last summer, I sent my younger sister [a digital|an electronic] postcard.
+tech7:2|She [stuck|put] the postcards up on her bedroom wall after printing them out.
+tech8:1|More and more students have come to depend on [AI|artificial intelligence] to translate articles in recent years.
+tech8:2|We should check that a translation preserves the original meaning, however [smooth|fluent] it may seem.
+tech9:1|It was actually [ten years|a decade] ago that this widely circulated online photo was taken.
+tech9:2|We should [check|find out] when and where the photo was taken before we forward it.
+tech10:1|Last week I looked online for [ways to fix|instructions on how to repair] my headphones because they had broken.
+tech10:2|I was spared the cost of buying new headphones thanks to [a tutorial video|a how-to video].
+tech11:1|For people who have difficulty hearing, automatic captions can make it easier to understand [the content of a video|what a video is about].
+tech11:2|But the captions are sometimes [wrong|inaccurate] when several people are talking at once.
+tech12:1|The company has had more frequent online meetings since it started allowing [employees|staff members] to work from home.
+tech12:2|People should [mute|turn off] their microphones when they are not speaking so they do not interrupt anyone else.
+tech13:1|It is much [harder|more difficult] than I first imagined to design a game that is fun to play.
+tech13:2|I have to write code and also think about how players will [react|respond] when they run into trouble.
+tech14:1|I get a weekly report on my phone showing [how much time|how long] I have spent watching short videos.
+tech14:2|When I saw the figures for last week, I decided to cut back on watching short videos by [half an hour|thirty minutes] a day.
+tech15:1|Customers handle checkout for all their purchases at this new store, which [has no cashiers|employs no cashiers].
+tech15:2|If customers [run into trouble|have a problem], they can get help at the push of a button.
+tech16:1|What we have clicked on before often [determines|shapes] what we see online.
+tech16:2|In time, we may not even realize which other [perspectives|points of view] we are missing.
+tech17:1|Users have to [provide|give] a lot of personal information to use some seemingly free apps.
+tech17:2|It is worth thinking about whether these apps really need the [data|information] before downloading them.
+tech18:1|As we [change|replace] our phones more often, more old phones pile up at home.
+tech18:2|It would be better to [donate them to people who need them|give them to those in need] than to let them gather dust in a drawer.
+tech19:1|You used to have to [go to|visit] the museum in person to see these paintings.
+tech19:2|With Internet access, anyone can now [enjoy|admire] these works of art regardless of where they live.
+tech20:1|Some people find that they grow increasingly impatient once they get used to [instant answers|immediate answers].
+tech20:2|We tend to forget how much time it can take to think through some problems worth [solving|tackling].
+tech21:1|I would never have [noticed|realized] that the photo had been altered if a friend had not pointed out the shadows in it.
+tech21:2|It reminded me that what we see [may not be real|is not always real].
+tech22:1|The ability to recognize several local languages [sets this voice assistant apart|makes this voice assistant stand out].
+tech22:2|Before the development team could [achieve|reach] this goal, it had to spend three years collecting recordings from people of different ages.
+tech23:1|People are also changing how they define creativity as machines begin [composing|writing] music.
+tech23:2|I would rather know why a song [moves me|touches me] than find out who wrote it.
+tech24:1|The alarm clock my [dad|father] bought gradually gets brighter in the morning.
+tech24:2|It is now possible for him to [get up|get out of bed] without waking my mother.
+tech25:1|My [older|elder] brother designed a notebook you can use even when it rains.
+tech25:2|You can still [read the words easily|make out the writing easily] even if the paper gets wet.
+tech26:1|Last night, I made recordings on my phone of [Grandma|my grandmother] telling stories about her childhood.
+tech26:2|I [want|would like] to share these recordings with my cousins living overseas.
+tech27:1|I used to face a long wait at the [bus stop|station] every morning.
+tech27:2|This app now lets me know [when|what time] the next bus will arrive.
+tech28:1|I often forget to [ask someone to|get someone to] water my flowers when I go away on a trip.
+tech28:2|For that reason, I [made|built] a pot that waters the plant automatically.
+tech29:1|I worked on a computer for three hours yesterday to design a [small|little] bridge.
+tech29:2|I used a 3D printer to [produce|make] a model of the bridge with help from my teacher.
+tech30:1|I always set two timers when I [make|bake] a cake in the kitchen.
+tech30:2|The first timer [reminds me|tells me] to check on the cake and the second to switch off the oven.
+tech31:1|My younger sister has a pair of shoes that [light up|flash] with every step she takes.
+tech31:2|She even wears the shoes [at home|around the house] because she likes them so much.
+tech32:1|Many people who share pictures online [seldom|rarely] describe what is in them.
+tech32:2|A brief [description|caption] can help those unable to see a photo understand what is in it.
+tech33:1|In recent years, online videos have taught more and more people how to [repair|fix] household appliances.
+tech33:2|By learning these skills, we can [save money|cut costs] as well as reduce waste.
+tech34:1|I realized I was taking a break every few minutes to [check|read] the news on my phone.
+tech34:2|It has been easier for me to [concentrate on my studies|focus on my reading] since I put my phone in another room.
+tech35:1|Visitors in front of this painting can [choose|select] which language they want to hear the audio guide in.
+tech35:2|They can pause the recording at any point if they want to [examine a detail closely|get a closer look at a detail].
+tech36:1|The stage lights at this concert change [in time with|to the beat of] the music.
+tech36:2|With this design, even audience members who cannot hear the music can [feel|sense] the changes in rhythm.
+tech37:1|I did not realize I could not even recall my home phone number until my phone was [almost dead|nearly out of power].
+tech37:2|Since then, I have carried a few important [numbers|phone numbers] with me on a slip of paper.
+tech38:1|The free month-long trial of this software gives users enough time to [test|try out] the new features.
+tech38:2|They need to decide before the trial [ends|expires] if they are willing to pay to continue using it.
+tech39:1|On every page of the book, [pressing|pushing] a button plays the story.
+tech39:2|Children gradually learn to read [by themselves|on their own] as they listen to the story and feel the braille with their fingers.
+tech40:1|When your phone suggests the next word, it may not be the one you [had in mind|meant to use].
+tech40:2|As you rely more on this feature, you become more likely to miss a [typo|spelling error] before sending a message.
+tech41:1|When shopping for clothes online, I have the most [difficulty|trouble] telling whether they will fit me.
+tech41:2|A virtual fitting room may show me how clothes look, but I still cannot feel the [fabric|material] there.
+tech42:1|What a navigation system [recommends|suggests] as the fastest route may not be the easiest path for people on foot.
+tech42:2|We would not have had to push the stroller so far out of our way if the map had been designed with [stairs|stairways] in mind.
+tech43:1|A computer cannot know why a photo is [important|special] to me, however accurately it identifies the people in it.
+tech43:2|I did not understand why my father had [kept|held on to] this faded picture all that time until I heard his story.
+tech44:1|Just because an online service charges no fee does not mean users [pay no price for it|get it at no cost].
+tech44:2|We should [find out|make sure we know] what personal data we agree to share before signing up.
+tech45:1|This group of students designed a roof that turns white [as the air warms up|when the temperature goes up].
+tech45:2|They still need time to [determine|work out] the exact amount of energy this invention can save.
+tech46:1|The voices a program heard during training partly determine how many accents it can [recognize|identify].
+tech46:2|It is hard to [ensure|make sure] that everyone is understood correctly with recordings from just a few people.
+tech47:1|I only realized how important it was to keep a backup when I could not [recover|restore] the file.
+tech47:2|I would not have to [start over|start from scratch] today if I had taken one more minute to save a copy yesterday.
+tech48:1|When I am at the supermarket, I can scan the barcode on a [box|carton] of fruit using my phone.
+tech48:2|That lets me [see|find out] which farm the fruit came from.
+tech49:1|In recent years, some restaurants have started having robots [bring|deliver] meals to customers' tables.
+tech49:2|These robots may still [struggle|find it difficult] to get around in crowded spaces despite being able to carry several plates at once.
+tech50:1|Because software can [mimic|imitate] human voices, it is getting harder for us to tell who is calling by voice alone.
+tech50:2|You should [confirm|verify] who is calling before you transfer any money, no matter how anxious the caller sounds.
+local0:1|Many [locals|residents] head to Luodong Sports Park for a jog every weekend.
+local0:2|I think a run along the lakeshore is a [great|wonderful] way to start my day.
+local1:1|Every morning at [five|five o'clock], this breakfast shop opens its doors.
+local1:2|The owner can even [remember|recall] what each regular customer likes to eat.
+local2:1|For two weeks last summer, I lived in a [small|little] fishing village on the east coast.
+local2:2|I drew the [harbor|harbour] and gave the picture to my host family before I left.
+local3:1|I often went shopping for vegetables with my [grandmother|grandma] at the traditional market when I was young.
+local3:2|At that very market, I learned to ask [how much things cost|about prices] in Taiwanese.
+local4:1|Tourists still [packed|crowded into] the night market last night even though it was pouring.
+local4:2|It took us [nearly|almost] half an hour in line to get a taste of the famous scallion pancakes.
+local5:1|Running along the river, this bike path [connects|links] three nearby villages.
+local5:2|You can see flocks of [waterbirds|water birds] as you ride down this path.
+local6:1|The children in our community [gather|come together] to make lanterns every year before the Lantern Festival.
+local6:2|They decided this year to turn recycled paper into lanterns shaped like [various|different] animals.
+local7:1|The small [bookshop|bookstore] near the station hosts a monthly book club meeting.
+local7:2|It costs nothing to join if you [like|enjoy] reading.
+local8:1|Built [over|more than] a century ago, this station was recently converted into a small museum.
+local8:2|By looking at old [photos|photographs], visitors can see how this little town looked in the past.
+local9:1|After harvesting the rice, the farmers asked a few musicians to [play|perform] in the fields.
+local9:2|They were surprised to see the concert draw an audience from [across|all over] Taiwan.
+local10:1|This drink shop encourages customers to bring their own cups by [giving them|offering them] five dollars off.
+local10:2|Paper cup use at the shop has [dropped|decreased] by one third since the measure was put in place.
+local11:1|Nobody can promise we'll [see|spot] whales even if the weather is fine.
+local11:2|To avoid disturbing the whales, our guide reminded us to keep [our distance|a safe distance].
+local12:1|Locals decided to [show visitors around|guide visitors along] the old street on foot instead of letting them find their own way with a map.
+local12:2|I became more interested in the area's history thanks to the stories I heard [along the way|on the walk].
+local13:1|It's hard to cook the way my grandmother does because she [rarely|seldom] uses a measuring cup.
+local13:2|On every visit, I record my grandmother's cooking process to [preserve|keep alive] these family recipes.
+local14:1|The wait for the bus has been less [boring|tedious] ever since a box of books appeared beside the stop.
+local14:2|Readers like the guidebooks about [local sights|nearby attractions] best.
+local15:1|Chinese subtitles were displayed on both sides of the stage even though the actors [performed|put on] the play in Taiwanese.
+local15:2|Thanks to this, people in the audience could follow the [plot|story] even if they didn't understand Taiwanese.
+local16:1|Residents [value|treasure] this old house for the memories they share of it.
+local16:2|Those memories will have nowhere to live once the house is [demolished|torn down].
+local17:1|This small island is [growing|becoming] ever more popular, yet locals are finding it increasingly difficult to rent a home within their budget.
+local17:2|The government faces a major challenge in finding a way to [attract tourists|draw visitors] while meeting the needs of residents.
+local18:1|I didn't start missing the sound of frogs in the rice [fields|paddies] back home until I moved to the city.
+local18:2|I record these sounds every time I go home so I can listen to them whenever I [miss home|feel homesick].
+local19:1|At first, as I learned to make bamboo baskets, I [thought|believed] nothing would be harder than cutting the bamboo into thin strips.
+local19:2|It was only later that I discovered that patience and skill matter equally when weaving a [sturdy|strong] basket.
+local20:1|I would never have had the [chance|opportunity] to take this slow train if I hadn't missed the express that day.
+local20:2|I'll always remember the blue [sea|ocean] outside the window, not the length of the trip.
+local21:1|Hardly any [visitors|tourists] know where this small town's name came from.
+local21:2|So that more people could learn this part of the town's history, the students interviewed [local elders|older residents] and translated their stories into three languages.
+local22:1|The more [guesthouses|guest houses] there are, the fewer stars you can see at night.
+local22:2|Visitors couldn't enjoy a sky full of stars again until the owners agreed to [turn off|switch off] their lights earlier.
+local23:1|I missed that simple bowl of noodles from home more and more the longer I lived [abroad|overseas].
+local23:2|I didn't understand why I couldn't get the same [taste|flavor] with the same ingredients until I tried making the dish myself.
+local24:1|My uncle took me to pick [scallions|green onions] in Sanxing, Yilan, last Sunday.
+local24:2|We turned the [scallions|green onions] we'd just picked into scallion pancakes when we got home.
+local25:1|I like going for a bike ride around Meihua Lake with my family when the weather is [nice|good].
+local25:2|We always [pause|take a break] to watch the ducks on the water.
+local26:1|Before the sun is up, the fish market at this fishing [port|harbor] is already open for business.
+local26:2|To get the freshest [fish|catch], you should arrive early.
+local27:1|This barbershop has been serving customers on the same street for [fifty years|half a century].
+local27:2|A lot of customers come for a haircut and a [chat|talk] with the owner.
+local28:1|Working together last summer, the [neighbors|neighbours] painted a picture of a train on a white wall.
+local28:2|These days, lots of [children|kids] like to stand in front of the wall for photos.
+local29:1|When I was a child, [Grandpa|my grandfather] would take me to see a movie at the theater in town whenever it rained.
+local29:2|The cinema has closed, but I can still remember how the popcorn [smelled|smelt] there.
+local30:1|Mom is teaching me to make [scented sachets|scented bags] as the Dragon Boat Festival draws near.
+local30:2|I'm planning to give my [grandmother|grandma], who lives in Tainan, the first sachet I make.
+local31:1|Near my home, there's an [elderly|older] man whose specialty is fixing shoes.
+local31:2|He needed just ten minutes to fix my [favorite|favourite] pair of shoes.
+local32:1|Parents with children have found it easier to [find|locate] a spot to rest since the night market added more seats.
+local32:2|Don't leave your seat without taking your [trash|rubbish] with you.
+local33:1|We borrowed a few old [photographs|photos] from people living nearby to see what the riverbank looked like in the past.
+local33:2|It surprised us to learn that children used to swim in a pond where the [parking lot|car park] is today.
+local34:1|Buses in this small town announce the [name of each stop|names of the stops] in three languages.
+local34:2|Whenever I hear the familiar language of home, I can hear [Grandma's|my grandmother's] storytelling voice in my mind.
+local35:1|Many farmers plant flowers in their fields after [harvesting|gathering] the rice.
+local35:2|These flowers feed bees as well as [attracting|drawing] tourists.
+local36:1|The owner of this little [restaurant|eatery] found that some travelers couldn't understand the menu written in Chinese.
+local36:2|That's why he drew a picture [beside|next to] each dish's name so customers could tell what they were ordering.
+local37:1|At every temple festival, we can see young people [practicing|practising] the drums near our house.
+local37:2|This gives them a chance both to learn traditional music and to get to know [older residents|elders] in the community.
+local38:1|It used to take [almost|nearly] half an hour to reach the shore on foot from the village.
+local38:2|The walk has taken half the time it used to since the new steps were [finished|completed].
+local39:1|Each winter, this wetland draws [many|large numbers of] migratory birds from the north.
+local39:2|Our guide reminded us to keep our distance so we wouldn't [disturb|bother] the birds.
+local40:1|People bring vegetables they've grown themselves to the village's monthly market to [trade|exchange] them for things they need.
+local40:2|For many people, the best thing about this market is the [chance|opportunity] to chat with their neighbors.
+local41:1|Residents had to [take a boat|go by boat] to cross the river before a bridge was built between its two banks.
+local41:2|Some people still miss the days of waiting for the [boat|ferry] even though the trip by car now takes just a few minutes.
+local42:1|Getting in and out of their homes is becoming harder and harder for residents as this narrow [alley|lane] grows more popular online.
+local42:2|Visitors should be aware that their [photo spot|chosen spot for photos] could be the entrance to someone's home.
+local43:1|We [treasure|value] this teapot because three generations of our family have used it.
+local43:2|I didn't find out that my great-grandmother had made it by hand until [moving day|the day we moved].
+local44:1|Residents are divided over whether the old market should be [demolished|torn down].
+local44:2|Without the vendors coming forward to explain, the city government might never have [understood|grasped] what this place meant to residents.
+local45:1|Festival activities that seem ordinary to us can feel quite [unfamiliar|strange] to people visiting for the first time.
+local45:2|We can show respect by explaining the meaning behind these customs before [asking|inviting] visitors to take part.
+local46:1|The number of buses running to and from this mountain village has dropped by [nearly|almost] half in the past decade.
+local46:2|For residents who can't drive, what time the last bus leaves often determines whether they can [get home|make it home] the same day.
+local47:1|I thought painting [beautiful|lovely] patterns would be the hardest thing to do when I started learning to make paper umbrellas.
+local47:2|I didn't realize until I'd practiced for months that it took real patience to line up [all the ribs|every rib] of the umbrella evenly.
+local48:1|My family and I make a trip to a market in Tainan [each|every] summer for mangoes.
+local48:2|The vendors often let us [taste|sample] a small piece before we choose which kind to buy.
+local49:1|Small signs have gone up on many of our town's old trees in [recent years|the past few years].
+local49:2|Each sign tells you how old the tree is and [shares|relates] a story about it and a local resident.
+local50:1|Hsinchu is well suited to making rice noodles partly because the strong local winds can dry them [quickly|rapidly].
+local50:2|Without such winds in Hsinchu, rice noodles might never have become one of the city's [most famous|best-known] specialties.
+world0:1|Our school has put in three [extra|additional] drinking fountains to cut down on plastic waste.
+world0:2|Students no longer have to buy bottled water because they can now refill their own bottles [whenever they want|at any time].
+world1:1|Across the world, people [welcome|ring in] the New Year in a variety of ways.
+world1:2|Many families value the [chance|opportunity] to get together more than anything else.
+world2:1|Each [night|evening], this bakery delivers the bread it has left to a food bank.
+world2:2|Next, volunteers [hand out|distribute] the bread to families in the neighborhood who need food.
+world3:1|We can grow vegetables on our balconies even in a [large|big] city.
+world3:2|Children get a chance to [connect with nature|get closer to nature] when they look after these plants.
+world4:1|Last Sunday's beach cleanup drew [over|more than] a hundred volunteers.
+world4:2|[Almost|Nearly] half the trash they found was made up of plastic bottles.
+world5:1|The family that moved in next door to us last month [is from|comes from] Vietnam.
+world5:2|My younger sister and I welcomed them by writing them a [card|greeting card] in Vietnamese.
+world6:1|Our class had a visit yesterday from a visually impaired [writer|author] and his guide dog.
+world6:2|His request was that we not [touch|pet] his guide dog while it was working.
+world7:1|This [shop|store] lets customers buy exactly the amount of rice they need.
+world7:2|They can save on plastic bags if they [remember to bring|don't forget to bring] their own containers.
+world8:1|In the summer heat, streets without tree shade are usually [hotter|warmer] than those shaded by trees.
+world8:2|That's why residents have asked the city to [plant|put in] more trees on both sides of the sidewalks.
+world9:1|Not every piece of clothing people [give away|donate] can be worn again.
+world9:2|We should make sure clothes are clean and free of [damage|tears and holes] before we donate them.
+world10:1|This stretch of sandy beach has been getting [steadily|progressively] narrower over the past decade.
+world10:2|Sea turtles could struggle to find a suitable spot to lay their eggs if things [keep getting worse|continue to worsen].
+world11:1|The station now has new signs in four languages to [help|assist] travelers who don't understand Chinese.
+world11:2|Thanks to these signs, it's easier for travelers from other countries to find the [right|correct] platform.
+world12:1|Many cities [urge|encourage] local people to spend an hour with their lights off each year.
+world12:2|The event aims to remind everyone why [saving|conserving] energy matters.
+world13:1|We can sell items we no longer use at a [secondhand market|flea market] instead of throwing them away.
+world13:2|This cuts down on waste while letting other people buy what they need [for less|at a lower price].
+world14:1|This building's roof is designed so that it can [collect|catch] rainwater.
+world14:2|The rainwater it collects is used both for watering the garden plants and for [washing|cleaning] the floors.
+world15:1|Even a single step can make it impossible for a wheelchair user to enter a [store|shop].
+world15:2|Parents pushing [strollers|baby carriages] have also benefited from the ramp added at the entrance.
+world16:1|As the price of an item of clothing goes down, it gets easier for us to [forget|overlook] how much it costs to make.
+world16:2|Before you buy new clothes, consider who made them and [what conditions they worked in|under what conditions they worked].
+world17:1|Scientists set up recording equipment in the forest so they could study the animals without [disturbing|bothering] them.
+world17:2|Nothing surprised the research team more than the wide [range|variety] of sounds they recorded at night.
+world18:1|Students living in remote areas find it hard to attend classes online unless they have a [reliable|stable] Internet connection.
+world18:2|That's why supplying computers is just the first step in [ensuring|guaranteeing] equal educational opportunities.
+world19:1|Fish can now return to this river because it is clean enough, though it was once [badly|heavily] polluted.
+world19:2|Such a change could not have happened if [the locals|local residents] had given up back then.
+world20:1|Sometimes the way we [view|see] other cultures is influenced by stories we've never questioned.
+world20:2|We have no chance of recognizing our own [biases|prejudices] unless we're willing to listen to other points of view.
+world21:1|Every time someone [mentions|brings up] climate change, some people question whether one person's efforts can make a difference.
+world21:2|Still, once enough seemingly small changes add up, they can have a [major|significant] impact.
+world22:1|Even if everyone gets a turn to speak, some [opinions|views] may still go unheard.
+world22:2|The class president suggested a vote by secret ballot so that even shy classmates could [take part|participate].
+world23:1|A language risks [disappearing|dying out] as soon as no children speak it anymore.
+world23:2|Keeping a language alive depends as much on using it in [everyday|daily] life as on teaching it at school.
+world24:1|Our whole family goes to school on foot the first Monday of [each|every] month.
+world24:2|We hope this simple [step|measure] will help cut the number of cars on the road.
+world25:1|The office has a box [just|specifically] for paper used on one side only.
+world25:2|We take a sheet out of that box [when|whenever] we need to make notes.
+world26:1|The school had solar panels [installed|put up] on its roof last year.
+world26:2|We can now see how much electricity the panels [produce|generate] each day without leaving our classroom.
+world27:1|This is the beach sea turtles return to [each|every] summer to lay their eggs.
+world27:2|Villagers ask visitors to leave the lights off at night to [protect the turtles|keep the turtles safe].
+world28:1|We collected fifty coats for children in [mountain areas|the mountains] before the winter cold arrived.
+world28:2|None of the coats were new, but [every one|each of them] was clean and warm.
+world29:1|There used to be [plenty of|lots of] plastic bags in this little stream.
+world29:2|We can once again see fish swimming in the water, thanks to [nearby residents|the people living nearby].
+world30:1|Our teacher hung a map of the world on the wall and asked us to [point out|identify] the places where our clothes were made.
+world30:2|What [surprised|amazed] me was how far away my shoes came from.
+world31:1|We decided as a class this month to bring our own [cutlery|utensils] to lunch.
+world31:2|That means we can use thirty fewer pairs of [disposable|single-use] chopsticks a day.
+world32:1|To make sure birds have something to eat even in winter, some farmers leave [some|a portion] of the fruit on their trees.
+world32:2|Looking after [wildlife|wild animals] matters just as much to these farmers as earning money does.
+world33:1|Slower walkers often don't have enough time to [cross the road|get across the street].
+world33:2|That is why residents suggested the city extend the green light for [pedestrians|people on foot] near the school.
+world34:1|This new [highway|road] cuts through a forest that is home to many wild animals.
+world34:2|Workers built a tunnel [under|beneath] the road to give animals a safe way to cross.
+world35:1|We didn't realize how much we relied on electricity in everyday life until the [blackout|power outage] last Friday.
+world35:2|Since then, I've gotten into the habit of [turning off|switching off] the lights whenever I leave a room.
+world36:1|In the last few years, the city has seen the number of drinking fountains people can use [for free|at no cost] double.
+world36:2|Even so, many [tourists|visitors] still don't know where they can fill their bottles with drinking water.
+world37:1|As less and less land is available in cities, a growing number of residents have begun to grow vegetables on [their roofs|rooftops].
+world37:2|These small farms give neighbors a chance to [cooperate|work together] while providing fresh food.
+world38:1|The rise in sea level is no longer a [distant|far-off] concern for those who live on this island.
+world38:2|With each storm that passes, they face the decision of whether to rebuild the [damaged homes|houses it damaged].
+world39:1|The same sentence can mean something [completely|entirely] different from one culture to another.
+world39:2|The best first step if you're [unsure|uncertain] what someone means is to ask them for an example.
+world40:1|Once covered in wildflowers, this open lot was recently converted into a [parking lot|car park].
+world40:2|We didn't notice what a difference this change had made until the bees [disappeared|stopped coming].
+world41:1|We generally care more about how much clothes cost than about who made them when we [shop for clothes|go clothes shopping].
+world41:2|Still, learning how products are made can help us make more responsible [choices|decisions].
+world42:1|Students at the two schools have been writing to each other for five years even though the schools are thousands of [kilometers|kilometres] apart.
+world42:2|Their letters often [focus on|describe] the similarities between their lives instead of the differences.
+world43:1|It gets [harder|more difficult] to see the stars in the sky as the city lights grow brighter at night.
+world43:2|Changing where streetlights point could be just as effective in [reducing|cutting] light pollution as having fewer of them.
+world44:1|A library with [over|more than] ten thousand books may still be unable to meet the needs of every reader.
+world44:2|The library didn't start adding more audiobooks until a [visually impaired reader|reader with a visual impairment] wrote to its director.
+world45:1|Millions of people rely on this river, which [runs|flows] through three countries, as their main source of water.
+world45:2|It will be difficult to trace the pollution to its source if these countries aren't willing to [share|exchange] data.
+world46:1|Some people lack a quiet [place|space] to work even if they can do their jobs from home.
+world46:2|Employers should bear in mind how much their employees' living conditions can [vary|differ] when drawing up these rules.
+world47:1|We might see a completely different version of history today if no one had recorded the [views|opinions] of those who disagreed back then.
+world47:2|The aim of [preserving|keeping] these records is to let future generations judge for themselves what happened then.
+world48:1|A group of volunteers takes to the streets every winter to [distribute|hand out] hot soup.
+world48:2|They also [tell|inform] people who are homeless where they can stay for the night.
+world49:1|In some cities, [many|large numbers of] birds are killed each year when they hit glass windows.
+world49:2|In some buildings, managers have stuck small dots on the glass to [keep|stop] birds from hitting the windows.
+world50:1|At first glance, a request for every household to save the same amount of water during a drought [seems|appears] fair.
+world50:2|But how many people live in a home and how much water they [usually|normally] use often determine how much they can save.
+life0:1|Last week, I promised my friend I would [go running|go for a run] with him each morning.
+life0:2|I [really wanted|was eager] to sleep in a little today, but I made it to the park on time.
+life1:1|My father gets breakfast ready for [the whole family|all of us] every morning.
+life1:2|To [help him do the dishes|help him wash up], I decided to get up a little earlier today.
+life2:1|It was by [mistake|accident] that I kicked the ball into my neighbor's yard yesterday afternoon.
+life2:2|I first knocked on the door and asked my neighbor for permission, then went in to [get|retrieve] the ball.
+life3:1|On a crowded bus, you [may|might] bump someone with your backpack.
+life3:2|If you carry your backpack in your hand, you can leave more [space|room] for the other passengers.
+life4:1|I noticed our new classmate always [ate lunch|had lunch] alone.
+life4:2|That was why I asked her whether she [wanted|would like] to sit with us.
+life5:1|Everyone in my family must do their share of the [housework|household chores].
+life5:2|It is my job to take out the [trash|garbage] and my little brother's to feed the cat.
+life6:1|I did not realize I had left my wallet at home until I got to the [checkout|register].
+life6:2|[Luckily|Fortunately] for me, a woman behind me in line offered to pay my bill.
+life7:1|The novel I borrowed from a friend last month was [fascinating|really interesting].
+life7:2|I promised to [give her the book back|return the book to her] as soon as I finished reading it.
+life8:1|What seems like a funny [picture|photo] to you might embarrass your friend.
+life8:2|For that reason, it is best to have everyone's [permission|consent] before sharing a photo of them online.
+life9:1|Sometimes our friends just need somebody who is willing to [hear them out|listen to them].
+life9:2|We should let them [finish speaking|finish what they have to say] instead of being so quick to offer advice.
+life10:1|As a beginner, I had to stop [to rest|for a break] before I had even swum fifty meters.
+life10:2|After practicing for [several|a few] months, I could finally swim a whole kilometer in one go.
+life11:1|My friend had to wait in the rain for twenty minutes yesterday because I [arrived late|was late].
+life11:2|I [apologized to him|told him I was sorry] and also promised him I would leave home earlier next time.
+life12:1|I could not sleep a wink all night because I was so excited to hear that my close friend had won the [contest|competition].
+life12:2|I had taken part in the [competition|contest] too, but I was truly happy for her.
+life13:1|For my birthday, I got a scarf that my [little|younger] sister had knitted by hand.
+life13:2|It may be a bit short, but few [gifts|presents] I have ever received mean as much to me as this one.
+life14:1|It has always been my parents' [hope|wish] that I become a doctor one day.
+life14:2|Once I had explained my thoughts to them, they agreed to [respect|honor] my decision to study music.
+life15:1|Not until I got home did I notice that the [cashier|clerk] had given me a hundred dollars more in change than I was due.
+life15:2|It was [pouring|raining hard] outside, but I decided to go back and give him the money back anyway.
+life16:1|We often need more courage to [own up to|admit] our mistakes than to make excuses for ourselves.
+life16:2|Unless we are willing to [answer for|take responsibility for] our actions, we cannot earn back people's trust.
+life17:1|The more you compare yourself to others, the likelier you are to [overlook|lose sight of] the progress you have made.
+life17:2|Rather than care only about results, you would do better to keep a daily [record|note] of one thing you did better than the day before.
+life18:1|I thought I was only joking when I said that and had no idea it would [hurt|upset] my friend so much.
+life18:2|I would never have said that if I had first stopped to consider [her feelings|how she would feel].
+life19:1|Until I started doing volunteer work at a [nursing home|care home], I had no idea how much older people could teach me.
+life19:2|Their readiness to tell their stories even in [difficult|hard] times was what moved me most.
+life20:1|Apologizing [sincerely|from the heart] is no guarantee of immediate forgiveness from the person you hurt.
+life20:2|You may [achieve more|do more good] by showing through your actions that you are willing to change than by saying sorry again and again.
+life21:1|I did not realize how much I missed the time I spent [chatting|talking] with Grandpa until he moved away.
+life21:2|These days I always find time to [phone him|give him a call] at least once a week, no matter how busy I get.
+life22:1|Sometimes, out of fear of [letting people down|disappointing others], we promise to do things beyond our ability.
+life22:2|Learning how to refuse politely and [honoring|keeping] the promises we have already made are equally important.
+life23:1|Even if nobody can tell whether we have kept them, the promises we make to ourselves [still matter|are still important].
+life23:2|I remind myself of my original reason for starting every time I feel like [quitting|giving up].
+life24:1|My father missed [dinner|supper] last night because he worked late.
+life24:2|So he could have some hot soup [as soon as|the moment] he got home, I saved him a bowl.
+life25:1|Yesterday a man [stepped|moved] ahead of me while I was in line at the bakery.
+life25:2|I [explained to him politely|politely pointed out to him] that everyone had already been waiting for ten minutes.
+life26:1|My roommate gets up every day at six in the morning for [running practice|a training run].
+life26:2|He always sets out his clothes the night before [to avoid waking me|so he will not wake me up].
+life27:1|This year I called my aunt to wish her a happy birthday [instead of|rather than] buying her a present.
+life27:2|Of all the [presents|gifts] she got that day, she said this was the best.
+life28:1|A neighbor I saw this morning was carrying two [big|large] bags.
+life28:2|I kept my finger on the elevator's door-open button until she [stepped in|got inside].
+life29:1|A rule in our family [forbids|rules out] using cell phones at mealtimes.
+life29:2|With this rule in place, we have more time to [talk to each other|chat] about how each of us spent the day.
+life30:1|A friend let me borrow a camera last weekend so I could [photograph birds|take pictures of birds].
+life30:2|I gave the battery a full charge before [returning the camera|handing the camera back].
+life31:1|My [younger|little] brother took four falls as he learned how to ride a bicycle.
+life31:2|The fifth time he tried, he finally rode all the way to the end of the lane [unaided|by himself].
+life32:1|I did not discover that I had left my ticket at home until just one hour before the [concert started|concert began].
+life32:2|I caught the first song only because my older sister made a special trip to [bring me|deliver] the ticket.
+life33:1|Even if a friend reads your message and does not respond [immediately|right away], that does not mean he is mad at you.
+life33:2|Rather than spend time guessing at the reason, wait and talk to him when he [has time|is free].
+life34:1|My little sister and I have been going to the pool together [twice a week|twice each week] ever since I promised to teach her how to swim.
+life34:2|I encourage her to [try again|give it one more shot] every time she feels like giving up.
+life35:1|It was during my move last year that I found I still had the key to my [old|former] home.
+life35:2|It was no longer of any use to me, but I still could not bring myself to [discard it|throw it out].
+life36:1|My little brother and I [argue|quarrel] over who should wash the dishes whenever guests come to our house for a meal.
+life36:2|We later [agreed|decided] to have one of us wash the dishes and the other dry them.
+life37:1|All afternoon I tried to [capture|get] the perfect photo of the sunset.
+life37:2|I did not notice that the sky all around me had already turned [purple|violet] until I put my camera down.
+life38:1|We sometimes have trouble telling whether the other person [wants advice|is asking for advice] or just needs someone to listen.
+life38:2|We can often help more by asking people what they need first than by suggesting a solution [right away|at once].
+life39:1|There are people who do not want to know how a [film|movie] ends beforehand.
+life39:2|That is why it is best to make sure everyone there has seen the movie before [talking about|discussing] the ending.
+life40:1|As captain, I promised my team I would [wrap up|finish] each practice on time.
+life40:2|If I am to [keep my word|keep that promise], I must learn to schedule each activity more carefully.
+life41:1|Because it was raining so [hard|heavily], half of those who had planned to go on the picnic decided to stay home.
+life41:2|The rest of us brought our food to a friend's [home|place], where we had a picnic in the living room.
+life42:1|For good friends, trust is often a question of whether both are willing to [be truthful|tell the truth].
+life42:2|Still, we cannot use honesty as an excuse to [ignore|disregard] the feelings of others.
+life43:1|Without that stranger's reminder, I might still have no idea the [cashier|clerk] had given me an extra hundred dollars in change.
+life43:2|It is still right to give the extra money back even if [nobody|no one] sees you.
+life44:1|I had no idea how many things I had collected that I did not need until I had to pack [everything|all my belongings] into cardboard boxes.
+life44:2|Now I always stop to think about whether I will [actually|really] use something before buying it.
+life45:1|The letter sounded more and more like an excuse as I tried harder and harder to explain [my behavior|my actions] at the time.
+life45:2|In the end, I removed most of my explanations so that all that remained was an apology and an account of how I [planned|intended] to make amends.
+life46:1|If you are running your first marathon, simply [finishing the race|completing the course] is an accomplishment you can be proud of.
+life46:2|I will never forget the [complete|total] strangers who cheered me on along the way.
+life47:1|I always used to think I was showing courage by [standing by|sticking to] my decisions.
+life47:2|I did not realize until later that it sometimes takes even more courage to admit that I [was wrong in my judgment|made an error in judgment].
+life48:1|I walk my [younger|little] sister home after school every day.
+life48:2|I always remind her to look [left and right|both ways] before crossing the road.
+life49:1|Our dog is very friendly, but some people dislike having him [approach them|get close to them].
+life49:2|For this reason, I always hold on tightly to his leash when I walk him so he will not [frighten|scare] passersby.
+life50:1|I had no idea how hard my mother worked each day until I began to help [look after|take care of] my grandfather.
+life50:2|Maybe what my mother needs most is a few hours each week to do as she [wishes|pleases] rather than words of thanks.
+source0:1|A pet is a lifelong commitment to an animal, not just a [brief|short-lived] experience in your life.
+source0:2|Even as we delight in the [joy|happiness] our pets bring us, we should remember that it is our duty to take good care of them.
+source1:1|Just to [please our friends|make our friends happy], we sometimes do things we do not want to do.
+source1:2|In fact, we should learn to [stand by|hold to] our principles in the face of peer pressure.
+exam115:1|More and more high school English teachers now use English for a [greater|larger] percentage of class time than they used to.
+exam115:2|They group students by English proficiency and [lead|run] a variety of listening and speaking activities.
+exam114:1|Technological progress is driven above all by human [imagination and creativity|creativity and imagination].
+exam114:2|One after another, the [marvelous|amazing] objects that once appeared in science fiction movies are now becoming real.
+exam113:1|Whenever elections come around, we always see politicians visiting [famous|well-known] temples in different parts of the country.
+exam113:2|They not only pray for [good|favorable] results at the polls but also hope to show their respect for local culture and customs.
+exam112:1|Time and again, history has [proved|demonstrated] that war can bring about horrific disasters.
+exam112:2|Everyone should [aim|strive] to prevent conflict and keep the world at peace.
+drill:past|I handed the book back to [my|the] teacher yesterday.
+drill:present|My [little|younger] sister rides the bus to school each day.
+drill:perfect|[So far|To date], she has finished writing three letters.
+drill:pastPerfect|The train had already [left|departed] when we got to the station.
+drill:passive|It was ten years ago that this bridge was [built|constructed].
+drill:part|We slowed down when we [saw|caught sight of] the crowd.
+drill:reduced|The articles the students wrote were [printed|published] in the school magazine.
+drill:relative|Students who live [close by|nearby] often get to school on foot.
+drill:where|This is the very park where we [first met|met for the first time].
+drill:what|What she said will [stay with me|remain in my memory] forever.
+drill:whether|Our [plan|course of action] will depend on whether or not it rains tomorrow.
+drill:question|I have no idea where to [find|locate] the exit.
+drill:time|I will [call|phone] you as soon as I reach the hotel.
+drill:if|We will [cancel|call off] our picnic in the event of rain tomorrow.
+drill:would|I would have caught the bus if I had [set out|left home] sooner.
+drill:until|I did not realize I had made a mistake until I [got|returned] home.
+drill:only|The only way we can solve this problem is [by working together|through cooperation].
+drill:cleft|It was that letter that led me to [change my mind|change my decision].
+drill:as|We spend more time [outside|outdoors] as the days grow longer.
+drill:while|I [like|enjoy] swimming, but my older brother likes running better.
+drill:although|We were tired, but we [kept on|went on] walking.
+drill:even|Snow tomorrow will not [stop|keep] us from going.
+drill:however|Remember to [eat|have] breakfast however busy you may be.
+drill:because|It was raining outside, so we stayed [inside|indoors].
+drill:thanks|We [finished|completed] the work on time thanks to the help you gave us.
+drill:why|The reason I was late was that the bus [broke down|had broken down].
+drill:soResult|We travel by train because there are often [traffic jams|traffic delays] on this road.
+drill:so|The noise was so loud that [everyone|everybody] was woken up by it.
+drill:purpose|So everyone could hear her, she spoke [more loudly|in a louder voice].
+drill:both|She writes poems as well as [reading them|reading poetry].
+drill:contrast|We want to find a [solution|way to solve the problem], not to place blame on anyone.
+drill:partial|Some students do not [like competitions|enjoy competing].
+drill:necessarily|Paying more does not always mean getting [better|higher] quality.
+drill:mean|It does not mean you have [failed|been unsuccessful] just because you made a mistake.
+drill:more|With more practice, this gets [easier and easier|progressively easier].
+drill:compare|A bus ride costs [much|far] less than a taxi ride.
+drill:equal|When we run, my [younger|little] sister and I are equally fast.
+drill:super|This novel is longer than [any other novel|any other one] I have read.
+drill:one|One of the places I [like best|love most] is this park.
+drill:number|This year has seen [a rise|an increase] in the number of visitors.
+drill:few|Our water [use|consumption] is now lower than it used to be.
+drill:uncount|I got [two suggestions|two pieces of advice] from my teacher.
+drill:agreement|It is [necessary|required] for everyone to bring their own cup.
+drill:parallel|I like to [read books and write stories|write stories and read books].
+drill:gerund|I find it easier to [relax|unwind] when I listen to music.
+drill:let|Our teacher gave us the freedom to [pick|select] our own topics.
+drill:make|That joke [made me burst out laughing|got a laugh out of me].
+drill:allow|Our teacher gave us permission to use dictionaries [in class|during class].
+drill:help|This map makes it easier for me to find my way [home|back home].
+drill:keep|Thanks to this blanket, we [stay|keep] warm at night.
+drill:find|I have [difficulty|trouble] falling asleep on the train.
+drill:prevent|The rain was so [heavy|intense] that we could not leave.
+drill:ask|She asked me if I could [come|arrive] ten minutes early.
+drill:suggest|His suggestion was that we [start out|set off] early.
+drill:avoid|It is best for us not to use our [phones|cell phones] while we eat.
+drill:remember|Please be sure to bring your [student ID|student ID card] tomorrow.
+drill:stop|We stopped [talking|speaking] the instant the teacher came into the classroom.
+drill:promise|I made a promise to [bring the book back|give the book back] on Friday.
+drill:borrow|A [classmate|classmate of mine] let me borrow a pen.
+drill:spend|I spent an hour yesterday [reading|going through] this article.
+drill:take|My walk to the station takes ten minutes [each|every] day.
+drill:used|I am now accustomed to getting up early [every day|each day].
+drill:with|We [started|set out] for home as the sun went down.
+drill:without|Without [saying goodbye|saying farewell], he left the room.
+drill:instead|I decided against buying a new [bike|bicycle] and fixed my old one instead.
+drill:besides|Along with [playing the piano|playing piano], she also sings.
+drill:worth|It is worth [visiting this museum again|paying another visit to this museum].
+drill:difficulty|I [struggle|find it difficult] to understand what he is saying.
+drill:enough|He has reached an age where he can travel [on his own|by himself].
+drill:willing|She is willing to [lend a hand|give help] to those who need it.
+drill:able|In the end, I managed to solve this problem [alone|without help].
+drill:remind|Hearing this song makes me think of [my childhood|my childhood days].
+drill:surprise|I was surprised to see [everyone|everybody] arrive on time.
+drill:expect|We think the train will [get in|arrive] at six.
+drill:notice|I noticed him [slip|place] the key into his pocket.
+drill:modal|We should make sure we have [checked|verified] the source before we pass the news on.
+drill:noLonger|He used to live here, but [not anymore|he no longer does].
+drill:best|It would be best if we [left|set off] right now.
+drill:by|If we [turn off|switch off] lights we are not using, we can save electricity.
+drill:there|On the table [are|sit] three books.
+drill:lie|What makes this book valuable is its [use of examples|collection of examples].
+drill:imperative|If you do not [hurry up|hurry], you will miss the bus.
+drill:form|I practice speaking English with my [younger|little] sister every day.
+drill:article|After waiting [one hour|an hour], we got on the bus.
+drill:spell|Yesterday I [got|received] a letter a friend had sent me.
+drill:strategy|That boy [by|near] the window is in my class.
+drill:mixed|I would already be home if I had [set off|left] earlier.
+drill:divide|Our teacher [put|placed] us in four groups.
+drill:respect|We should be respectful of [different opinions|other points of view].
+drill:progress|She has [improved her English a great deal|made a lot of progress in English] this term.
+drill:sight|I saw him [walk across the road|go from one side of the street to the other].
+drill:cause|Heavy rainfall can [cause|bring about] severe flooding.
+drill:unless|If you do not [leave|set out] right now, you will miss the bus.
+drill:progressive|The [queue|line] keeps getting longer.
+drill:degree|This [opportunity|chance] matters a great deal to me.
+drill:sequence|The students [came into|went into] the classroom one at a time.

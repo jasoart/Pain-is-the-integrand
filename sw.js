@@ -1,9 +1,8 @@
 const PREFIX='yixi-'+new URL(self.registration.scope).pathname+'-';
-const VERSION=PREFIX+'0d791216e306';
+const VERSION=PREFIX+'253c26dc0113';
 const ASSETS=[
   'index.html','mark.svg','app.webmanifest','style.css','hills.svg','release.mjs',
-  'bank/exams.txt','bank/school.txt','bank/local.txt','bank/life.txt','bank/world.txt','bank/tech.txt','bank/source.txt','bank/lessons.txt','bank/guides.txt','bank/teaching.txt','bank/contrasts.txt',
-  'bank/school-swaps.txt','bank/tech-swaps.txt','bank/life-swaps.txt','bank/local-swaps.txt','bank/world-swaps.txt','bank/other-swaps.txt'
+  'bank/core.yx','bank/vocab.txt'
 ];
 const base=self.registration.scope;
 const known=new Set(ASSETS.map(path=>new URL(path,base).href));
@@ -25,6 +24,7 @@ self.addEventListener('activate',event=>{
 self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET')return;
   const url=new URL(event.request.url);
+  if(url.origin!==new URL(base).origin)return;
   url.search='';
   url.hash=''; // Routes such as #exam-115 share the cached application shell.
   const key=url.href===base?new URL('index.html',base).href:url.href;

@@ -1,0 +1,40 @@
+school0:1|Last month, a book exchange shelf was set up by our school at the library entrance.
+school0:1|Last month, a book exchange shelf was set up by our school at the entrance to the library.
+life0:1|Last week, I made a promise to my friend that I would go running with him every morning.
+life0:1|Last week, I made a promise to my friend that I would go running with him each morning.
+world2:1|This bakery sends its leftover bread to a food bank every evening.
+life2:1|I accidentally kicked the ball into my neighbor's yard yesterday afternoon.
+life2:1|I unintentionally kicked the ball into my neighbor's yard yesterday afternoon.
+tech5:2|We can watch videos on a wall with the aid of this invention.
+tech7:1|Last summer, my younger sister received an electronic postcard from me every time I visited a new city.
+tech7:1|Every time I arrived in a city last summer, I sent my younger sister a digital postcard.
+local7:1|The little bookstore near the station holds a book club meeting every month.
+local7:1|The small bookstore near the station holds a book club meeting every month.
+life7:2|I made a promise to her that as soon as I finished the book, I would give it back to her.
+life7:2|I made a promise to her that as soon as I finished the book, I would return it to her.
+school9:1|Many high school students find it hard to make time for both their studies and their club activities.
+tech9:2|Before sharing it, we should find out where and when the photo was taken.
+tech9:2|We should verify where and when the picture was taken before passing it on.
+tech9:2|Before sharing it, we should check where and when the photo was taken.
+tech9:2|We should check where and when the photo was taken before we forward it.
+life11:2|Besides apologizing to him, I made a promise to him that I would leave home earlier next time.
+life11:2|In addition to apologizing to him, I made a promise to him that I would leave home earlier next time.
+world18:1|Without a stable Internet connection, students in remote areas find it difficult to attend online classes.
+school19:1|We were asked by our teacher to write a letter to our future selves ten years from now.
+school19:1|We were asked by our teacher to write a letter to our future selves a decade from now.
+exam115:2|They group students by English proficiency and lead a variety of speaking and listening activities.
+exam113:1|Each time elections come around, we always see politicians visiting famous temples in different parts of the country.
+local34:2|Each time I hear the familiar language of home, I can hear Grandma's storytelling voice in my mind.
+exam113:2|They not only pray for good results at the polls but also hope to show their respect for local customs and culture.
+world28:2|None of the coats were new, but every one was warm and clean.
+life34:1|Since I made a promise to teach my younger sister to swim, we have gone to the pool together twice a week.
+life34:1|Since I made a promise to teach my younger sister how to swim, we have gone to the pool together twice a week.
+life34:1|My little sister and I have been going to the pool together twice a week ever since I made a promise to teach her how to swim.
+drill:promise|I made a promise to return the book on Friday.
+life34:1|My younger sister and I have been visiting the pool twice a week since I promised to teach her how to swim.
+tech39:2|Through listening to the story while running their fingers over the braille, children gradually learn to read independently.
+drill:if|We will have to call off the picnic if it rains tomorrow.
+drill:only|We cannot solve this problem unless we work together.
+drill:uncount|I was given two pieces of advice by my teacher.
+drill:stop|The moment the teacher entered the classroom, we stopped talking.
+drill:difficulty|I find it difficult to understand what he says.
